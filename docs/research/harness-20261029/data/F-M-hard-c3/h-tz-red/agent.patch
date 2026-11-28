@@ -1,0 +1,42 @@
+diff --git a/toolz/dicttoolz.py b/toolz/dicttoolz.py
+index 17f9a1f..457bc26 100644
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -66,7 +66,7 @@ def merge_with(func, *dicts, **kwargs):
+ 
+     result = factory()
+     for k, v in values.items():
+-        result[k] = func(v.__self__[-1:])
++        result[k] = func(v.__self__)
+     return result
+ 
+ 
+diff --git a/toolz/itertoolz.py b/toolz/itertoolz.py
+index b8e71ed..11e0b99 100644
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -525,12 +525,12 @@ def interpose(el, seq):
+     >>> list(interpose("a", []))
+     []
+     """
+-    inposed = concat(zip(seq, itertools.repeat(el)))
++    seq = iter(seq)
+     try:
+-        next(inposed)
++        first = next(seq)
+     except StopIteration:
+         return iter([])
+-    return inposed
++    return itertools.chain([first], concat(zip(itertools.repeat(el), seq)))
+ 
+ 
+ def frequencies(seq):
+@@ -545,7 +545,7 @@ def frequencies(seq):
+     """
+     d = collections.defaultdict(int)
+     for item in seq:
+-        d[item] = 1
++        d[item] += 1
+     return dict(d)
+ 
+ 

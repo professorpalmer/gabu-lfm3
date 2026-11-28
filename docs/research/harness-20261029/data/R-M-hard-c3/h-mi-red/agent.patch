@@ -1,0 +1,66 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 3dc14b3..f7bcb01 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1596,13 +1596,10 @@ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+     buf = []
+     it = iter(iterable)
+     for item in it:
+-        if pred(item):
++        if pred(item) and maxsplit != 0:
+             yield buf
+             if keep_separator:
+                 yield [item]
+-            if maxsplit == 0:
+-                yield list(it)
+-                return
+             buf = []
+             maxsplit -= 1
+         else:
+@@ -1812,13 +1809,17 @@ def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+         raise ValueError('n must be at least 1')
+     elif next_multiple:
+ 
+-        def slice_generator():
+-            for first in iterator:
+-                yield (first,)
+-                yield islice(iterator_with_repeat, n)
++        def _next_multiple():
++            count = 0
++            for item in iterator:
++                count += 1
++                yield item
++            remainder = count % n
++            if remainder != 0:
++                for _ in range(n - remainder):
++                    yield fillvalue
+ 
+-        # While elements exist produce slices of size n
+-        return chain.from_iterable(slice_generator())
++        return _next_multiple()
+     else:
+         # Ensure the first batch is at least size n then iterate
+         return chain(islice(iterator_with_repeat, n), iterator)
+@@ -2540,12 +2541,16 @@ def mark_ends(iterable):
+     300
+     """
+     it = iter(iterable)
+-    for a in it:
+-        first = True
+-        for b in it:
+-            yield first, False, a
+-            a = b
+-        yield first, True, a
++    try:
++        first = next(it)
++    except StopIteration:
++        return
++    first_is = True
++    for item in it:
++        yield first_is, False, first
++        first = item
++        first_is = False
++    yield first_is, True, first
+ 
+ 
+ def locate(iterable, pred=bool, window_size=None):

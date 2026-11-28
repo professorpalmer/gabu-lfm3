@@ -1,0 +1,242 @@
+(read_file .py_test.txt returned)
+[lines 1-240 of 240]
+(run_command oU3VqAzqTk528JlHATKu1XUCoKPBXglX completed with exit code 1)
+.........FF........FF.............FF.............FF..................... [ 37%]
+............................s........................................... [ 74%]
+...F.F..........................FF...............                        [100%]
+================================== FAILURES ===================================
+_______________________________ test_merge_with _______________________________
+
+    def test_merge_with():
+>       assert merge_with(sum)({1: 1}, {1: 2}) == {1: 3}
+E       assert {1: 2} == {1: 3}
+E         
+E         Differing items:
+E         {1: 2} != {1: 3}
+E         Use -v to get more diff
+
+toolz\tests\test_curried.py:25: AssertionError
+____________________________ test_merge_with_list _____________________________
+
+    def test_merge_with_list():
+>       assert merge_with(sum, [{'a': 1}, {'a': 2}]) == {'a': 3}
+E       AssertionError: assert {'a': 2} == {'a': 3}
+E         
+E         Differing items:
+E         {'a': 2} != {'a': 3}
+E         Use -v to get more diff
+
+toolz\tests\test_curried.py:29: AssertionError
+__________________________ TestDict.test_merge_with ___________________________
+
+self = <toolz.tests.test_dicttoolz.TestDict object at 0x000001A45791EF10>
+
+    def test_merge_with(self):
+        D, kw = self.D, self.kw
+        dicts = D({1: 1, 2: 2}), D({1: 10, 2: 20})
+>       assert merge_with(sum, *dicts, **kw) == D({1: 11, 2: 22})
+E       assert {1: 10, 2: 20} == {1: 11, 2: 22}
+E         
+E         Differing items:
+E         {1: 10} != {1: 11}
+E         {2: 20} != {2: 22}
+E         Use -v to get more diff
+
+toolz\tests\test_dicttoolz.py:40: AssertionError
+____________________ TestDict.test_merge_with_iterable_arg ____________________
+
+self = <toolz.tests.test_dicttoolz.TestDict object at 0x000001A45791F310>
+
+    def test_merge_with_iterable_arg(self):
+        D, kw = self.D, self.kw
+        dicts = D({1: 1, 2: 2}), D({1: 10, 2: 20})
+>       assert merge_with(sum, *dicts, **kw) == D({1: 11, 2: 22})
+E       assert {1: 10, 2: 20} == {1: 11, 2: 22}
+E         
+E         Differing items:
+E         {1: 10} != {1: 11}
+E         {2: 20} != {2: 22}
+E         Use -v to get more diff
+
+toolz\tests\test_dicttoolz.py:52: AssertionError
+_______________________ TestDefaultDict.test_merge_with _______________________
+
+self = <toolz.tests.test_dicttoolz.TestDefaultDict object at 0x000001A4578FB010>
+
+    def test_merge_with(self):
+        D, kw = self.D, self.kw
+        dicts = D({1: 1, 2: 2}), D({1: 10, 2: 20})
+>       assert merge_with(sum, *dicts, **kw) == D({1: 11, 2: 22})
+E       assert defaultdict(<...1: 10, 2: 20}) == defaultdict(<...1: 11, 2: 22})
+E         
+E         Differing items:
+E         {1: 10} != {1: 11}
+E         {2: 20} != {2: 22}
+E         Use -v to get more diff
+
+toolz\tests\test_dicttoolz.py:40: AssertionError
+________________ TestDefaultDict.test_merge_with_iterable_arg _________________
+
+self = <toolz.tests.test_dicttoolz.TestDefaultDict object at 0x000001A4578FB6D0>
+
+    def test_merge_with_iterable_arg(self):
+        D, kw = self.D, self.kw
+        dicts = D({1: 1, 2: 2}), D({1: 10, 2: 20})
+>       assert merge_with(sum, *dicts, **kw) == D({1: 11, 2: 22})
+E       assert defaultdict(<...1: 10, 2: 20}) == defaultdict(<...1: 11, 2: 22})
+E         
+E         Differing items:
+E         {1: 10} != {1: 11}
+E         {2: 20} != {2: 22}
+E         Use -v to get more diff
+
+toolz\tests\test_dicttoolz.py:52: AssertionError
+______________________ TestCustomMapping.test_merge_with ______________________
+
+self = <toolz.tests.test_dicttoolz.TestCustomMapping object at 0x000001A4578E9690>
+
+    def test_merge_with(self):
+        D, kw = self.D, self.kw
+        dicts = D({1: 1, 2: 2}), D({1: 10, 2: 20})
+>       assert merge_with(sum, *dicts, **kw) == D({1: 11, 2: 22})
+E       assert <toolz.tests....001A457C1A190> == <toolz.tests....001A457C1A610>
+E         
+E         Use -v to get more diff
+
+toolz\tests\test_dicttoolz.py:40: AssertionError
+_______________ TestCustomMapping.test_merge_with_iterable_arg ________________
+
+self = <toolz.tests.test_dicttoolz.TestCustomMapping object at 0x000001A4578EBB10>
+
+    def test_merge_with_iterable_arg(self):
+        D, kw = self.D, self.kw
+        dicts = D({1: 1, 2: 2}), D({1: 10, 2: 20})
+>       assert merge_with(sum, *dicts, **kw) == D({1: 11, 2: 22})
+E       assert <toolz.tests....001A4577B3B50> == <toolz.tests....001A4577B3890>
+E         
+E         Use -v to get more diff
+
+toolz\tests\test_dicttoolz.py:52: AssertionError
+_______________________________ test_interpose ________________________________
+
+    def test_interpose():
+>       assert "a" == first(rest(interpose("a", range(1000000000))))
+E       AssertionError: assert 'a' == 1
+E        +  where 1 = first(<itertools.islice object at 0x000001A457BDE750>)
+E        +    where <itertools.islice object at 0x000001A457BDE750> = rest(<itertools.chain object at 0x000001A455E176A0>)
+E        +      where <itertools.chain object at 0x000001A455E176A0> = interpose('a', range(0, 1000000000))
+E        +        where range(0, 1000000000) = range(1000000000)
+
+toolz\tests\test_itertoolz.py:252: AssertionError
+______________________________ test_frequencies _______________________________
+
+    def test_frequencies():
+>       assert (frequencies(["cat", "pig", "cat", "eel",
+                            "pig", "dog", "dog", "dog"]) ==
+                {"cat": 2, "eel": 1, "pig": 2, "dog": 3})
+E       AssertionError: assert {'cat': 1, 'p...: 1, 'dog': 1} == {'cat': 2, 'e...: 2, 'dog': 3}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'cat': 1} != {'cat': 2}
+E         {'dog': 1} != {'dog': 3}
+E         {'pig': 1} != {'pig': 2}
+E         Use -v to get more diff
+
+toolz\tests\test_itertoolz.py:263: AssertionError
+______________________________ test_has_version _______________________________
+
+cls = <class 'importlib.metadata.Distribution'>, name = 'toolz'
+
+    @classmethod
+    def from_name(cls, name: str):
+        """Return the Distribution for the given package name.
+    
+        :param name: The name of the distribution package to search for.
+        :return: The Distribution instance (or subclass thereof) for the named
+            package, if found.
+        :raises PackageNotFoundError: When the named package's distribution
+            metadata cannot be found.
+        :raises ValueError: When an invalid value is supplied for name.
+        """
+        if not name:
+            raise ValueError("A distribution name is required.")
+        try:
+>           return next(cls.discover(name=name))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           StopIteration
+
+C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\metadata\__init__.py:563: StopIteration
+
+During handling of the above exception, another exception occurred:
+
+    def test_has_version():
+        # If this test fails, then toolz probably isn't installed properly.
+        # For local development, try `pip install -e .` from the project directory.
+>       version = toolz.__version__
+                  ^^^^^^^^^^^^^^^^^
+
+toolz\tests\test_package.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+toolz\__init__.py:29: in __getattr__
+    rv = version("toolz")
+         ^^^^^^^^^^^^^^^^
+C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\metadata\__init__.py:1009: in version
+    return distribution(distribution_name).version
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\metadata\__init__.py:982: in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cls = <class 'importlib.metadata.Distribution'>, name = 'toolz'
+
+    @classmethod
+    def from_name(cls, name: str):
+        """Return the Distribution for the given package name.
+    
+        :param name: The name of the distribution package to search for.
+        :return: The Distribution instance (or subclass thereof) for the named
+            package, if found.
+        :raises PackageNotFoundError: When the named package's distribution
+            metadata cannot be found.
+        :raises ValueError: When an invalid value is supplied for name.
+        """
+        if not name:
+            raise ValueError("A distribution name is required.")
+        try:
+            return next(cls.discover(name=name))
+        except StopIteration:
+>           raise PackageNotFoundError(name)
+E           importlib.metadata.PackageNotFoundError: No package metadata was found for toolz
+
+C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\importlib\metadata\__init__.py:565: PackageNotFoundError
+________________________________ test_countby _________________________________
+
+    def test_countby():
+>       assert countby(iseven, [1, 2, 3]) == {True: 1, False: 2}
+E       assert {False: 1, True: 1} == {True: 1, False: 2}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {False: 1} != {False: 2}
+E         Use -v to get more diff
+
+toolz\tests\test_recipes.py:9: AssertionError
+=========================== short test summary info ===========================
+SKIPPED [1] toolz\tests\test_functoolz.py:737: annotationlib is new in Python 3.14
+FAILED toolz/tests/test_curried.py::test_merge_with - assert {1: 2} == {1: 3}
+FAILED toolz/tests/test_curried.py::test_merge_with_list - AssertionError: as...
+FAILED toolz/tests/test_dicttoolz.py::TestDict::test_merge_with - assert {1: ...
+FAILED toolz/tests/test_dicttoolz.py::TestDict::test_merge_with_iterable_arg
+FAILED toolz/tests/test_dicttoolz.py::TestDefaultDict::test_merge_with - asse...
+FAILED toolz/tests/test_dicttoolz.py::TestDefaultDict::test_merge_with_iterable_arg
+FAILED toolz/tests/test_dicttoolz.py::TestCustomMapping::test_merge_with - as...
+FAILED toolz/tests/test_dicttoolz.py::TestCustomMapping::test_merge_with_iterable_arg
+FAILED toolz/tests/test_itertoolz.py::test_interpose - AssertionError: assert...
+FAILED toolz/tests/test_itertoolz.py::test_frequencies - AssertionError: asse...
+FAILED toolz/tests/test_package.py::test_has_version - importlib.metadata.Pac...
+FAILED toolz/tests/test_recipes.py::test_countby - assert {False: 1, True: 1}...
+12 failed, 180 passed, 1 skipped in 0.81s
+
+[cwd: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-B-hard-c3\h-tz-red\repo]

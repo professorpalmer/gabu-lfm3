@@ -1,0 +1,158 @@
+(read_file spill://default/QP4Yh11udM70YDwQvf5COkA2wYTmsqtk returned)
+(run_command QP4Yh11udM70YDwQvf5COkA2wYTmsqtk completed with exit code 0)
+.........F....s...                               [100%]
+================================== FAILURES ===================================
+_____________________ TestData.test_invalid [invalid-bin] _____________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0b001'
+
+src\tomli\_re.py:119: ValueError
+___________________ TestData.test_invalid [invalid-hex-01] ____________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0xaaf'
+
+src\tomli\_re.py:119: ValueError
+_____________________ TestData.test_invalid [invalid-oct] _____________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID
+
+... (output truncated to head+tail of 60,033 chars) ...
+
+liibaa.diibaa]
+              offsettime=[1979-05-27T00:32:00.999999-07:00]
+              """
+        obj = tomllib.loads(doc)
+        obj_copy = copy.deepcopy(obj)
+        self.assertEqual(obj_copy, obj)
+        expected_obj = {
+            "bliibaa": {
+                "diibaa": {
+                    "offsettime": [
+                        datetime.datetime(
+                            1979,
+                            5,
+                            27,
+                            0,
+                            32,
+                            0,
+                            999999,
+                            tzinfo=datetime.timezone(datetime.timedelta(hours=-7)),
+                        )
+                    ]
+                }
+            }
+        }
+>       self.assertEqual(obj_copy, expected_obj)
+E       AssertionError: {'bli[93 chars]etime.timezone(datetime.timedelta(seconds=25200)))]}}} != {'bli[93 chars]etime.timezone(datetime.timedelta(days=-1, seconds=61200)))]}}}
+E       - {'bliibaa': {'diibaa': {'offsettime': [datetime.datetime(1979, 5, 27, 0, 32, 0, 999999, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))]}}}
+E       ?                                                                                                                                             ^^
+E       
+E       + {'bliibaa': {'diibaa': {'offsettime': [datetime.datetime(1979, 5, 27, 0, 32, 0, 999999, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=61200)))]}}}
+E       ?                                                                                                                                     +++++++++        ^^
+
+tests\test_misc.py:103: AssertionError
+=========================== short test summary info ===========================
+SUBFAILED[invalid-bin] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[invalid-hex-01] tests/test_data.py::TestData::test_invalid - ValueE...
+SUBFAILED[invalid-oct] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[trailing-us-bin] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-hex] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-oct] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[multiline-inline-table] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[multibyte] tests/test_data.py::TestData::test_valid - tomli._parser...
+SUBFAILED[spec-example-1-compact] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[spec-example-1] tests/test_data.py::TestData::test_valid - Assertio...
+SUBFAILED[array] tests/test_data.py::TestData::test_valid - tomli._parser.TOM...
+SUBFAILED[string-quote-comma-02] tests/test_data.py::TestData::test_valid - t...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[everywhere] tests/test_data.py::TestData::test_valid - tomli._parse...
+SUBFAILED[no-seconds] tests/test_data.py::TestData::test_valid - AssertionErr...
+SUBFAILED[timezone] tests/test_data.py::TestData::test_valid - AssertionError...
+SUBFAILED[array-03] tests/test_data.py::TestData::test_valid - tomli._parser....
+SUBFAILED[key-dotted-06] tests/test_data.py::TestData::test_valid - tomli._pa...
+SUBFAILED[newline-comment] tests/test_data.py::TestData::test_valid - tomli._...
+SUBFAILED[newline] tests/test_data.py::TestData::test_valid - tomli._parser.T...
+SUBFAILED[literals] tests/test_data.py::TestData::test_valid - ValueError: in...
+SUBFAILED[zero] tests/test_data.py::TestData::test_valid - ValueError: invali...
+SUBFAILED[common-22] tests/test_data.py::TestData::test_valid - ValueError: i...
+SUBFAILED[common-27] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-29] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-36] tests/test_data.py::TestData::test_valid - tomli._parser...
+FAILED tests/test_misc.py::TestMiscellaneous::test_deepcopy - AssertionError:...
+28 failed, 16 passed, 1 skipped, 717 subtests passed in 0.49s
+
+[cwd: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-M-hard-c3\h-tl-red\repo]

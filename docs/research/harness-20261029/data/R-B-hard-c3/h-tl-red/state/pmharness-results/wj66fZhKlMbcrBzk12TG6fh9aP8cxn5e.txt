@@ -1,0 +1,138 @@
+(read_file C:/Users/owner/Projects/tinnin/docs/research/harness-20261029/data/R-B-hard-c3/h-tl-red/state/pmharness-results/fcTgEIMRDcCaRUAXGcaOwnKcBXQtmpAV.txt returned)
+(read_file C:/Users/owner/Projects/tinnin/docs/research/harness-20261029/data/R-B-hard-c3/h-tl-red/state/pmharness-results/LHzOq42HcBUsEJEQGtBEhcyIn19OaiW0.txt returned)
+(run_command LHzOq42HcBUsEJEQGtBEhcyIn19OaiW0 completed with exit code 0)
+FAILURES/ERRORS:
+================================== FAILURES ===================================
+SUBFAILED[invalid-bin] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[invalid-hex-01] tests/test_data.py::TestData::test_invalid - ValueE...
+SUBFAILED[invalid-oct] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[trailing-us-bin] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-hex] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-oct] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[multiline-inline-table] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[multibyte] tests/test_data.py::TestData::test_valid - tomli._parser...
+SUBFAILED[spec-example-1-compact] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[spec-example-1] tests/test_data.py::TestData::test_valid - Assertio...
+SUBFAILED[array] tests/test_data.py::TestData::test_valid - tomli._parser.TOM...
+SUBFAILED[string-quote-comma-02] tests/test_data.py::TestData::test_valid - t...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[everywhere] tests/test_data.py::TestData::test_valid - tomli._parse...
+SUBFAILED[no-seconds] tests/test_data.py::TestData::test_valid - AssertionErr...
+SUBFAILED[timezone] tests/test_data.py::TestData::test_valid - AssertionError...
+SUBFAILED[array-03] tests/test_data.py::TestData::test_valid - tomli._parser....
+SUBFAILED[key-dotted-06] tests/test_data.py::TestData::test_valid - tomli._pa...
+SUBFAILED[newline-comment] tests/test_data.py::TestData::test_valid - tomli._...
+SUBFAILED[newline] tests/test_data.py::TestData::test_valid - tomli._parser.T...
+SUBFAILED[literals] tests/test_data.py::TestData::test_valid - ValueError: in...
+SUBFAILED[zero] tests/test_data.py::TestData::test_valid - ValueError: invali...
+SUBFAILED[common-22] tests/test_data.py::TestData::test_valid - ValueError: i...
+SUBFAILED[common-27] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-29] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-36] tests/test_data.py::TestData::test_valid - tomli._parser...
+FAILED tests/test_misc.py::TestMiscellaneous::test_deepcopy - AssertionError:...
+SUMMARY:
+============================= test session starts =============================
+tests\test_error.py .......                                              [ 50%]
+================================== FAILURES ===================================
+                except UnicodeDecodeError:
+                with self.assertRaises(tomllib.TOMLDecodeError):
+E       ValueError: invalid literal for int() with base 10: '0b001'
+src\tomli\_re.py:119: ValueError
+                except UnicodeDecodeError:
+                with self.assertRaises(tomllib.TOMLDecodeError):
+E       ValueError: invalid literal for int() with base 10: '0xaaf'
+src\tomli\_re.py:119: ValueError
+                except UnicodeDecodeError:
+                with self.assertRaises(tomllib.TOMLDecodeError):
+E       ValueError: invalid literal for int() with base 10: '0o77'
+src\tomli\_re.py:119: ValueError
+                except UnicodeDecodeError:
+                with self.assertRaises(tomllib.TOMLDecodeError):
+E       ValueError: invalid literal for int() with base 10: '0b1'
+src\tomli\_re.py:119: ValueError
+                except UnicodeDecodeError:
+                with self.assertRaises(tomllib.TOMLDecodeError):
+E       ValueError: invalid literal for int() with base 10: '0x1'
+src\tomli\_re.py:119: ValueError
+                except UnicodeDecodeError:
+                with self.assertRaises(tomllib.TOMLDecodeError):
+E       ValueError: invalid literal for int() with base 10: '0o1'
+src\tomli\_re.py:119: ValueError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 8)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 7, column 7)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 20, column 4)
+src\tomli\_parser.py:544: TOMLDecodeError
+E               AssertionError: {'tit[46 chars]'}, 'owner': {'name': {'type': 'string', 'valu[858 chars]'}]}} != {'tit[46 chars]'}, 'clients': {'data': [[{'type': 'string', '[858 chars]'}}}}
+tests\test_data.py:47: AssertionError
+E               AssertionError: {'tit[46 chars]'}, 'owner': {'name': {'type': 'string', 'valu[858 chars]'}]}} != {'tit[46 chars]'}, 'clients': {'data': [[{'type': 'string', '[858 chars]'}}}}
+tests\test_data.py:47: AssertionError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 18)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 19)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 12)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 24, column 1)
+src\tomli\_parser.py:544: TOMLDecodeError
+E               AssertionError: {'wit[209 chars]32:00+07:00'}, 'without-seconds-4': {'type': '[44 chars]00'}} != {'wit[209 chars]32:00-07:00'}, 'without-seconds-4': {'type': '[44 chars]00'}}
+tests\test_data.py:47: AssertionError
+E               AssertionError: {'utc': {'type': 'datetime', 'value': '1987[222 chars]00'}} != {'nzdt': {'type': 'datetime', 'value': '198[222 chars]00'}}
+tests\test_data.py:47: AssertionError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 2)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 1)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 17, column 10)
+src\tomli\_parser.py:544: TOMLDecodeError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 14, column 10)
+src\tomli\_parser.py:544: TOMLDecodeError
+E       ValueError: invalid literal for int() with base 10: '0b11010110'
+src\tomli\_re.py:119: ValueError
+E       ValueError: invalid literal for int() with base 10: '0x0'
+src\tomli\_re.py:119: ValueError
+E       ValueError: invalid literal for int() with base 10: '0xDEADBEEF'
+src\tomli\_re.py:119: ValueError
+E               AssertionError: {'odt[117 chars]32:00+07:00'}, 'odt3': {'type': 'datetime', 'v[105 chars]00'}} != {'odt[117 chars]32:00-07:00'}, 'odt3': {'type': 'datetime', 'v[105 chars]00'}}
+tests\test_data.py:47: AssertionError
+E               AssertionError: {'odt[68 chars]6': {'type': 'datetime', 'value': '1979-05-27T07:32:00+07:00'}} != {'odt[68 chars]6': {'type': 'datetime', 'value': '1979-05-27T07:32:00-07:00'}}
+tests\test_data.py:47: AssertionError
+                raise TOMLDecodeError("Unclosed array", src, pos)
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 8, column 1)
+src\tomli\_parser.py:544: TOMLDecodeError
+E       AssertionError: {'bli[93 chars]etime.timezone(datetime.timedelta(seconds=25200)))]}}} != {'bli[93 chars]etime.timezone(datetime.timedelta(days=-1, seconds=61200)))]}}}
+tests\test_misc.py:103: AssertionError
+=========================== short test summary info ===========================
+SUBFAILED[timezone] tests/test_data.py::TestData::test_valid - AssertionError...
+SUBFAILED[literals] tests/test_data.py::TestData::test_valid - ValueError: in...
+SUBFAILED[zero] tests/test_data.py::TestData::test_valid - ValueError: invali...
+SUBFAILED[common-22] tests/test_data.py::TestData::test_valid - ValueError: i...
+FAILED tests/test_misc.py::TestMiscellaneous::test_deepcopy - AssertionError:...
+================== 28 failed, 16 passed, 1 skipped in 0.49s ===================
+
+[cwd: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-B-hard-c3\h-tl-red\repo]

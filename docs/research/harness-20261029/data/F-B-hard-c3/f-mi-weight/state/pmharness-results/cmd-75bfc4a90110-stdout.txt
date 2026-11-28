@@ -1,0 +1,3003 @@
+Trying:
+    seq = ['0', '1', '2']
+Expecting nothing
+ok
+Trying:
+    view = SequenceView(seq)
+Expecting nothing
+ok
+Trying:
+    view
+Expecting:
+    SequenceView(['0', '1', '2'])
+ok
+Trying:
+    seq.append('3')
+Expecting nothing
+ok
+Trying:
+    view
+Expecting:
+    SequenceView(['0', '1', '2', '3'])
+ok
+Trying:
+    view[1]
+Expecting:
+    '1'
+ok
+Trying:
+    view[1:-1]
+Expecting:
+    ['1', '2']
+ok
+Trying:
+    len(view)
+Expecting:
+    4
+ok
+Trying:
+    list(adjacent(lambda x: x == 3, range(6)))
+Expecting:
+    [(False, 0), (False, 1), (True, 2), (True, 3), (True, 4), (False, 5)]
+ok
+Trying:
+    list(adjacent(lambda x: x == 3, range(6), distance=2))
+Expecting:
+    [(False, 0), (True, 1), (True, 2), (True, 3), (True, 4), (True, 5)]
+ok
+Trying:
+    all_unique('ABCB')
+Expecting:
+    False
+ok
+Trying:
+    all_unique('ABCb')
+Expecting:
+    True
+ok
+Trying:
+    all_unique('ABCb', str.lower)
+Expecting:
+    False
+ok
+Trying:
+    obj = (1, 2, 3)
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))
+Expecting:
+    [1, 2, 3]
+ok
+Trying:
+    obj = 1
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))
+Expecting:
+    [1]
+ok
+Trying:
+    obj = None
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(None))
+Expecting:
+    []
+ok
+Trying:
+    obj = 'foo'
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))
+Expecting:
+    ['foo']
+ok
+Trying:
+    obj = {'a': 1}
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))  # Iterate over the dict's keys
+Expecting:
+    ['a']
+ok
+Trying:
+    list(always_iterable(obj, base_type=dict))  # Treat dicts as a unit
+Expecting:
+    [{'a': 1}]
+ok
+Trying:
+    obj = 'foo'
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj, base_type=None))
+Expecting:
+    ['f', 'o', 'o']
+ok
+Trying:
+    print(*always_reversible(x for x in range(3)))
+Expecting:
+    2 1 0
+ok
+Trying:
+    argmax('abcdefghabcd')
+Expecting:
+    7
+ok
+Trying:
+    argmax([0, 1, 2, 3, 3, 2, 1, 0])
+Expecting:
+    3
+ok
+Trying:
+    models =   ['svm', 'random forest', 'knn', 'naïve bayes']
+Expecting nothing
+ok
+Trying:
+    accuracy = [  68,        61,          84,       72      ]
+Expecting nothing
+ok
+Trying:
+    models[argmax(accuracy)]
+Expecting:
+    'knn'
+ok
+Trying:
+    max(accuracy)
+Expecting:
+    84
+ok
+Trying:
+    argmin('efghabcdijkl')
+Expecting:
+    4
+ok
+Trying:
+    argmin([3, 2, 1, 0, 4, 2, 1, 0])
+Expecting:
+    3
+ok
+Trying:
+    def cost(x):
+        "Days for a wound to heal given a subject's age."
+        return x**2 - 20*x + 150
+Expecting nothing
+ok
+Trying:
+    labels =  ['homer', 'marge', 'bart', 'lisa', 'maggie']
+Expecting nothing
+ok
+Trying:
+    ages =    [  35,      30,      10,      9,      1    ]
+Expecting nothing
+ok
+Trying:
+    labels[argmin(ages, key=cost)]
+Expecting:
+    'bart'
+ok
+Trying:
+    min(ages, key=cost)
+Expecting:
+    10
+ok
+Trying:
+    list(batched_by_weight([1, 2, 3, 4, 5], 5, weight=lambda x: x))
+Expecting:
+    [[1, 2], [3], [4], [5]]
+ok
+Trying:
+    list(batched_by_weight([1, 2, 9, 2, 3], 5, weight=lambda x: x))
+Expecting:
+    [[1, 2], [9], [2, 3]]
+ok
+Trying:
+    from itertools import count, islice
+Expecting nothing
+ok
+Trying:
+    list(islice(batched_by_weight(count(1), 1, weight=lambda x: x), 3))
+Expecting:
+    [[1], [2], [3]]
+ok
+Trying:
+    list(batched_by_weight([], 0))
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: max_weight must be greater than zero
+ok
+Trying:
+    iterable = ['a1', 'b1', 'c1', 'a2', 'b2', 'c2', 'b3']
+Expecting nothing
+ok
+Trying:
+    s = bucket(iterable, key=lambda x: x[0])  # Bucket by 1st character
+Expecting nothing
+ok
+Trying:
+    sorted(list(s))  # Get the keys
+Expecting:
+    ['a', 'b', 'c']
+ok
+Trying:
+    a_iterable = s['a']
+Expecting nothing
+ok
+Trying:
+    next(a_iterable)
+Expecting:
+    'a1'
+ok
+Trying:
+    next(a_iterable)
+Expecting:
+    'a2'
+ok
+Trying:
+    list(s['b'])
+Expecting:
+    ['b1', 'b2', 'b3']
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    it = count(1, 2)  # Infinite sequence of odd numbers
+Expecting nothing
+ok
+Trying:
+    key = lambda x: x % 10  # Bucket by last digit
+Expecting nothing
+ok
+Trying:
+    validator = lambda x: x in {1, 3, 5, 7, 9}  # Odd digits only
+Expecting nothing
+ok
+Trying:
+    s = bucket(it, key=key, validator=validator)
+Expecting nothing
+ok
+Trying:
+    2 in s
+Expecting:
+    False
+ok
+Trying:
+    list(s[2])
+Expecting:
+    []
+ok
+Trying:
+    def func(callback=None):
+        for i, c in [(1, 'a'), (2, 'b'), (3, 'c')]:
+            if callback:
+                callback(i, c)
+        return 4
+Expecting nothing
+ok
+Trying:
+    with callback_iter(func) as it:
+        for args, kwargs in it:
+            print(args)
+Expecting:
+    (1, 'a')
+    (2, 'b')
+    (3, 'c')
+ok
+Trying:
+    it.done
+Expecting:
+    True
+ok
+Trying:
+    it.result
+Expecting:
+    4
+ok
+Trying:
+    list(chunked([1, 2, 3, 4, 5, 6], 3))
+Expecting:
+    [[1, 2, 3], [4, 5, 6]]
+ok
+Trying:
+    list(chunked([1, 2, 3, 4, 5, 6, 7, 8], 3))
+Expecting:
+    [[1, 2, 3], [4, 5, 6], [7, 8]]
+ok
+Trying:
+    iterable = [1, 2, 3, 4, 5, 6, 7]
+Expecting nothing
+ok
+Trying:
+    n = 3
+Expecting nothing
+ok
+Trying:
+    list(chunked_even(iterable, n))  # List lengths: 3, 2, 2
+Expecting:
+    [[1, 2, 3], [4, 5], [6, 7]]
+ok
+Trying:
+    list(chunked(iterable, n))  # List lengths: 3, 3, 1
+Expecting:
+    [[1, 2, 3], [4, 5, 6], [7]]
+ok
+Trying:
+    list(circular_shifts(range(4)))
+Expecting:
+    [(0, 1, 2, 3), (1, 2, 3, 0), (2, 3, 0, 1), (3, 0, 1, 2)]
+ok
+Trying:
+    list(circular_shifts(range(4), 2))
+Expecting:
+    [(0, 1, 2, 3), (2, 3, 0, 1)]
+ok
+Trying:
+    list(circular_shifts(range(4), -1))
+Expecting:
+    [(0, 1, 2, 3), (3, 0, 1, 2), (2, 3, 0, 1), (1, 2, 3, 0)]
+ok
+Trying:
+    list(classify_unique('otto'))    # doctest: +NORMALIZE_WHITESPACE
+Expecting:
+    [('o', True,  True),
+     ('t', True,  True),
+     ('t', False, False),
+     ('o', True,  False)]
+ok
+Trying:
+    iterable = [(1, 2), ([3, 4], [[5], [6]])]
+Expecting nothing
+ok
+Trying:
+    list(collapse(iterable))
+Expecting:
+    [1, 2, 3, 4, 5, 6]
+ok
+Trying:
+    iterable = ['ab', ('cd', 'ef'), ['gh', 'ij']]
+Expecting nothing
+ok
+Trying:
+    list(collapse(iterable, base_type=tuple))
+Expecting:
+    ['ab', ('cd', 'ef'), 'gh', 'ij']
+ok
+Trying:
+    iterable = [('a', ['b']), ('c', ['d'])]
+Expecting nothing
+ok
+Trying:
+    list(collapse(iterable))  # Fully flattened
+Expecting:
+    ['a', 'b', 'c', 'd']
+ok
+Trying:
+    list(collapse(iterable, levels=1))  # Only one level flattened
+Expecting:
+    ['a', ['b'], 'c', ['d']]
+ok
+Trying:
+    combination_index('adf', 'abcdefg')
+Expecting:
+    10
+ok
+Trying:
+    combination_with_replacement_index('adf', 'abcdefg')
+Expecting:
+    20
+ok
+Trying:
+    iterable = [1, 10, 11, 12, 20, 30, 31, 32, 33, 40]
+Expecting nothing
+ok
+Trying:
+    for group in consecutive_groups(iterable):
+        print(list(group))
+Expecting:
+    [1]
+    [10, 11, 12]
+    [20]
+    [30, 31, 32, 33]
+    [40]
+ok
+Trying:
+    iterable = 'abcdfgilmnop'
+Expecting nothing
+ok
+Trying:
+    ordering = ord
+Expecting nothing
+ok
+Trying:
+    for group in consecutive_groups(iterable, ordering):
+        print(list(group))
+Expecting:
+    ['a', 'b', 'c', 'd']
+    ['f', 'g']
+    ['i']
+    ['l', 'm', 'n', 'o', 'p']
+ok
+Trying:
+    iterable = [1, 2, 11, 12, 21, 22]
+Expecting nothing
+ok
+Trying:
+    saved_groups = []
+Expecting nothing
+ok
+Trying:
+    for group in consecutive_groups(iterable):
+        saved_groups.append(list(group))  # Copy group elements
+Expecting nothing
+ok
+Trying:
+    saved_groups
+Expecting:
+    [[1, 2], [11, 12], [21, 22]]
+ok
+Trying:
+    iterable = [b'12345', b'123', b'12345678', b'1', b'1', b'12', b'1']
+Expecting nothing
+ok
+Trying:
+    list(constrained_batches(iterable, 10))
+Expecting:
+    [(b'12345', b'123'), (b'12345678', b'1', b'1'), (b'12', b'1')]
+ok
+Trying:
+    iterable = [b'12345', b'123', b'12345678', b'1', b'1', b'12', b'1']
+Expecting nothing
+ok
+Trying:
+    list(constrained_batches(iterable, 10, max_count = 2))
+Expecting:
+    [(b'12345', b'123'), (b'12345678', b'1'), (b'1', b'12'), (b'1',)]
+ok
+Trying:
+    @consumer
+    def tally():
+        i = 0
+        while True:
+            print('Thing number %s is %s.' % (i, (yield)))
+            i += 1
+Expecting nothing
+ok
+Trying:
+    t = tally()
+Expecting nothing
+ok
+Trying:
+    t.send('red')
+Expecting:
+    Thing number 0 is red.
+ok
+Trying:
+    t.send('fish')
+Expecting:
+    Thing number 1 is fish.
+ok
+Trying:
+    list(count_cycle('AB', 3))
+Expecting:
+    [(0, 'A'), (0, 'B'), (1, 'A'), (1, 'B'), (2, 'A'), (2, 'B')]
+ok
+Trying:
+    iterable = map(str, range(10))
+Expecting nothing
+ok
+Trying:
+    it = countable(iterable)
+Expecting nothing
+ok
+Trying:
+    it.items_seen
+Expecting:
+    0
+ok
+Trying:
+    next(it), next(it)
+Expecting:
+    ('0', '1')
+ok
+Trying:
+    list(it)
+Expecting:
+    ['2', '3', '4', '5', '6', '7', '8', '9']
+ok
+Trying:
+    it.items_seen
+Expecting:
+    10
+ok
+Trying:
+    for d in derangements(['Alice', 'Bob', 'Carol', 'Dave']):
+       print(', '.join(d))
+Expecting:
+    Bob, Alice, Dave, Carol
+    Bob, Carol, Dave, Alice
+    Bob, Dave, Alice, Carol
+    Carol, Alice, Dave, Bob
+    Carol, Dave, Alice, Bob
+    Carol, Dave, Bob, Alice
+    Dave, Alice, Bob, Carol
+    Dave, Carol, Alice, Bob
+    Dave, Carol, Bob, Alice
+ok
+Trying:
+    sorted(derangements(range(3), 2))
+Expecting:
+    [(1, 0), (1, 2), (2, 0)]
+ok
+Trying:
+    sorted(derangements([0, 2, 3], 2))
+Expecting:
+    [(2, 0), (2, 3), (3, 0)]
+ok
+Trying:
+    names = ['Alice', 'Bob', 'Bob']
+Expecting nothing
+ok
+Trying:
+    list(derangements(names))
+Expecting:
+    [('Bob', 'Bob', 'Alice'), ('Bob', 'Alice', 'Bob')]
+ok
+Trying:
+    deduped = [f'{name}{index}' for index, name in enumerate(names)]
+Expecting nothing
+ok
+Trying:
+    list(derangements(deduped))
+Expecting:
+    [('Bob1', 'Bob2', 'Alice0'), ('Bob2', 'Alice0', 'Bob1')]
+ok
+Trying:
+    import cmath
+Expecting nothing
+ok
+Trying:
+    xarr = [1, 2-1j, -1j, -1+2j]  # time domain
+Expecting nothing
+ok
+Trying:
+    Xarr = [2, -2-2j, -2j, 4+4j]  # frequency domain
+Expecting nothing
+ok
+Trying:
+    magnitudes, phases = zip(*map(cmath.polar, Xarr))
+Expecting nothing
+ok
+Trying:
+    all(map(cmath.isclose, dft(xarr), Xarr))
+Expecting:
+    True
+ok
+Trying:
+    from itertools import accumulate
+Expecting nothing
+ok
+Trying:
+    iterable = accumulate([0, 1, 2, 3, 4])  # produces 0, 1, 3, 6, 10
+Expecting nothing
+ok
+Trying:
+    list(difference(iterable))
+Expecting:
+    [0, 1, 2, 3, 4]
+ok
+Trying:
+    iterable = [1, 2, 6, 24, 120]
+Expecting nothing
+ok
+Trying:
+    func = lambda x, y: x // y
+Expecting nothing
+ok
+Trying:
+    list(difference(iterable, func))
+Expecting:
+    [1, 2, 3, 4, 5]
+ok
+Trying:
+    it = [10, 11, 13, 16]  # from accumulate([1, 2, 3], initial=10)
+Expecting nothing
+ok
+Trying:
+    list(difference(it, initial=10))
+Expecting:
+    [1, 2, 3]
+ok
+Trying:
+    list(distinct_combinations([0, 0, 1], 2))
+Expecting:
+    [(0, 0), (0, 1)]
+ok
+Trying:
+    sorted(distinct_permutations([1, 0, 1]))
+Expecting:
+    [(0, 1, 1), (1, 0, 1), (1, 1, 0)]
+ok
+Trying:
+    sorted(distinct_permutations([1, 0, 1], r=2))
+Expecting:
+    [(0, 1), (1, 0), (1, 1)]
+ok
+Trying:
+    sorted(distinct_permutations(range(3), r=2))
+Expecting:
+    [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)]
+ok
+Trying:
+    group_1, group_2 = distribute(2, [1, 2, 3, 4, 5, 6])
+Expecting nothing
+ok
+Trying:
+    list(group_1)
+Expecting:
+    [1, 3, 5]
+ok
+Trying:
+    list(group_2)
+Expecting:
+    [2, 4, 6]
+ok
+Trying:
+    children = distribute(3, [1, 2, 3, 4, 5, 6, 7])
+Expecting nothing
+ok
+Trying:
+    [list(c) for c in children]
+Expecting:
+    [[1, 4, 7], [2, 5], [3, 6]]
+ok
+Trying:
+    children = distribute(5, [1, 2, 3])
+Expecting nothing
+ok
+Trying:
+    [list(c) for c in children]
+Expecting:
+    [[1], [2], [3], [], []]
+ok
+Trying:
+    group_1, group_2 = divide(2, [1, 2, 3, 4, 5, 6])
+Expecting nothing
+ok
+Trying:
+    list(group_1)
+Expecting:
+    [1, 2, 3]
+ok
+Trying:
+    list(group_2)
+Expecting:
+    [4, 5, 6]
+ok
+Trying:
+    children = divide(3, [1, 2, 3, 4, 5, 6, 7])
+Expecting nothing
+ok
+Trying:
+    [list(c) for c in children]
+Expecting:
+    [[1, 2, 3], [4, 5], [6, 7]]
+ok
+Trying:
+    children = divide(5, [1, 2, 3])
+Expecting nothing
+ok
+Trying:
+    [list(c) for c in children]
+Expecting:
+    [[1], [2], [3], [], []]
+ok
+Trying:
+    iterable = [{'a': 1, 'b': 2}, {'a': 40, 'b': 60}]
+Expecting nothing
+ok
+Trying:
+    list(doublestarmap(lambda a, b: a + b, iterable))
+Expecting:
+    [3, 100]
+ok
+Trying:
+    list(duplicates_everseen('mississippi'))
+Expecting:
+    ['s', 'i', 's', 's', 'i', 'p', 'i']
+ok
+Trying:
+    list(duplicates_everseen('AaaBbbCccAaa', str.lower))
+Expecting:
+    ['a', 'a', 'b', 'b', 'c', 'c', 'A', 'a', 'a']
+ok
+Trying:
+    list(duplicates_justseen('mississippi'))
+Expecting:
+    ['s', 's', 'p']
+ok
+Trying:
+    list(duplicates_justseen('AaaBbbCccAaa', str.lower))
+Expecting:
+    ['a', 'a', 'b', 'b', 'c', 'c', 'a', 'a']
+ok
+Trying:
+    exactly_n([True, True, False], 2)
+Expecting:
+    True
+ok
+Trying:
+    exactly_n([True, True, False], 1)
+Expecting:
+    False
+ok
+Trying:
+    exactly_n([0, 1, 2, 3, 4, 5], 3, lambda x: x < 3)
+Expecting:
+    True
+ok
+Trying:
+    data = 'abcdefghijklmnopqrstuvwxyz'
+Expecting nothing
+ok
+Trying:
+    list(extract(data, [7, 4, 11, 11, 14]))
+Expecting:
+    ['h', 'e', 'l', 'l', 'o']
+ok
+Trying:
+    iterable = ['1', '2', 'three', '4', None]
+Expecting nothing
+ok
+Trying:
+    list(filter_except(int, iterable, ValueError, TypeError))
+Expecting:
+    ['1', '2', '4']
+ok
+Trying:
+    elems = ['1', 'a', '2', 'b', '3']
+Expecting nothing
+ok
+Trying:
+    list(filter_map(lambda s: int(s) if s.isnumeric() else None, elems))
+Expecting:
+    [1, 2, 3]
+ok
+Trying:
+    first([0, 1, 2, 3])
+Expecting:
+    0
+ok
+Trying:
+    first([], 'some default')
+Expecting:
+    'some default'
+ok
+Trying:
+    list(gray_product('AB','CD'))
+Expecting:
+    [('A', 'C'), ('B', 'C'), ('B', 'D'), ('A', 'D')]
+ok
+Trying:
+    iterable = 'aAAbBBcCC'
+Expecting nothing
+ok
+Trying:
+    keyfunc = lambda k: k.upper()
+Expecting nothing
+ok
+Trying:
+    valuefunc = lambda v: v.lower()
+Expecting nothing
+ok
+Trying:
+    reducefunc = lambda g: ''.join(g)
+Expecting nothing
+ok
+Trying:
+    list(groupby_transform(iterable, keyfunc, valuefunc, reducefunc))
+Expecting:
+    [('A', 'aaa'), ('B', 'bbb'), ('C', 'ccc')]
+ok
+Trying:
+    from operator import itemgetter
+Expecting nothing
+ok
+Trying:
+    keys = [0, 0, 1, 1, 1, 2, 2, 2, 3]
+Expecting nothing
+ok
+Trying:
+    values = 'abcdefghi'
+Expecting nothing
+ok
+Trying:
+    iterable = zip(keys, values)
+Expecting nothing
+ok
+Trying:
+    grouper = groupby_transform(iterable, itemgetter(0), itemgetter(1))
+Expecting nothing
+ok
+Trying:
+    [(k, ''.join(g)) for k, g in grouper]
+Expecting:
+    [(0, 'ab'), (1, 'cde'), (2, 'fgh'), (3, 'i')]
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    all_chunks = ichunked(count(), 4)
+Expecting nothing
+ok
+Trying:
+    c_1, c_2, c_3 = next(all_chunks), next(all_chunks), next(all_chunks)
+Expecting nothing
+ok
+Trying:
+    list(c_2)  # c_1's elements have been cached; c_3's haven't been
+Expecting:
+    [4, 5, 6, 7]
+ok
+Trying:
+    list(c_1)
+Expecting:
+    [0, 1, 2, 3]
+ok
+Trying:
+    list(c_3)
+Expecting:
+    [8, 9, 10, 11]
+ok
+Trying:
+    import cmath
+Expecting nothing
+ok
+Trying:
+    xarr = [1, 2-1j, -1j, -1+2j]  # time domain
+Expecting nothing
+ok
+Trying:
+    Xarr = [2, -2-2j, -2j, 4+4j]  # frequency domain
+Expecting nothing
+ok
+Trying:
+    all(map(cmath.isclose, idft(Xarr), xarr))
+Expecting:
+    True
+ok
+Trying:
+    iequals("abc", ['a', 'b', 'c'], ('a', 'b', 'c'), iter("abc"))
+Expecting:
+    True
+ok
+Trying:
+    iequals("abc", "acb")
+Expecting:
+    False
+ok
+Trying:
+    ilen(sieve(1000))
+Expecting:
+    168
+ok
+Trying:
+    list(interleave([1, 2, 3], [4, 5], [6, 7, 8]))
+Expecting:
+    [1, 4, 6, 2, 5, 7]
+ok
+Trying:
+    iterables = [1, 2, 3, 4, 5], ['a', 'b']
+Expecting nothing
+ok
+Trying:
+    list(interleave_evenly(iterables))
+Expecting:
+    [1, 2, 'a', 3, 4, 'b', 5]
+ok
+Trying:
+    iterables = [[1, 2, 3], [4, 5], [6, 7, 8]]
+Expecting nothing
+ok
+Trying:
+    list(interleave_evenly(iterables))
+Expecting:
+    [1, 6, 4, 2, 7, 3, 8, 5]
+ok
+Trying:
+    from itertools import combinations, repeat
+Expecting nothing
+ok
+Trying:
+    iterables = [combinations(range(4), 2), ['a', 'b', 'c']]
+Expecting nothing
+ok
+Trying:
+    lengths = [4 * (4 - 1) // 2, 3]
+Expecting nothing
+ok
+Trying:
+    list(interleave_evenly(iterables, lengths=lengths))
+Expecting:
+    [(0, 1), (0, 2), 'a', (0, 3), (1, 2), 'b', (1, 3), (2, 3), 'c']
+ok
+Trying:
+    list(interleave_longest([1, 2, 3], [4, 5], [6, 7, 8]))
+Expecting:
+    [1, 4, 6, 2, 5, 7, 3, 8]
+ok
+Trying:
+    iterables = [1, 2, 3], 'abc', (True, False, None)
+Expecting nothing
+ok
+Trying:
+    list(intersperse('!', [1, 2, 3, 4, 5]))
+Expecting:
+    [1, '!', 2, '!', 3, '!', 4, '!', 5]
+ok
+Trying:
+    list(intersperse(None, [1, 2, 3, 4, 5], n=2))
+Expecting:
+    [1, 2, None, 3, 4, None, 5]
+ok
+Trying:
+    is_sorted(['1', '2', '3', '4', '5'], key=int)
+Expecting:
+    True
+ok
+Trying:
+    is_sorted([5, 4, 3, 1, 2], reverse=True)
+Expecting:
+    False
+ok
+Trying:
+    is_sorted([1, 2, 2])
+Expecting:
+    True
+ok
+Trying:
+    is_sorted([1, 2, 2], strict=True)
+Expecting:
+    False
+ok
+Trying:
+    iterator = iter('abcdefgh')
+Expecting nothing
+ok
+Trying:
+    list(islice_extended(iterator, -4, -1))
+Expecting:
+    ['e', 'f', 'g']
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    list(islice_extended(count(), 110, 99, -2))
+Expecting:
+    [110, 108, 106, 104, 102, 100]
+ok
+Trying:
+    iterator = map(str, count())
+Expecting nothing
+ok
+Trying:
+    it = islice_extended(iterator)[10:20:2]
+Expecting nothing
+ok
+Trying:
+    list(it)
+Expecting:
+    ['10', '12', '14', '16', '18']
+ok
+Trying:
+    from itertools import chain
+Expecting nothing
+ok
+Trying:
+    def breaks_at_five(x):
+        while True:
+            if x >= 5:
+                raise RuntimeError
+            yield x
+            x += 1
+Expecting nothing
+ok
+Trying:
+    it_1 = iter_suppress(breaks_at_five(1), RuntimeError)
+Expecting nothing
+ok
+Trying:
+    it_2 = iter_suppress(breaks_at_five(2), RuntimeError)
+Expecting nothing
+ok
+Trying:
+    list(chain(it_1, it_2))
+Expecting:
+    [1, 2, 3, 4, 2, 3, 4]
+ok
+Trying:
+    take(10, iterate(lambda x: 2*x, 1))
+Expecting:
+    [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+ok
+Trying:
+    collatz = lambda x: 3*x + 1 if x%2==1 else x // 2
+Expecting nothing
+ok
+Trying:
+    list(takewhile_inclusive(lambda x: x!=1, iterate(collatz, 10)))
+Expecting:
+    [10, 5, 16, 8, 4, 2, 1]
+ok
+Trying:
+    user_scores = {'elliot': 50, 'claris': 60}
+Expecting nothing
+ok
+Trying:
+    user_times = {'elliot': 30, 'claris': 40}
+Expecting nothing
+ok
+Trying:
+    join_mappings(score=user_scores, time=user_times)
+Expecting:
+    {'elliot': {'score': 50, 'time': 30}, 'claris': {'score': 60, 'time': 40}}
+ok
+Trying:
+    last([0, 1, 2, 3])
+Expecting:
+    3
+ok
+Trying:
+    last([], 'some default')
+Expecting:
+    'some default'
+ok
+Trying:
+    list(locate([0, 1, 1, 0, 1, 0, 0]))
+Expecting:
+    [1, 2, 4]
+ok
+Trying:
+    list(locate(['a', 'b', 'c', 'b'], lambda x: x == 'b'))
+Expecting:
+    [1, 3]
+ok
+Trying:
+    iterable = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+Expecting nothing
+ok
+Trying:
+    pred = lambda *args: args == (1, 2, 3)
+Expecting nothing
+ok
+Trying:
+    list(locate(iterable, pred=pred, window_size=3))
+Expecting:
+    [1, 5, 9]
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    from more_itertools import seekable
+Expecting nothing
+ok
+Trying:
+    source = (3 * n + 1 if (n % 2) else n // 2 for n in count())
+Expecting nothing
+ok
+Trying:
+    it = seekable(source)
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x > 100
+Expecting nothing
+ok
+Trying:
+    indexes = locate(it, pred=pred)
+Expecting nothing
+ok
+Trying:
+    i = next(indexes)
+Expecting nothing
+ok
+Trying:
+    it.seek(i)
+Expecting nothing
+ok
+Trying:
+    next(it)
+Expecting:
+    106
+ok
+Trying:
+    ''.join(longest_common_prefix(['abcd', 'abc', 'abf']))
+Expecting:
+    'ab'
+ok
+Trying:
+    iterable = (None, False, None, 1, 2, None, 3, False, None)
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x in {None, False, ''}
+Expecting nothing
+ok
+Trying:
+    list(lstrip(iterable, pred))
+Expecting:
+    [1, 2, None, 3, False, None]
+ok
+Trying:
+    from more_itertools import chunked
+Expecting nothing
+ok
+Trying:
+    chunker = make_decorator(chunked, result_index=0)
+Expecting nothing
+ok
+Trying:
+    @chunker(3)
+    def iter_range(n):
+        return iter(range(n))
+Expecting nothing
+ok
+Trying:
+    list(iter_range(9))
+Expecting:
+    [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
+ok
+Trying:
+    truth_serum = make_decorator(filter, result_index=1)
+Expecting nothing
+ok
+Trying:
+    @truth_serum(bool)
+    def boolean_test():
+        return [0, 1, '', ' ', False, True]
+Expecting nothing
+ok
+Trying:
+    list(boolean_test())
+Expecting:
+    [1, ' ', True]
+ok
+Trying:
+    from more_itertools import peekable
+Expecting nothing
+ok
+Trying:
+    peekable_function = make_decorator(peekable)
+Expecting nothing
+ok
+Trying:
+    @peekable_function()
+    def str_range(*args):
+        return (str(x) for x in range(*args))
+Expecting nothing
+ok
+Trying:
+    it = str_range(1, 20, 2)
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it)
+Expecting:
+    ('1', '3', '5')
+ok
+Trying:
+    it.peek()
+Expecting:
+    '7'
+ok
+Trying:
+    next(it)
+Expecting:
+    '7'
+ok
+Trying:
+    iterable = ['1', '2', 'three', '4', None]
+Expecting nothing
+ok
+Trying:
+    list(map_except(int, iterable, ValueError, TypeError))
+Expecting:
+    [1, 2, 4]
+ok
+Trying:
+    from math import sqrt
+Expecting nothing
+ok
+Trying:
+    iterable = list(range(-5, 5))
+Expecting nothing
+ok
+Trying:
+    iterable
+Expecting:
+    [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4]
+ok
+Trying:
+    list(map_if(iterable, lambda x: x > 3, lambda x: 'toobig'))
+Expecting:
+    [-5, -4, -3, -2, -1, 0, 1, 2, 3, 'toobig']
+ok
+Trying:
+    list(map_if(iterable, lambda x: x >= 0,
+    lambda x: f'{sqrt(x):.2f}', lambda x: None))
+Expecting:
+    [None, None, None, None, None, '0.00', '1.00', '1.41', '1.73', '2.00']
+ok
+Trying:
+    keyfunc = lambda x: x.upper()
+Expecting nothing
+ok
+Trying:
+    result = map_reduce('abbccc', keyfunc)
+Expecting nothing
+ok
+Trying:
+    sorted(result.items())
+Expecting:
+    [('A', ['a']), ('B', ['b', 'b']), ('C', ['c', 'c', 'c'])]
+ok
+Trying:
+    keyfunc = lambda x: x.upper()
+Expecting nothing
+ok
+Trying:
+    valuefunc = lambda x: 1
+Expecting nothing
+ok
+Trying:
+    result = map_reduce('abbccc', keyfunc, valuefunc)
+Expecting nothing
+ok
+Trying:
+    sorted(result.items())
+Expecting:
+    [('A', [1]), ('B', [1, 1]), ('C', [1, 1, 1])]
+ok
+Trying:
+    keyfunc = lambda x: x.upper()
+Expecting nothing
+ok
+Trying:
+    valuefunc = lambda x: 1
+Expecting nothing
+ok
+Trying:
+    reducefunc = sum
+Expecting nothing
+ok
+Trying:
+    result = map_reduce('abbccc', keyfunc, valuefunc, reducefunc)
+Expecting nothing
+ok
+Trying:
+    sorted(result.items())
+Expecting:
+    [('A', 1), ('B', 2), ('C', 3)]
+ok
+Trying:
+    all_items = range(30)
+Expecting nothing
+ok
+Trying:
+    items = [x for x in all_items if 10 <= x <= 20]  # Filter
+Expecting nothing
+ok
+Trying:
+    keyfunc = lambda x: x % 2  # Evens map to 0; odds to 1
+Expecting nothing
+ok
+Trying:
+    categories = map_reduce(items, keyfunc=keyfunc)
+Expecting nothing
+ok
+Trying:
+    sorted(categories.items())
+Expecting:
+    [(0, [10, 12, 14, 16, 18, 20]), (1, [11, 13, 15, 17, 19])]
+ok
+Trying:
+    summaries = map_reduce(items, keyfunc=keyfunc, reducefunc=sum)
+Expecting nothing
+ok
+Trying:
+    sorted(summaries.items())
+Expecting:
+    [(0, 90), (1, 75)]
+ok
+Trying:
+    list(mark_ends('ABC'))
+Expecting:
+    [(True, False, 'A'), (False, False, 'B'), (False, True, 'C')]
+ok
+Trying:
+    iterable = ['Header', 100, 200, 'Footer']
+Expecting nothing
+ok
+Trying:
+    total = 0
+Expecting nothing
+ok
+Trying:
+    for is_first, is_last, item in mark_ends(iterable):
+        if is_first:
+            continue  # Skip the header
+        if is_last:
+            continue  # Skip the footer
+        total += item
+Expecting nothing
+ok
+Trying:
+    print(total)
+Expecting:
+    300
+ok
+Trying:
+    minmax([3, 1, 5])
+Expecting:
+    (1, 5)
+ok
+Trying:
+    minmax(4, 2, 6)
+Expecting:
+    (2, 6)
+ok
+Trying:
+    minmax([5, 30], key=str)  # '30' sorts before '5'
+Expecting:
+    (30, 5)
+ok
+Trying:
+    minmax([], default=(0, 0))
+Expecting:
+    (0, 0)
+ok
+Trying:
+    nth_combination_with_replacement(range(5), 3, 5)
+Expecting:
+    (0, 1, 1)
+ok
+Trying:
+    nth_or_last([0, 1, 2, 3], 2)
+Expecting:
+    2
+ok
+Trying:
+    nth_or_last([0, 1], 2)
+Expecting:
+    1
+ok
+Trying:
+    nth_or_last([], 0, 'some default')
+Expecting:
+    'some default'
+ok
+Trying:
+    nth_permutation('ghijk', 2, 5)
+Expecting:
+    ('h', 'i')
+ok
+Trying:
+    nth_prime(0)
+Expecting:
+    2
+ok
+Trying:
+    nth_prime(100)
+Expecting:
+    547
+ok
+Trying:
+    nth_prime(200_000_000, approximate=True)  # Exact result is 4222234763
+Expecting:
+    4217820427
+ok
+Trying:
+    nth_product(8, range(2), range(2), range(2), range(2))
+Expecting:
+    (1, 0, 0, 0)
+ok
+Trying:
+    nth_product(8, range(2), repeat=4)
+Expecting:
+    (1, 0, 0, 0)
+ok
+Trying:
+    list(numeric_range(3.5))
+Expecting:
+    [0.0, 1.0, 2.0, 3.0]
+ok
+Trying:
+    from decimal import Decimal
+Expecting nothing
+ok
+Trying:
+    start = Decimal('2.1')
+Expecting nothing
+ok
+Trying:
+    stop = Decimal('5.1')
+Expecting nothing
+ok
+Trying:
+    list(numeric_range(start, stop))
+Expecting:
+    [Decimal('2.1'), Decimal('3.1'), Decimal('4.1')]
+ok
+Trying:
+    from fractions import Fraction
+Expecting nothing
+ok
+Trying:
+    start = Fraction(1, 2)  # Start at 1/2
+Expecting nothing
+ok
+Trying:
+    stop = Fraction(5, 2)  # End at 5/2
+Expecting nothing
+ok
+Trying:
+    step = Fraction(1, 2)  # Count by 1/2
+Expecting nothing
+ok
+Trying:
+    list(numeric_range(start, stop, step))
+Expecting:
+    [Fraction(1, 2), Fraction(1, 1), Fraction(3, 2), Fraction(2, 1)]
+ok
+Trying:
+    list(numeric_range(3, -1, -1.0))
+Expecting:
+    [3.0, 2.0, 1.0, 0.0]
+ok
+Trying:
+    import datetime
+Expecting nothing
+ok
+Trying:
+    start = datetime.datetime(2019, 1, 1)
+Expecting nothing
+ok
+Trying:
+    stop = datetime.datetime(2019, 1, 3)
+Expecting nothing
+ok
+Trying:
+    step = datetime.timedelta(days=1)
+Expecting nothing
+ok
+Trying:
+    items = iter(numeric_range(start, stop, step))
+Expecting nothing
+ok
+Trying:
+    next(items)
+Expecting:
+    datetime.datetime(2019, 1, 1, 0, 0)
+ok
+Trying:
+    next(items)
+Expecting:
+    datetime.datetime(2019, 1, 2, 0, 0)
+ok
+Trying:
+    it = []
+Expecting nothing
+ok
+Trying:
+    one(it)  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: too few items in iterable (expected 1)'
+ok
+Trying:
+    too_short = IndexError('too few items')
+Expecting nothing
+ok
+Trying:
+    one(it, too_short=too_short)  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    IndexError: too few items
+ok
+Trying:
+    it = ['too', 'many']
+Expecting nothing
+ok
+Trying:
+    one(it)  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: Expected exactly one item in iterable, but got 'too',
+    'many', and perhaps more.
+ok
+Trying:
+    too_long = RuntimeError
+Expecting nothing
+ok
+Trying:
+    one(it, too_long=too_long)  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    RuntimeError
+ok
+Trying:
+    only([], default='missing')
+Expecting:
+    'missing'
+ok
+Trying:
+    only([1])
+Expecting:
+    1
+ok
+Trying:
+    only([1, 2])  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: Expected exactly one item in iterable, but got 1, 2,
+     and perhaps more.'
+ok
+Trying:
+    only([1, 2], too_long=TypeError)  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    TypeError
+ok
+Trying:
+    from operator import mul
+Expecting nothing
+ok
+Trying:
+    list(outer_product(mul, range(1, 4), range(1, 6)))
+Expecting:
+    [(1, 2, 3, 4, 5), (2, 4, 6, 8, 10), (3, 6, 9, 12, 15)]
+ok
+Trying:
+    xs = ['A', 'B', 'A', 'A', 'B', 'B', 'A', 'A', 'B', 'B']
+Expecting nothing
+ok
+Trying:
+    ys = ['X', 'X', 'X', 'Y', 'Z', 'Z', 'Y', 'Y', 'Z', 'Z']
+Expecting nothing
+ok
+Trying:
+    pair_counts = Counter(zip(xs, ys))
+Expecting nothing
+ok
+Trying:
+    count_rows = lambda x, y: pair_counts[x, y]
+Expecting nothing
+ok
+Trying:
+    list(outer_product(count_rows, sorted(set(xs)), sorted(set(ys))))
+Expecting:
+    [(2, 3, 0), (1, 0, 4)]
+ok
+Trying:
+    animals = ['cat', 'wolf', 'mouse']
+Expecting nothing
+ok
+Trying:
+    list(outer_product(min, animals, animals, key=len))
+Expecting:
+    [('cat', 'cat', 'cat'), ('cat', 'wolf', 'wolf'), ('cat', 'wolf', 'mouse')]
+ok
+Trying:
+    list(padded([1, 2, 3], '?', 5))
+Expecting:
+    [1, 2, 3, '?', '?']
+ok
+Trying:
+    list(padded([1, 2, 3, 4], n=3, next_multiple=True))
+Expecting:
+    [1, 2, 3, 4, None, None]
+ok
+Trying:
+    list(islice(padded([1, 2, 3], '?'), 5))
+Expecting:
+    [1, 2, 3, '?', '?']
+ok
+Trying:
+    list(islice(padded([1, 2, 3, 4, 5, 6, 7, 8], '?'), 5))
+Expecting:
+    [1, 2, 3, 4, 5]
+ok
+Trying:
+    list(partial_product('AB', 'C', 'DEF'))
+Expecting:
+    [('A', 'C', 'D'), ('B', 'C', 'D'), ('B', 'C', 'E'), ('B', 'C', 'F')]
+ok
+Trying:
+    iterable = 'abc'
+Expecting nothing
+ok
+Trying:
+    for part in partitions(iterable):
+        print([''.join(p) for p in part])
+Expecting:
+    ['abc']
+    ['a', 'bc']
+    ['ab', 'c']
+    ['a', 'b', 'c']
+ok
+Trying:
+    p = peekable(['a', 'b'])
+Expecting nothing
+ok
+Trying:
+    p.peek()
+Expecting:
+    'a'
+ok
+Trying:
+    next(p)
+Expecting:
+    'a'
+ok
+Trying:
+    p = peekable([])
+Expecting nothing
+ok
+Trying:
+    p.peek('hi')
+Expecting:
+    'hi'
+ok
+Trying:
+    p = peekable([1, 2, 3])
+Expecting nothing
+ok
+Trying:
+    p.prepend(10, 11, 12)
+Expecting nothing
+ok
+Trying:
+    next(p)
+Expecting:
+    10
+ok
+Trying:
+    p.peek()
+Expecting:
+    11
+ok
+Trying:
+    list(p)
+Expecting:
+    [11, 12, 1, 2, 3]
+ok
+Trying:
+    p = peekable(['a', 'b', 'c', 'd'])
+Expecting nothing
+ok
+Trying:
+    p[0]
+Expecting:
+    'a'
+ok
+Trying:
+    p[1]
+Expecting:
+    'b'
+ok
+Trying:
+    next(p)
+Expecting:
+    'a'
+ok
+Trying:
+    p = peekable(['a', 'b'])
+Expecting nothing
+ok
+Trying:
+    if p:  # peekable has items
+        list(p)
+Expecting:
+    ['a', 'b']
+ok
+Trying:
+    if not p:  # peekable is exhausted
+        list(p)
+Expecting:
+    []
+ok
+Trying:
+    p = peekable([1, 2, 3])
+Expecting nothing
+ok
+Trying:
+    p.prepend(10, 11, 12)
+Expecting nothing
+ok
+Trying:
+    next(p)
+Expecting:
+    10
+ok
+Trying:
+    list(p)
+Expecting:
+    [11, 12, 1, 2, 3]
+ok
+Trying:
+    p = peekable([])
+Expecting nothing
+ok
+Trying:
+    next(p)
+Expecting:
+    Traceback (most recent call last):
+      ...
+    StopIteration
+ok
+Trying:
+    p.prepend(1)
+Expecting nothing
+ok
+Trying:
+    next(p)
+Expecting:
+    1
+ok
+Trying:
+    next(p)
+Expecting:
+    Traceback (most recent call last):
+      ...
+    StopIteration
+ok
+Trying:
+    permutation_index([1, 3, 2], range(5))
+Expecting:
+    19
+ok
+Trying:
+    product_index([8, 2], range(10), range(5))
+Expecting:
+    42
+ok
+Trying:
+    product_index([8, 0, 7], range(10), repeat=3)
+Expecting:
+    807
+ok
+Trying:
+    list(repeat_each('ABC', 3))
+Expecting:
+    ['A', 'A', 'A', 'B', 'B', 'B', 'C', 'C', 'C']
+ok
+Trying:
+    list(islice(repeat_last(range(3)), 5))
+Expecting:
+    [0, 1, 2, 2, 2]
+ok
+Trying:
+    list(islice(repeat_last(range(0), 42), 5))
+Expecting:
+    [42, 42, 42, 42, 42]
+ok
+Trying:
+    iterable = [1, 1, 0, 1, 1, 0, 1, 1]
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x == 0
+Expecting nothing
+ok
+Trying:
+    substitutes = (2, 3)
+Expecting nothing
+ok
+Trying:
+    list(replace(iterable, pred, substitutes))
+Expecting:
+    [1, 1, 2, 3, 1, 1, 2, 3, 1, 1]
+ok
+Trying:
+    iterable = [1, 1, 0, 1, 1, 0, 1, 1, 0]
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x == 0
+Expecting nothing
+ok
+Trying:
+    substitutes = [None]
+Expecting nothing
+ok
+Trying:
+    list(replace(iterable, pred, substitutes, count=2))
+Expecting:
+    [1, 1, None, 1, 1, None, 1, 1, 0]
+ok
+Trying:
+    iterable = [0, 1, 2, 5, 0, 1, 2, 5]
+Expecting nothing
+ok
+Trying:
+    window_size = 3
+Expecting nothing
+ok
+Trying:
+    pred = lambda *args: args == (0, 1, 2)  # 3 items passed to pred
+Expecting nothing
+ok
+Trying:
+    substitutes = [3, 4] # Splice in these items
+Expecting nothing
+ok
+Trying:
+    list(replace(iterable, pred, substitutes, window_size=window_size))
+Expecting:
+    [3, 4, 5, 3, 4, 5]
+ok
+Trying:
+    list(rlocate([0, 1, 1, 0, 1, 0, 0]))  # Truthy at 1, 2, and 4
+Expecting:
+    [4, 2, 1]
+ok
+Trying:
+    iterator = iter('abcb')
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x == 'b'
+Expecting nothing
+ok
+Trying:
+    list(rlocate(iterator, pred))
+Expecting:
+    [3, 1]
+ok
+Trying:
+    iterable = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+Expecting nothing
+ok
+Trying:
+    pred = lambda *args: args == (1, 2, 3)
+Expecting nothing
+ok
+Trying:
+    list(rlocate(iterable, pred=pred, window_size=3))
+Expecting:
+    [9, 5, 1]
+ok
+Trying:
+    iterable = (None, False, None, 1, 2, None, 3, False, None)
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x in {None, False, ''}
+Expecting nothing
+ok
+Trying:
+    list(rstrip(iterable, pred))
+Expecting:
+    [None, False, None, 1, 2, None, 3]
+ok
+Trying:
+    uncompressed = 'abbcccdddd'
+Expecting nothing
+ok
+Trying:
+    list(run_length.encode(uncompressed))
+Expecting:
+    [('a', 1), ('b', 2), ('c', 3), ('d', 4)]
+ok
+Trying:
+    compressed = [('a', 1), ('b', 2), ('c', 3), ('d', 4)]
+Expecting nothing
+ok
+Trying:
+    list(run_length.decode(compressed))
+Expecting:
+    ['a', 'b', 'b', 'c', 'c', 'c', 'd', 'd', 'd', 'd']
+ok
+Trying:
+    iterable = range(100)
+Expecting nothing
+ok
+Trying:
+    iterable = ['a', 'b']
+Expecting nothing
+ok
+Trying:
+    counts = [3, 4]  # Equivalent to 'a', 'a', 'a', 'b', 'b', 'b', 'b'
+Expecting nothing
+ok
+Trying:
+    iterable = range(100)
+Expecting nothing
+ok
+Trying:
+    weights = (i * i + 1 for i in range(100))
+Expecting nothing
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    it = seekable((str(n) for n in count()))
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it)
+Expecting:
+    ('0', '1', '2')
+ok
+Trying:
+    it.seek(0)
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it)
+Expecting:
+    ('0', '1', '2')
+ok
+Trying:
+    it = seekable((str(n) for n in range(20)))
+Expecting nothing
+ok
+Trying:
+    it.seek(10)
+Expecting nothing
+ok
+Trying:
+    next(it)
+Expecting:
+    '10'
+ok
+Trying:
+    it.seek(20)  # Seeking past the end of the source isn't a problem
+Expecting nothing
+ok
+Trying:
+    list(it)
+Expecting:
+    []
+ok
+Trying:
+    it.seek(0)  # Resetting works even after hitting the end
+Expecting nothing
+ok
+Trying:
+    next(it)
+Expecting:
+    '0'
+ok
+Trying:
+    it = seekable((str(n) for n in range(20)))
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it)
+Expecting:
+    ('0', '1', '2')
+ok
+Trying:
+    it.relative_seek(2)
+Expecting nothing
+ok
+Trying:
+    next(it)
+Expecting:
+    '5'
+ok
+Trying:
+    it.relative_seek(-3)  # Source is at '6', we move back to '3'
+Expecting nothing
+ok
+Trying:
+    next(it)
+Expecting:
+    '3'
+ok
+Trying:
+    it.relative_seek(-3)  # Source is at '4', we move back to '1'
+Expecting nothing
+ok
+Trying:
+    next(it)
+Expecting:
+    '1'
+ok
+Trying:
+    it = seekable('1234')
+Expecting nothing
+ok
+Trying:
+    it.peek()
+Expecting:
+    '1'
+ok
+Trying:
+    list(it)
+Expecting:
+    ['1', '2', '3', '4']
+ok
+Trying:
+    it.peek(default='empty')
+Expecting:
+    'empty'
+ok
+Trying:
+    it = seekable('5678')
+Expecting nothing
+ok
+Trying:
+    bool(it)
+Expecting:
+    True
+ok
+Trying:
+    list(it)
+Expecting:
+    ['5', '6', '7', '8']
+ok
+Trying:
+    bool(it)
+Expecting:
+    False
+ok
+Trying:
+    it = seekable((str(n) for n in range(10)))
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it)
+Expecting:
+    ('0', '1', '2')
+ok
+Trying:
+    elements = it.elements()
+Expecting nothing
+ok
+Trying:
+    elements
+Expecting:
+    SequenceView(['0', '1', '2'])
+ok
+Trying:
+    next(it)
+Expecting:
+    '3'
+ok
+Trying:
+    elements
+Expecting:
+    SequenceView(['0', '1', '2', '3'])
+ok
+Trying:
+    it = seekable((str(n) for n in range(10)))
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it)
+Expecting:
+    ('0', '1', '2')
+ok
+Trying:
+    it[-1]
+Expecting:
+    '2'
+ok
+Trying:
+    it[0]
+Expecting:
+    '0'
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    it = seekable((str(n) for n in count()), maxlen=2)
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it), next(it)
+Expecting:
+    ('0', '1', '2', '3')
+ok
+Trying:
+    list(it.elements())
+Expecting:
+    ['2', '3']
+ok
+Trying:
+    it.seek(0)
+Expecting nothing
+ok
+Trying:
+    next(it), next(it), next(it), next(it)
+Expecting:
+    ('2', '3', '4', '5')
+ok
+Trying:
+    next(it)
+Expecting:
+    '6'
+ok
+Trying:
+    iterable = 'abc'
+Expecting nothing
+ok
+Trying:
+    for part in set_partitions(iterable, 2):
+        print([''.join(p) for p in part])
+Expecting:
+    ['a', 'bc']
+    ['ab', 'c']
+    ['b', 'ac']
+ok
+Trying:
+    iterable = 'abc'
+Expecting nothing
+ok
+Trying:
+    for part in set_partitions(iterable):
+        print([''.join(p) for p in part])
+Expecting:
+    ['abc']
+    ['a', 'bc']
+    ['ab', 'c']
+    ['b', 'ac']
+    ['a', 'b', 'c']
+ok
+Trying:
+    iterable = 'abc'
+Expecting nothing
+ok
+Trying:
+    for part in set_partitions(iterable, min_size=2):
+        print([''.join(p) for p in part])
+Expecting:
+    ['abc']
+ok
+Trying:
+    for part in set_partitions(iterable, max_size=2):
+        print([''.join(p) for p in part])
+Expecting:
+    ['a', 'bc']
+    ['ab', 'c']
+    ['b', 'ac']
+    ['a', 'b', 'c']
+ok
+Trying:
+    from more_itertools import consume
+Expecting nothing
+ok
+Trying:
+    func = lambda item: print('Received {}'.format(item))
+Expecting nothing
+ok
+Trying:
+    consume(side_effect(func, range(2)))
+Expecting:
+    Received 0
+    Received 1
+ok
+Trying:
+    pair_sums = []
+Expecting nothing
+ok
+Trying:
+    func = lambda chunk: pair_sums.append(sum(chunk))
+Expecting nothing
+ok
+Trying:
+    list(side_effect(func, [0, 1, 2, 3, 4, 5], 2))
+Expecting:
+    [0, 1, 2, 3, 4, 5]
+ok
+Trying:
+    list(pair_sums)
+Expecting:
+    [1, 5, 9]
+ok
+Trying:
+    from io import StringIO
+Expecting nothing
+ok
+Trying:
+    from more_itertools import consume
+Expecting nothing
+ok
+Trying:
+    f = StringIO()
+Expecting nothing
+ok
+Trying:
+    func = lambda x: print(x, file=f)
+Expecting nothing
+ok
+Trying:
+    before = lambda: print('HEADER', file=f)
+Expecting nothing
+ok
+Trying:
+    after = f.close
+Expecting nothing
+ok
+Trying:
+    it = ['a', 'b', 'c']
+Expecting nothing
+ok
+Trying:
+    consume(side_effect(func, it, before=before, after=after))
+Expecting nothing
+ok
+Trying:
+    f.closed
+Expecting:
+    True
+ok
+Trying:
+    it = map(str, range(5))
+Expecting nothing
+ok
+Trying:
+    sized_it = sized_iterator(it, 5)
+Expecting nothing
+ok
+Trying:
+    len(sized_it)
+Expecting:
+    5
+ok
+Trying:
+    list(sized_it)
+Expecting:
+    ['0', '1', '2', '3', '4']
+ok
+Trying:
+    list(sliced((1, 2, 3, 4, 5, 6), 3))
+Expecting:
+    [(1, 2, 3), (4, 5, 6)]
+ok
+Trying:
+    list(sliced((1, 2, 3, 4, 5, 6, 7, 8), 3))
+Expecting:
+    [(1, 2, 3), (4, 5, 6), (7, 8)]
+ok
+Trying:
+    iterables = [(4, 3, 2, 1), ('a', 'b', 'c', 'd')]
+Expecting nothing
+ok
+Trying:
+    sort_together(iterables)
+Expecting:
+    [(1, 2, 3, 4), ('d', 'c', 'b', 'a')]
+ok
+Trying:
+    iterables = [(3, 1, 2), (0, 1, 0), ('c', 'b', 'a')]
+Expecting nothing
+ok
+Trying:
+    sort_together(iterables, key_list=(1, 2))
+Expecting:
+    [(2, 3, 1), (0, 0, 1), ('a', 'c', 'b')]
+ok
+Trying:
+    names = ('a', 'b', 'c')
+Expecting nothing
+ok
+Trying:
+    lengths = (1, 2, 3)
+Expecting nothing
+ok
+Trying:
+    widths = (5, 2, 1)
+Expecting nothing
+ok
+Trying:
+    def area(length, width):
+        return length * width
+Expecting nothing
+ok
+Trying:
+    sort_together([names, lengths, widths], key_list=(1, 2), key=area)
+Expecting:
+    [('c', 'b', 'a'), (3, 2, 1), (1, 2, 5)]
+ok
+Trying:
+    sort_together([(1, 2, 3), ('c', 'b', 'a')], reverse=True)
+Expecting:
+    [(3, 2, 1), ('a', 'b', 'c')]
+ok
+Trying:
+    list(split_after('one1two2', lambda s: s.isdigit()))
+Expecting:
+    [['o', 'n', 'e', '1'], ['t', 'w', 'o', '2']]
+ok
+Trying:
+    list(split_after(range(10), lambda n: n % 3 == 0))
+Expecting:
+    [[0], [1, 2, 3], [4, 5, 6], [7, 8, 9]]
+ok
+Trying:
+    list(split_after(range(10), lambda n: n % 3 == 0, maxsplit=2))
+Expecting:
+    [[0], [1, 2, 3], [4, 5, 6, 7, 8, 9]]
+ok
+Trying:
+    list(split_at('abcdcba', lambda x: x == 'b'))
+Expecting:
+    [['a'], ['c', 'd', 'c'], ['a']]
+ok
+Trying:
+    list(split_at(range(10), lambda n: n % 2 == 1))
+Expecting:
+    [[0], [2], [4], [6], [8], []]
+ok
+Trying:
+    list(split_at(range(10), lambda n: n % 2 == 1, maxsplit=2))
+Expecting:
+    [[0], [2], [4, 5, 6, 7, 8, 9]]
+ok
+Trying:
+    list(split_at('abcdcba', lambda x: x == 'b', keep_separator=True))
+Expecting:
+    [['a'], ['b'], ['c', 'd', 'c'], ['b'], ['a']]
+ok
+Trying:
+    list(split_before('OneTwo', lambda s: s.isupper()))
+Expecting:
+    [['O', 'n', 'e'], ['T', 'w', 'o']]
+ok
+Trying:
+    list(split_before(range(10), lambda n: n % 3 == 0))
+Expecting:
+    [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9]]
+ok
+Trying:
+    list(split_before(range(10), lambda n: n % 3 == 0, maxsplit=2))
+Expecting:
+    [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9]]
+ok
+Trying:
+    list(split_into([1,2,3,4,5,6], [1,2,3]))
+Expecting:
+    [[1], [2, 3], [4, 5, 6]]
+ok
+Trying:
+    list(split_into([1,2,3,4,5,6], [2,3]))
+Expecting:
+    [[1, 2], [3, 4, 5]]
+ok
+Trying:
+    list(split_into([1,2,3,4], [1,2,3,4]))
+Expecting:
+    [[1], [2, 3], [4], []]
+ok
+Trying:
+    list(split_into([1,2,3,4,5,6,7,8,9,0], [2,3,None]))
+Expecting:
+    [[1, 2], [3, 4, 5], [6, 7, 8, 9, 0]]
+ok
+Trying:
+    list(split_when([1, 2, 3, 3, 2, 5, 2, 4, 2], lambda x, y: x > y))
+Expecting:
+    [[1, 2, 3, 3], [2, 5], [2, 4], [2]]
+ok
+Trying:
+    list(split_when([1, 2, 3, 3, 2, 5, 2, 4, 2],
+                    lambda x, y: x > y, maxsplit=2))
+Expecting:
+    [[1, 2, 3, 3], [2, 5], [2, 4, 2]]
+ok
+Trying:
+    iterable = 'abcdefg'
+Expecting nothing
+ok
+Trying:
+    head, iterable = spy(iterable)
+Expecting nothing
+ok
+Trying:
+    head
+Expecting:
+    ['a']
+ok
+Trying:
+    list(iterable)
+Expecting:
+    ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+ok
+Trying:
+    (head,), iterable = spy('abcdefg')
+Expecting nothing
+ok
+Trying:
+    head
+Expecting:
+    'a'
+ok
+Trying:
+    (first, second), iterable = spy('abcdefg', 2)
+Expecting nothing
+ok
+Trying:
+    first
+Expecting:
+    'a'
+ok
+Trying:
+    second
+Expecting:
+    'b'
+ok
+Trying:
+    iterable = [1, 2, 3, 4, 5]
+Expecting nothing
+ok
+Trying:
+    head, iterable = spy(iterable, 10)
+Expecting nothing
+ok
+Trying:
+    head
+Expecting:
+    [1, 2, 3, 4, 5]
+ok
+Trying:
+    list(iterable)
+Expecting:
+    [1, 2, 3, 4, 5]
+ok
+Trying:
+    list(stagger([0, 1, 2, 3]))
+Expecting:
+    [(None, 0, 1), (0, 1, 2), (1, 2, 3)]
+ok
+Trying:
+    list(stagger(range(8), offsets=(0, 2, 4)))
+Expecting:
+    [(0, 2, 4), (1, 3, 5), (2, 4, 6), (3, 5, 7)]
+ok
+Trying:
+    list(stagger([0, 1, 2, 3], longest=True))
+Expecting:
+    [(None, 0, 1), (0, 1, 2), (1, 2, 3), (2, 3, None), (3, None, None)]
+ok
+Trying:
+    iterable = ['a', 'b', 'c', 'd']
+Expecting nothing
+ok
+Trying:
+    n = 4
+Expecting nothing
+ok
+Trying:
+    list(strictly_n(iterable, n))
+Expecting:
+    ['a', 'b', 'c', 'd']
+ok
+Trying:
+    list(strictly_n('ab', 3))  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: too few items in iterable (got 2)
+ok
+Trying:
+    list(strictly_n('abc', 2))  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: too many items in iterable (got at least 3)
+ok
+Trying:
+    def too_short(item_count):
+        raise RuntimeError
+Expecting nothing
+ok
+Trying:
+    it = strictly_n('abcd', 6, too_short=too_short)
+Expecting nothing
+ok
+Trying:
+    list(it)  # doctest: +IGNORE_EXCEPTION_DETAIL
+Expecting:
+    Traceback (most recent call last):
+    ...
+    RuntimeError
+ok
+Trying:
+    def too_long(item_count):
+        print('The boss is going to hear about this')
+Expecting nothing
+ok
+Trying:
+    it = strictly_n('abcdef', 4, too_long=too_long)
+Expecting nothing
+ok
+Trying:
+    list(it)
+Expecting:
+    The boss is going to hear about this
+    ['a', 'b', 'c', 'd']
+ok
+Trying:
+    iterable = (None, False, None, 1, 2, None, 3, False, None)
+Expecting nothing
+ok
+Trying:
+    pred = lambda x: x in {None, False, ''}
+Expecting nothing
+ok
+Trying:
+    list(strip(iterable, pred))
+Expecting:
+    [1, 2, None, 3]
+ok
+Trying:
+    from more_itertools import derangements, ilen
+Expecting nothing
+ok
+Trying:
+    ilen(derangements('epsilon'))
+Expecting:
+    1854
+ok
+Trying:
+    subfactorial(len('epsilon'))
+Expecting:
+    1854
+ok
+Trying:
+    [''.join(s) for s in substrings('more')]
+Expecting:
+    ['m', 'o', 'r', 'e', 'mo', 'or', 're', 'mor', 'ore', 'more']
+ok
+Trying:
+    list(substrings([0, 1, 2]))
+Expecting:
+    [(0,), (1,), (2,), (0, 1), (1, 2), (0, 1, 2)]
+ok
+Trying:
+    for item in substrings_indexes('more'):
+       print(item)
+Expecting:
+    ('m', 0, 1)
+    ('o', 1, 2)
+    ('r', 2, 3)
+    ('e', 3, 4)
+    ('mo', 0, 2)
+    ('or', 1, 3)
+    ('re', 2, 4)
+    ('mor', 0, 3)
+    ('ore', 1, 4)
+    ('more', 0, 4)
+ok
+Trying:
+    list(takewhile_inclusive(lambda x: x < 5, [1, 4, 6, 4, 1]))
+Expecting:
+    [1, 4, 6]
+ok
+Trying:
+    from time import sleep
+Expecting nothing
+ok
+Trying:
+    def generator():
+        yield 1
+        yield 2
+        sleep(0.2)
+        yield 3
+Expecting nothing
+ok
+Trying:
+    iterable = time_limited(0.1, generator())
+Expecting nothing
+ok
+Trying:
+    list(iterable)
+Expecting:
+    [1, 2]
+ok
+Trying:
+    iterable.timed_out
+Expecting:
+    True
+ok
+Trying:
+    iterable = [0, 1, 0, 2, 3, 0]
+Expecting nothing
+ok
+Trying:
+    n = 3
+Expecting nothing
+ok
+Trying:
+    list(unique_in_window(iterable, n))
+Expecting:
+    [0, 1, 2, 3, 0]
+ok
+Trying:
+    list(unique_in_window('abAcda', 3, key=lambda x: x.lower()))
+Expecting:
+    ['a', 'b', 'c', 'd', 'a']
+ok
+Trying:
+    list(unique_in_window('aab', n=1))
+Expecting:
+    ['a', 'a', 'b']
+ok
+Trying:
+    unique_to_each({'A', 'B'}, {'B', 'C'}, {'B', 'D'})
+Expecting:
+    [['A'], ['C'], ['D']]
+ok
+Trying:
+    unique_to_each("mississippi", "missouri")
+Expecting:
+    [['p', 'p'], ['o', 'u', 'r']]
+ok
+Trying:
+    iterable = [('a', 1), ('b', 2), ('c', 3), ('d', 4)]
+Expecting nothing
+ok
+Trying:
+    letters, numbers = unzip(iterable)
+Expecting nothing
+ok
+Trying:
+    list(letters)
+Expecting:
+    ['a', 'b', 'c', 'd']
+ok
+Trying:
+    list(numbers)
+Expecting:
+    [1, 2, 3, 4]
+ok
+Trying:
+    list(value_chain(1, 2, 3, [4, 5, 6]))
+Expecting:
+    [1, 2, 3, 4, 5, 6]
+ok
+Trying:
+    list(value_chain('12', '34', ['56', '78']))
+Expecting:
+    ['12', '34', '56', '78']
+ok
+Trying:
+    list(value_chain(1, [2, 3, 4, 5, 6]))
+Expecting:
+    [1, 2, 3, 4, 5, 6]
+ok
+Trying:
+    list(value_chain([1, 2, 3, 4, 5], 6))
+Expecting:
+    [1, 2, 3, 4, 5, 6]
+ok
+Trying:
+    all_windows = windowed([1, 2, 3, 4, 5], 3)
+Expecting nothing
+ok
+Trying:
+    list(all_windows)
+Expecting:
+    [(1, 2, 3), (2, 3, 4), (3, 4, 5)]
+ok
+Trying:
+    list(windowed([1, 2, 3], 4))
+Expecting:
+    [(1, 2, 3, None)]
+ok
+Trying:
+    list(windowed([1, 2, 3, 4, 5, 6], 3, fillvalue='!', step=2))
+Expecting:
+    [(1, 2, 3), (3, 4, 5), (5, 6, '!')]
+ok
+Trying:
+    iterable = [1, 2, 3, 4]
+Expecting nothing
+ok
+Trying:
+    n = 3
+Expecting nothing
+ok
+Trying:
+    padding = [None] * (n - 1)
+Expecting nothing
+ok
+Trying:
+    list(windowed(chain(padding, iterable), 3))
+Expecting:
+    [(None, None, 1), (None, 1, 2), (1, 2, 3), (2, 3, 4)]
+ok
+Trying:
+    iterable = range(7)
+Expecting nothing
+ok
+Trying:
+    n = 3
+Expecting nothing
+ok
+Trying:
+    for beginning, middle, end in windowed_complete(iterable, n):
+        print(beginning, middle, end)
+Expecting:
+    () (0, 1, 2) (3, 4, 5, 6)
+    (0,) (1, 2, 3) (4, 5, 6)
+    (0, 1) (2, 3, 4) (5, 6)
+    (0, 1, 2) (3, 4, 5) (6,)
+    (0, 1, 2, 3) (4, 5, 6) ()
+ok
+Trying:
+    iterable_1 = [1, 2, 3]
+Expecting nothing
+ok
+Trying:
+    iterable_2 = ['a', 'b', 'c']
+Expecting nothing
+ok
+Trying:
+    scalar = '_'
+Expecting nothing
+ok
+Trying:
+    list(zip_broadcast(iterable_1, iterable_2, scalar))
+Expecting:
+    [(1, 'a', '_'), (2, 'b', '_'), (3, 'c', '_')]
+ok
+Trying:
+    list(zip_broadcast('abc', 0, 'xyz', scalar_types=None))
+Expecting:
+    [('a', 0, 'x'), ('b', 0, 'y'), ('c', 0, 'z')]
+ok
+Trying:
+    list(zip_offset('0123', 'abcdef', offsets=(0, 1)))
+Expecting:
+    [('0', 'b'), ('1', 'c'), ('2', 'd'), ('3', 'e')]
+ok
+Trying:
+    list(zip_offset('0123', 'abcdef', offsets=(0, 1), longest=True))
+Expecting:
+    [('0', 'b'), ('1', 'c'), ('2', 'd'), ('3', 'e'), (None, 'f')]
+ok
+97 items had no tests:
+    more_itertools.more
+    more_itertools.more.AbortThread
+    more_itertools.more.SequenceView.__getitem__
+    more_itertools.more.SequenceView.__init__
+    more_itertools.more.SequenceView.__len__
+    more_itertools.more.SequenceView.__repr__
+    more_itertools.more._complex_sumprod
+    more_itertools.more._concurrent_tee
+    more_itertools.more._concurrent_tee.__init__
+    more_itertools.more._concurrent_tee.__iter__
+    more_itertools.more._concurrent_tee.__next__
+    more_itertools.more._extract_buffered
+    more_itertools.more._extract_monotonic
+    more_itertools.more._fsumprod
+    more_itertools.more._full_period_lcg
+    more_itertools.more._islice_helper
+    more_itertools.more._nth_prime_bounds
+    more_itertools.more._random_ordered_indices
+    more_itertools.more._sample_counted
+    more_itertools.more._sample_unweighted
+    more_itertools.more._sample_weighted
+    more_itertools.more.bucket.__contains__
+    more_itertools.more.bucket.__getitem__
+    more_itertools.more.bucket.__init__
+    more_itertools.more.bucket.__iter__
+    more_itertools.more.bucket._get_values
+    more_itertools.more.callback_iter.__enter__
+    more_itertools.more.callback_iter.__exit__
+    more_itertools.more.callback_iter.__init__
+    more_itertools.more.callback_iter.__iter__
+    more_itertools.more.callback_iter.__next__
+    more_itertools.more.callback_iter._reader
+    more_itertools.more.callback_iter.done
+    more_itertools.more.callback_iter.result
+    more_itertools.more.concurrent_tee
+    more_itertools.more.countable.__init__
+    more_itertools.more.countable.__iter__
+    more_itertools.more.countable.__next__
+    more_itertools.more.dl_mul
+    more_itertools.more.dl_split
+    more_itertools.more.islice_extended.__getitem__
+    more_itertools.more.islice_extended.__init__
+    more_itertools.more.islice_extended.__iter__
+    more_itertools.more.islice_extended.__next__
+    more_itertools.more.numeric_range.__bool__
+    more_itertools.more.numeric_range.__contains__
+    more_itertools.more.numeric_range.__eq__
+    more_itertools.more.numeric_range.__getitem__
+    more_itertools.more.numeric_range.__hash__
+    more_itertools.more.numeric_range.__init__
+    more_itertools.more.numeric_range.__iter__
+    more_itertools.more.numeric_range.__len__
+    more_itertools.more.numeric_range.__reduce__
+    more_itertools.more.numeric_range.__repr__
+    more_itertools.more.numeric_range.__reversed__
+    more_itertools.more.numeric_range._before_stop
+    more_itertools.more.numeric_range._get_by_index
+    more_itertools.more.numeric_range._index_near
+    more_itertools.more.numeric_range.count
+    more_itertools.more.numeric_range.index
+    more_itertools.more.peekable.__bool__
+    more_itertools.more.peekable.__getitem__
+    more_itertools.more.peekable.__init__
+    more_itertools.more.peekable.__iter__
+    more_itertools.more.peekable.__next__
+    more_itertools.more.peekable._get_slice
+    more_itertools.more.peekable.peek
+    more_itertools.more.powerset_of_sets
+    more_itertools.more.raise_
+    more_itertools.more.random_ordered_range
+    more_itertools.more.run_length.decode
+    more_itertools.more.run_length.encode
+    more_itertools.more.seekable.__bool__
+    more_itertools.more.seekable.__getitem__
+    more_itertools.more.seekable.__init__
+    more_itertools.more.seekable.__iter__
+    more_itertools.more.seekable.__next__
+    more_itertools.more.seekable.elements
+    more_itertools.more.seekable.peek
+    more_itertools.more.seekable.relative_seek
+    more_itertools.more.seekable.seek
+    more_itertools.more.serialize
+    more_itertools.more.serialize.__init__
+    more_itertools.more.serialize.__iter__
+    more_itertools.more.serialize.__next__
+    more_itertools.more.serialize.close
+    more_itertools.more.serialize.send
+    more_itertools.more.serialize.throw
+    more_itertools.more.sized_iterator.__init__
+    more_itertools.more.sized_iterator.__iter__
+    more_itertools.more.sized_iterator.__len__
+    more_itertools.more.sized_iterator.__next__
+    more_itertools.more.synchronized
+    more_itertools.more.time_limited.__init__
+    more_itertools.more.time_limited.__iter__
+    more_itertools.more.time_limited.__next__
+    more_itertools.more.with_iter
+114 items passed all tests:
+   8 tests in more_itertools.more.SequenceView
+   2 tests in more_itertools.more.adjacent
+   3 tests in more_itertools.more.all_unique
+  13 tests in more_itertools.more.always_iterable
+   1 tests in more_itertools.more.always_reversible
+   6 tests in more_itertools.more.argmax
+   7 tests in more_itertools.more.argmin
+   5 tests in more_itertools.more.batched_by_weight
+  14 tests in more_itertools.more.bucket
+   4 tests in more_itertools.more.callback_iter
+   2 tests in more_itertools.more.chunked
+   4 tests in more_itertools.more.chunked_even
+   3 tests in more_itertools.more.circular_shifts
+   1 tests in more_itertools.more.classify_unique
+   7 tests in more_itertools.more.collapse
+   1 tests in more_itertools.more.combination_index
+   1 tests in more_itertools.more.combination_with_replacement_index
+   9 tests in more_itertools.more.consecutive_groups
+   4 tests in more_itertools.more.constrained_batches
+   4 tests in more_itertools.more.consumer
+   1 tests in more_itertools.more.count_cycle
+   6 tests in more_itertools.more.countable
+   7 tests in more_itertools.more.derangements
+   5 tests in more_itertools.more.dft
+   8 tests in more_itertools.more.difference
+   1 tests in more_itertools.more.distinct_combinations
+   3 tests in more_itertools.more.distinct_permutations
+   7 tests in more_itertools.more.distribute
+   7 tests in more_itertools.more.divide
+   2 tests in more_itertools.more.doublestarmap
+   2 tests in more_itertools.more.duplicates_everseen
+   2 tests in more_itertools.more.duplicates_justseen
+   3 tests in more_itertools.more.exactly_n
+   2 tests in more_itertools.more.extract
+   2 tests in more_itertools.more.filter_except
+   2 tests in more_itertools.more.filter_map
+   2 tests in more_itertools.more.first
+   1 tests in more_itertools.more.gray_product
+  11 tests in more_itertools.more.groupby_transform
+   6 tests in more_itertools.more.ichunked
+   4 tests in more_itertools.more.idft
+   2 tests in more_itertools.more.iequals
+   1 tests in more_itertools.more.ilen
+   1 tests in more_itertools.more.interleave
+   8 tests in more_itertools.more.interleave_evenly
+   1 tests in more_itertools.more.interleave_longest
+   1 tests in more_itertools.more.interleave_randomly
+   2 tests in more_itertools.more.intersperse
+   4 tests in more_itertools.more.is_sorted
+   7 tests in more_itertools.more.islice_extended
+   5 tests in more_itertools.more.iter_suppress
+   3 tests in more_itertools.more.iterate
+   3 tests in more_itertools.more.join_mappings
+   2 tests in more_itertools.more.last
+  14 tests in more_itertools.more.locate
+   1 tests in more_itertools.more.longest_common_prefix
+   3 tests in more_itertools.more.lstrip
+  14 tests in more_itertools.more.make_decorator
+   2 tests in more_itertools.more.map_except
+   5 tests in more_itertools.more.map_if
+  19 tests in more_itertools.more.map_reduce
+   5 tests in more_itertools.more.mark_ends
+   4 tests in more_itertools.more.minmax
+   1 tests in more_itertools.more.nth_combination_with_replacement
+   3 tests in more_itertools.more.nth_or_last
+   1 tests in more_itertools.more.nth_permutation
+   3 tests in more_itertools.more.nth_prime
+   2 tests in more_itertools.more.nth_product
+  18 tests in more_itertools.more.numeric_range
+   8 tests in more_itertools.more.one
+   4 tests in more_itertools.more.only
+   9 tests in more_itertools.more.outer_product
+   4 tests in more_itertools.more.padded
+   1 tests in more_itertools.more.partial_product
+   2 tests in more_itertools.more.partitions
+  17 tests in more_itertools.more.peekable
+   9 tests in more_itertools.more.peekable.prepend
+   1 tests in more_itertools.more.permutation_index
+   2 tests in more_itertools.more.product_index
+   1 tests in more_itertools.more.repeat_each
+   2 tests in more_itertools.more.repeat_last
+  13 tests in more_itertools.more.replace
+   7 tests in more_itertools.more.rlocate
+   3 tests in more_itertools.more.rstrip
+   4 tests in more_itertools.more.run_length
+   5 tests in more_itertools.more.sample
+  45 tests in more_itertools.more.seekable
+   7 tests in more_itertools.more.set_partitions
+  16 tests in more_itertools.more.side_effect
+   4 tests in more_itertools.more.sized_iterator
+   2 tests in more_itertools.more.sliced
+  10 tests in more_itertools.more.sort_together
+   3 tests in more_itertools.more.split_after
+   4 tests in more_itertools.more.split_at
+   3 tests in more_itertools.more.split_before
+   4 tests in more_itertools.more.split_into
+   2 tests in more_itertools.more.split_when
+  13 tests in more_itertools.more.spy
+   3 tests in more_itertools.more.stagger
+  11 tests in more_itertools.more.strictly_n
+   3 tests in more_itertools.more.strip
+   3 tests in more_itertools.more.subfactorial
+   2 tests in more_itertools.more.substrings
+   1 tests in more_itertools.more.substrings_indexes
+   1 tests in more_itertools.more.takewhile_inclusive
+   5 tests in more_itertools.more.time_limited
+   5 tests in more_itertools.more.unique_in_window
+   2 tests in more_itertools.more.unique_to_each
+   4 tests in more_itertools.more.unzip
+   4 tests in more_itertools.more.value_chain
+   8 tests in more_itertools.more.windowed
+   3 tests in more_itertools.more.windowed_complete
+   5 tests in more_itertools.more.zip_broadcast
+   2 tests in more_itertools.more.zip_offset
+585 tests in 211 items.
+585 passed and 0 failed.
+Test passed.
+SUMMARY attempted: 585 failed: 0
+ALL DOCTESTS PASSED

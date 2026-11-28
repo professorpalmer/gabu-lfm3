@@ -1,0 +1,25 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index aa429a2..4ae889f 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1811,14 +1811,12 @@ def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+     elif n < 1:
+         raise ValueError('n must be at least 1')
+     elif next_multiple:
+-
+-        def slice_generator():
+-            for first in iterator:
+-                yield (first,)
+-                yield islice(iterator_with_repeat, n)
+-
+-        # While elements exist produce slices of size n
+-        return chain.from_iterable(slice_generator())
++        out = []
++        for item in iterator:
++            out.append(item)
++        while len(out) % n != 0:
++            out.append(fillvalue)
++        return iter(out)
+     else:
+         # Ensure the first batch is at least size n then iterate
+         return chain(islice(iterator_with_repeat, n), iterator)

@@ -1,0 +1,2 @@
+{"turn": 1, "screen": "pytest_fail", "wall_s": 37.3, "facts_hit": 5, "facts": 5, "missed": [], "prompt_n": 37733, "answer": "Test `test_total_with_tax` in `tests/test_invoice.py` line 41.\nActual 162.0502, expected 162.05."}
+{"turn": 2, "screen": "pytest_fail", "wall_s": 21.3, "facts_hit": 2, "facts": 5, "missed": ["tests/test_invoice.py", "41", "test_total_with_tax"], "prompt_n": 81, "answer": "Float\u2011comparison problem \u2014 the exact unrounded total is 162.05025, so `== 162.05` only matches after rounding to cents.\nFix: `assert round(inv.total(), 2) == 162.05`"}

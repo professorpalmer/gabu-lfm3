@@ -1,0 +1,167 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index c7644c1..e751cb0 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -67,6 +67,7 @@ __all__ = [
+     'always_reversible',
+     'argmax',
+     'argmin',
++    'batched_by_weight',
+     'bucket',
+     'callback_iter',
+     'chunked',
+@@ -1075,7 +1076,7 @@ def windowed(seq, n, fillvalue=None, step=1):
+     filler = map(window.append, chain(iterator, padding))
+ 
+     # Generate the rest of the windows
+-    for _ in islice(filler, step, None, step):
++    for _ in islice(filler, step - 1, None, step):
+         yield tuple(window)
+ 
+ 
+@@ -1600,7 +1601,7 @@ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+             yield buf
+             if keep_separator:
+                 yield [item]
+-            if maxsplit == 0:
++            if maxsplit == 1:
+                 yield list(it)
+                 return
+             buf = []
+@@ -1815,7 +1816,7 @@ def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+         def slice_generator():
+             for first in iterator:
+                 yield (first,)
+-                yield islice(iterator_with_repeat, n)
++                yield islice(iterator_with_repeat, n - 1)
+ 
+         # While elements exist produce slices of size n
+         return chain.from_iterable(slice_generator())
+@@ -1886,7 +1887,7 @@ def distribute(n, iterable):
+         raise ValueError('n must be at least 1')
+ 
+     children = tee(iterable, n)
+-    return [islice(it, index, None, n + 1) for index, it in enumerate(children)]
++    return [islice(it, index, None, n) for index, it in enumerate(children)]
+ 
+ 
+ def stagger(iterable, offsets=(-1, 0, 1), longest=False, fillvalue=None):
+@@ -2545,6 +2546,7 @@ def mark_ends(iterable):
+         for b in it:
+             yield first, False, a
+             a = b
++            first = False
+         yield first, True, a
+ 
+ 
+@@ -4940,6 +4942,44 @@ def minmax(iterable_or_value, *others, key=None, default=_marker):
+     return lo, hi
+ 
+ 
++def batched_by_weight(iterable, max_weight, weight=len):
++    """Yield lists of consecutive items from *iterable* whose combined weight
++    does not exceed *max_weight*.
++
++    The weight of an item is determined by the *weight* function (defaulting
++    to ``len``). A new list is started as soon as the next item would push
++    the combined weight over *max_weight*; an item that is heavier than
++    *max_weight* by itself goes in a list alone. *max_weight* must be a
++    positive number.
++
++        >>> iterable = [b'12345', b'123', b'12345678', b'1', b'1', b'12']
++        >>> list(batched_by_weight(iterable, 10))
++        [[b'12345', b'123'], [b'12345678', b'1', b'1'], [b'12']]
++
++    The iterable is consumed lazily, so it works with infinite iterables:
++
++        >>> list(islice(batched_by_weight(repeat('ab'), 1), 4))
++        [['ab'], ['ab'], ['ab'], ['ab']]
++    """
++    if max_weight <= 0:
++        raise ValueError("max_weight must be greater than zero")
++
++    it = iter(iterable)
++    batch = []
++    total = 0
++    for item in it:
++        item_weight = weight(item)
++        if batch and total + item_weight > max_weight:
++            yield batch
++            batch = []
++            total = 0
++        batch.append(item)
++        total += item_weight
++
++    if batch:
++        yield batch
++
++
+ def constrained_batches(
+     iterable, max_size, max_count=None, get_len=len, strict=True
+ ):
+diff --git a/more_itertools/more.pyi b/more_itertools/more.pyi
+index 2ae730e..9a55506 100644
+--- a/more_itertools/more.pyi
++++ b/more_itertools/more.pyi
+@@ -41,6 +41,7 @@ __all__ = [
+     'always_reversible',
+     'argmax',
+     'argmin',
++    'batched_by_weight',
+     'bucket',
+     'callback_iter',
+     'chunked',
+@@ -945,6 +946,11 @@ def longest_common_prefix(
+     iterables: Iterable[Iterable[_T]],
+ ) -> Iterator[_T]: ...
+ def iequals(*iterables: Iterable[Any]) -> bool: ...
++def batched_by_weight(
++    iterable: Iterable[_T],
++    max_weight: int,
++    weight: Callable[[_T], int] = ...,
++) -> Iterator[list[_T]]: ...
+ def constrained_batches(
+     iterable: Iterable[_T],
+     max_size: int,
+diff --git a/tests/test_zz_hidden_weight.py b/tests/test_zz_hidden_weight.py
+new file mode 100644
+index 0000000..accb089
+--- /dev/null
++++ b/tests/test_zz_hidden_weight.py
+@@ -0,0 +1,36 @@
++import itertools
++
++import pytest
++
++import more_itertools as mi
++
++
++def test_default_weight_is_len():
++    data = ['ab', 'c', 'def', 'g', 'hijkl']
++    assert list(mi.batched_by_weight(data, 4)) == [['ab', 'c'], ['def', 'g'], ['hijkl']]
++
++
++def test_custom_weight():
++    got = list(mi.batched_by_weight([1, 2, 3, 4, 5], 5, weight=lambda x: x))
++    assert got == [[1, 2], [3], [4], [5]]
++
++
++def test_exact_fit_and_empty():
++    assert list(mi.batched_by_weight([1, 1, 1, 1], 2, weight=lambda x: x)) == [[1, 1], [1, 1]]
++    assert list(mi.batched_by_weight([], 3)) == []
++
++
++def test_lazy_on_infinite_input():
++    it = mi.batched_by_weight(itertools.count(1), 3, weight=lambda x: 1)
++    assert next(it) == [1, 2, 3]
++    assert next(it) == [4, 5, 6]
++
++
++def test_bad_max_weight():
++    with pytest.raises(ValueError):
++        list(mi.batched_by_weight([1], 0))
++
++
++def test_exported():
++    assert 'batched_by_weight' in mi.more.__all__
++    assert 'batched_by_weight' in dir(mi)

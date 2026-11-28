@@ -1,0 +1,13 @@
+diff --git a/toolz/itertoolz.py b/toolz/itertoolz.py
+index 847c78d..05c36cc 100644
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -984,7 +984,7 @@ def topk(k, seq, key=None):
+     """
+     if key is not None and not callable(key):
+         key = getter(key)
+-    return tuple(heapq.nsmallest(k, seq, key=key))
++    return tuple(heapq.nlargest(k, seq, key=key))
+ 
+ 
+ def peek(seq):

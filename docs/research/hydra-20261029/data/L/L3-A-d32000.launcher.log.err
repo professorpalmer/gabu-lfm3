@@ -1,0 +1,25 @@
+0.00.019.363 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.021.779 I srv    load_model: loading model 'C:\Users\owner\Projects\bonsai-lease-root\models\Ternary-Bonsai-2-27B-PTQ1_0-mtp-procreations.gguf'
+0.03.973.758 I cmn          init: llama threadpool init, n_threads = 16
+0.03.975.829 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on (later switches: debug log)
+0.04.254.945 I common_speculative_init_result: draft context sized to 20736 tokens (spec-draft-window 16384, target 262144)
+0.04.254.954 I common_speculative_init_result: MTP draft context n_ubatch 512 -> 256 (LLAMA_MTP_DRAFT_UBATCH)
+0.04.254.955 I common_speculative_init_result: creating MTP draft context against the target model 'C:\Users\owner\Projects\bonsai-lease-root\models\Ternary-Bonsai-2-27B-PTQ1_0-mtp-procreations.gguf'
+0.04.699.852 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.04.714.125 I srv    load_model: speculative decoding enabled: ngram-mod,draft-mtp
+0.04.718.031 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.04.718.042 I srv  llama_server: model loaded
+0.04.718.043 I srv  llama_server: listening on http://127.0.0.1:18080
+0.09.406.526 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.09.406.675 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.09.406.678 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.09.489.032 W ggml_cuda_op_gated_delta_net_impl: chunked GDN prefill (MMA) engaged: 487 tokens (482 by MMA), K 5, H 48, H_k 16, raw 1, gather 1, seqs 1
+0.10.116.524 I slot print_timing: id  0 | task 0 | prompt eval time =     608.95 ms /   502 tokens (    1.21 ms per token,   824.37 tokens per second)
+0.10.116.528 I slot print_timing: id  0 | task 0 |        eval time =     100.76 ms /     8 tokens (   14.39 ms per token,    69.47 tokens per second)
+0.10.116.529 I slot print_timing: id  0 | task 0 |       total time =     709.71 ms /   510 tokens
+0.10.116.529 I slot print_timing: id  0 | task 0 |    graphs reused =          2
+0.10.116.543 I slot print_timing: id  0 | task 0 | draft acceptance = 0.80000 (    4 accepted /     5 generated), mean len =  2.33
+0.10.116.594 I slot      release: id  0 | task 0 | stop processing: n_tokens = 509, truncated = 0
+0.10.213.770 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 10099233
+0.10.296.235 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.10.296.338 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0

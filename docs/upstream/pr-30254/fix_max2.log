@@ -1,0 +1,61 @@
+0.00.001.842 I srv  llama_server: initializing ...
+0.00.002.654 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.002.659 I srv  server_run_r: starting server in router mode. models will be automatically loaded on-demand
+0.00.070.761 I srv   operator (): Available models (2):
+0.00.070.766 I srv   operator ():   [    preset] m1
+0.00.070.766 I srv   operator ():   [    preset] m2
+0.00.070.850 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.070.856 W srv  server_setup: security: router mode enabled - do not expose to untrusted environments
+0.00.086.339 I srv  load_startup: (startup) loading model m1
+0.00.086.425 I srv          load: spawning server instance with name=m1 on port 52450
+0.00.086.445 I srv          load: spawning server instance with args:
+0.00.086.446 I srv          load:   C:\Users\owner\Projects\build-30254\fix\llama-server.exe
+0.00.086.446 I srv          load:   --host
+0.00.086.446 I srv          load:   127.0.0.1
+0.00.086.446 I srv          load:   --log-colors
+0.00.086.446 I srv          load:   off
+0.00.086.447 I srv          load:   --port
+0.00.086.447 I srv          load:   52450
+0.00.086.447 I srv          load:   --alias
+0.00.086.447 I srv          load:   m1
+0.00.086.447 I srv          load:   --ctx-size
+0.00.086.447 I srv          load:   2048
+0.00.086.447 I srv          load:   --model
+0.00.086.447 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.00.089.267 I srv  load_startup: (startup) loading model m2
+0.00.089.318 I srv          load: spawning server instance with name=m2 on port 52451
+0.00.089.333 I srv          load: spawning server instance with args:
+0.00.089.334 I srv          load:   C:\Users\owner\Projects\build-30254\fix\llama-server.exe
+0.00.089.334 I srv          load:   --host
+0.00.089.334 I srv          load:   127.0.0.1
+0.00.089.334 I srv          load:   --log-colors
+0.00.089.335 I srv          load:   off
+0.00.089.335 I srv          load:   --port
+0.00.089.335 I srv          load:   52451
+0.00.089.335 I srv          load:   --alias
+0.00.089.335 I srv          load:   m2
+0.00.089.335 I srv          load:   --ctx-size
+0.00.089.335 I srv          load:   2048
+0.00.089.335 I srv          load:   --model
+0.00.089.336 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.00.091.643 I srv  server_on_li: listening on http://127.0.0.1:8896
+[52450] 0.00.001.953 I srv  llama_server: initializing ...
+[52450] 0.00.002.742 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[52450] 0.00.002.942 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[52451] 0.00.001.784 I srv  llama_server: initializing ...
+[52451] 0.00.002.584 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[52451] 0.00.002.764 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[52451] 0.00.014.229 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[52450] 0.00.016.289 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[52450] 0.00.830.351 I cmn          init: llama threadpool init, n_threads = 16
+[52451] 0.00.828.164 I cmn          init: llama threadpool init, n_threads = 16
+[52450] 0.00.966.278 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 2048, kv_unified = 'true'
+[52451] 0.00.960.657 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 2048, kv_unified = 'true'
+[52451] 0.00.966.621 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[52451] 0.00.966.642 I srv  server_run_i: model loaded
+[52451] 0.00.966.650 I srv  server_on_li: listening on http://127.0.0.1:52451
+[52451] 0.00.966.803 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[52450] 0.00.971.850 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[52450] 0.00.971.869 I srv  server_run_i: model loaded
+[52450] 0.00.971.874 I srv  server_on_li: listening on http://127.0.0.1:52450
+[52450] 0.00.971.967 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...

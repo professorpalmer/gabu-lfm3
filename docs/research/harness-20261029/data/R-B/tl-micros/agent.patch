@@ -1,0 +1,27 @@
+diff --git a/.repro.py b/.repro.py
+new file mode 100644
+index 0000000..68a064c
+--- /dev/null
++++ b/.repro.py
+@@ -0,0 +1,8 @@
++import tomli
++print("offset .5Z microsecond:", tomli.loads('t = 1979-05-27T00:32:00.5Z')['t'].microsecond)
++print("local  .5 microsecond: ", tomli.loads('t = 00:32:00.5')['t'].microsecond)
++print("offset .5+01 microsec: ", tomli.loads('t = 1979-05-27T00:32:00.5+01:00')['t'].microsecond)
++print("offset .123+01 microsec:", tomli.loads('t = 1979-05-27T00:32:00.123+01:00')['t'].microsecond)
++print("offset .000001+01 microsec:", tomli.loads('t = 1979-05-27T00:32:00.000001+01:00')['t'].microsecond)
++print("offset .500000+01 microsec:", tomli.loads('t = 1979-05-27T00:32:00.500000+01:00')['t'].microsecond)
++print("offset 0.999999Z microsec:", tomli.loads('t = 1979-05-27T00:32:00.999999Z')['t'].microsecond)
+diff --git a/src/tomli/_re.py b/src/tomli/_re.py
+index ede4976..fc374ed 100644
+--- a/src/tomli/_re.py
++++ b/src/tomli/_re.py
+@@ -80,7 +80,7 @@ def match_to_datetime(match: re.Match[str]) -> datetime | date:
+         return date(year, month, day)
+     hour, minute = int(hour_str), int(minute_str)
+     sec = int(sec_str) if sec_str else 0
+-    micros = int(micros_str.rjust(6, "0")) if micros_str else 0
++    micros = int(micros_str.ljust(6, "0")) if micros_str else 0
+     if offset_sign_str:
+         tz: tzinfo | None = cached_tz(
+             offset_hour_str, offset_minute_str, offset_sign_str

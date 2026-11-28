@@ -1,0 +1,329 @@
+(run_command 4TCiHy9QwrYSXPRSEj8zmJlkhmgIgiBj completed with exit code 0)
+6:from collections import Counter, defaultdict, deque
+177:    'windowed',
+178:    'windowed_complete',
+194:    def dl_split(x: float):
+201:    def dl_mul(x, y):
+211:    def _fsumprod(p, q):
+215:def chunked(iterable, n, strict=False):
+221:    By the default, the last yielded list will have fewer than *n* elements
+242:        def ret():
+253:def first(iterable, default=_marker):
+254:    """Return the first item of *iterable*, or *default* if *iterable* is
+259:        >>> first([], 'some default')
+260:        'some default'
+262:    If *default* is not provided and there are no items in the iterable,
+267:    ``next(iter(iterable), default)``.
+272:    if default is _marker:
+275:            'and no default value was provided.'
+277:    return default
+280:def last(iterable, default=_marker):
+281:    """Return the last item of *iterable*, or *default* if *iterable* is
+286:        >>> last([], 'some default')
+287:        'some default'
+289:    If *default* is not provided and there are no items in the iterable,
+297:        if default is _marker:
+300:                'and no default value was provided.'
+302:        return default
+305:def nth_or_last(iterable, n, default=_marker):
+307:    or *default* if *iterable* is empty.
+313:        >>> nth_or_last([], 0, 'some default')
+314:        'some default'
+316:    If *default* is not provided and there are no items in the iterable,
+319:    return last(islice(iterable, n + 1), default=default)
+334:    Pass :meth:`peek` a default value to return that instead of raising
+381:    def __init__(self, iterable):
+385:    def __iter__(self):
+388:    def __bool__(self):
+395:    def peek(self, default=_marker):
+398:        Return ``default`` if there are no items left. If ``default`` is not
+406:                if default is _marker:
+408:                return default
+411:    def prepend(self, *items):
+444:    def __next__(self):
+450:    def _get_slice(self, index):
+476:    def __getitem__(self, index):
+489:def consumer(func):
+495:        ... def tally():
+513:    def wrapper(*args, **kwargs):
+521:def ilen(iterable):
+531:        def ilen(iterable):
+546:def iterate(func, start):
+566:def with_iter(context_manager):
+600:    def __init__(self, iterable, length):
+604:    def __next__(self):
+607:    def __iter__(self):
+610:    def __len__(self):
+614:def one(iterable, too_short=None, too_long=None):
+673:def raise_(exception, *args):
+677:def strictly_n(iterable, n, too_short=None, too_long=None):
+691:    By default, *too_short* and *too_long* are functions that raise
+708:        >>> def too_short(item_count):
+716:        >>> def too_long(item_count):
+718:        >>> it = strictly_n('abcdef', 4, too_long=too_long)
+752:def distinct_permutations(iterable, r=None):
+800:    def _full(A):
+824:    def _partial(A, r):
+871:        indices_dict = defaultdict(list)
+881:        def permuted_items(permuted_indices):
+905:def derangements(iterable, r=None):
+968:def intersperse(e, iterable, n=1):
+994:def unique_to_each(*iterables):
+1027:def windowed(seq, n, fillvalue=None, step=1):
+1030:        >>> all_windows = windowed([1, 2, 3, 4, 5], 3)
+1037:        >>> list(windowed([1, 2, 3], 4))
+1042:        >>> list(windowed([1, 2, 3, 4, 5, 6], 3, fillvalue='!', step=2))
+1051:        >>> list(windowed(chain(padding, iterable), 3))
+1087:def substrings(iterable):
+1109:def substrings_indexes(seq, reverse=False):
+1162:    By default, attempting to select a bucket to which no items belong  will
+1186:    def __init__(self, iterable, key, validator=None):
+1189:        self._cache = defaultdict(deque)
+1195:    def __contains__(self, value):
+1208:    def _get_values(self, value):
+1236:    def __iter__(self):
+1244:    def __getitem__(self, value):
+1251:def spy(iterable, n=1):
+1257:    There is one item in the list by default:
+1259:        >>> iterable = 'abcdefg'
+1268:        >>> (head,), iterable = spy('abcdefg')
+1271:        >>> (first, second), iterable = spy('abcdefg', 2)
+1292:def interleave(*iterables):
+1306:def interleave_longest(*iterables):
+1324:def interleave_evenly(iterables, lengths=None):
+1393:def interleave_randomly(*iterables):
+1416:def collapse(iterable, base_type=None, levels=None):
+1476:def side_effect(func, iterable, chunk_size=None, before=None, after=None):
+1537:def sliced(seq, n, strict=False):
+1543:    By the default, the last yielded slice will have fewer than *n* elements
+1563:        def ret():
+1574:def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+1590:    By default, the delimiting items are not included in the output.
+1618:def split_before(iterable, pred, maxsplit=-1):
+1655:def split_after(iterable, pred, maxsplit=-1):
+1695:def split_when(iterable, pred, maxsplit=-1):
+1742:def split_into(iterable, sizes):
+1787:def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+1800:    If *n* is ``None``, *fillvalue* will be emitted indefinitely.
+1820:        def slice_generator():
+1832:def repeat_each(iterable, n=2):
+1841:def repeat_last(iterable, default=None):
+1847:    If the iterable is empty, yield *default* forever::
+1856:    final = default if item is _marker else item
+1860:def distribute(n, iterable):
+1897:def stagger(iterable, offsets=(-1, 0, 1), longest=False, fillvalue=None):
+1907:    By default, the sequence will end when the final element of a tuple is the
+1914:    By default, ``None`` will be used to replace offsets beyond the end of the
+1925:def zip_offset(*iterables, offsets, longest=False, fillvalue=None):
+1929:        >>> list(zip_offset('0123', 'abcdef', offsets=(0, 1)))
+1935:    By default, the sequence will end when the shortest iterable is exhausted.
+1939:        >>> list(zip_offset('0123', 'abcdef', offsets=(0, 1), longest=True))
+1942:    By default, ``None`` will be used to replace offsets beyond the end of the
+1964:def sort_together(
+1975:    By default, all iterables are sorted using the ``0``-th iterable::
+1995:        >>> def area(length, width):
+2037:def unzip(iterable):
+2078:def divide(n, iterable):
+2129:def always_iterable(obj, base_type=(str, bytes)):
+2148:    By default, binary and text strings are not considered iterable::
+2182:def adjacent(predicate, iterable, distance=1):
+2217:    adjacent_to_selected = map(any, windowed(selected, 2 * distance + 1))
+2221:def groupby_transform(iterable, keyfunc=None, valuefunc=None, reducefunc=None):
+2237:    Each optional argument defaults to an identity function if not specified.
+2246:        >>> values = 'abcdefghi'
+2275:    With only *stop* specified, *start* defaults to ``0`` and *step*
+2276:    defaults to ``1``. The output items will match the type of *stop*:
+2281:    With only *start* and *stop* specified, *step* defaults to ``1``, typed
+2326:    def __init__(self, *args):
+2351:    def __bool__(self):
+2357:    def __contains__(self, elem):
+2364:    def __eq__(self, other):
+2389:    def __getitem__(self, key):
+2405:    def __hash__(self):
+2416:    def __iter__(self):
+2423:    def __len__(self):
+2427:    def _len(self):
+2452:    def _before_stop(self, i):
+2456:    def __reduce__(self):
+2459:    def __repr__(self):
+2466:    def __reversed__(self):
+2472:    def count(self, value):
+2475:    def index(self, value):
+2487:    def _index_near(self, i, value):
+2502:    def _get_by_index(self, i):
+2510:def count_cycle(iterable, n=None):
+2513:    process repeats indefinitely.
+2527:def mark_ends(iterable):
+2556:def locate(iterable, pred=bool, window_size=None):
+2560:    *pred* defaults to :func:`bool`, which will select truthy items:
+2602:    it = windowed(iterable, window_size, fillvalue=_marker)
+2609:def longest_common_prefix(iterables):
+2619:def lstrip(iterable, pred):
+2637:def rstrip(iterable, pred):
+2663:def strip(iterable, pred):
+2684:        >>> iterator = iter('abcdefgh')
+2706:    def __init__(self, iterable, *args):
+2713:    def __iter__(self):
+2716:    def __next__(self):
+2719:    def __getitem__(self, key):
+2726:def _islice_helper(it, s):
+2837:def always_reversible(iterable):
+2855:def consecutive_groups(iterable, ordering=None):
+2860:    By default, the ordering function is the identity function. This is
+2905:def difference(iterable, func=sub, *, initial=None):
+2906:    """This function is the inverse of :func:`itertools.accumulate`. By default
+2915:    *func* defaults to :func:`operator.sub`, but other functions can be
+2977:    def __init__(self, target):
+2982:    def __getitem__(self, index):
+2985:    def __len__(self):
+2988:    def __repr__(self):
+3047:        >>> it.peek(default='empty')
+3085:    By default, the cache grows as the source iterable progresses, so beware of
+3103:    def __init__(self, iterable, maxlen=None):
+3114:    def __iter__(self):
+3117:    def __next__(self):
+3131:    def __bool__(self):
+3138:    def peek(self, default=_marker):
+3140:            return self._source.peek(default)
+3144:            if default is _marker:
+3146:            return default
+3152:    def elements(self):
+3155:    def seek(self, index):
+3161:    def relative_seek(self, count):
+3167:    def __getitem__(self, index):
+3192:    def encode(iterable):
+3196:    def decode(iterable):
+3200:def exactly_n(iterable, n, predicate=bool):
+3231:def circular_shifts(iterable, steps=1):
+3261:def make_decorator(wrapping_func, result_index=0):
+3267:    definition. This can augment what the function returns without changing the
+3275:        ... def iter_range(n):
+3285:        ... def boolean_test():
+3297:        ... def str_range(*args):
+3312:    def decorator(*wrapping_args, **wrapping_kwargs):
+3313:        def outer_wrapper(f):
+3314:            def inner_wrapper(*args, **kwargs):
+3327:def map_reduce(iterable, keyfunc, valuefunc=None, reducefunc=None):
+3329:    defined by *keyfunc*, transforms them with *valuefunc*, and
+3332:    *valuefunc* defaults to the identity function if it is unspecified.
+3373:    The returned object is a :obj:`collections.defaultdict` with the
+3374:    ``default_factory`` set to ``None``, such that it behaves like a normal
+3386:    ret = defaultdict(list)
+3403:    ret.default_factory = None
+3407:def rlocate(iterable, pred=bool, window_size=None):
+3411:    *pred* defaults to :func:`bool`, which will select truthy items:
+3450:def replace(iterable, pred, substitutes, count=None, window_size=1):
+3491:    windows = windowed(it, window_size)
+3518:def partitions(iterable):
+3538:def set_partitions(iterable, k=None, min_size=None, max_size=None):
+3592:    def set_partitions_helper(L, k):
+3626:    >>> def generator():
+3646:    def __init__(self, limit_seconds, iterable):
+3654:    def __iter__(self):
+3657:    def __next__(self):
+3669:def only(iterable, default=None, too_long=None):
+3671:    If it has zero items, return *default*.
+3673:    which is ``ValueError`` by default.
+3675:    >>> only([], default='missing')
+3704:    return default
+3707:def ichunked(iterable, n):
+3741:def iequals(*iterables):
+3764:def distinct_combinations(iterable, r):
+3804:def filter_except(validator, iterable, *exceptions):
+3828:def map_except(function, iterable, *exceptions):
+3849:def map_if(iterable, pred, func, func_else=None):
+3855:    one argument. By default, *func_else* is the identity function.
+3877:def _sample_unweighted(iterator, k, strict):
+3897:def _sample_weighted(iterator, k, weights, strict):
+3936:def _sample_counted(population, k, counts, strict):
+3940:    def feed(i):
+3971:def sample(iterable, k, weights=None, *, counts=None, strict=False):
+4008:    By default, the `Algorithm L <https://w.wiki/ANrM>`__ reservoir sampling
+4027:          >> sample(set('abcdefghijklmnopqrstuvwxyz'), 10)
+4054:def is_sorted(iterable, key=None, reverse=False, strict=False):
+4099:    >>> def func(callback=None):
+4144:    def __init__(self, func, callback_kwd='callback', wait_seconds=0.1):
+4156:    def __enter__(self):
+4159:    def __exit__(self, exc_type, exc_value, traceback):
+4163:    def __iter__(self):
+4166:    def __next__(self):
+4170:    def done(self):
+4176:    def result(self):
+4185:    def _reader(self):
+4188:        def callback(*args, **kwargs):
+4223:def windowed_complete(iterable, n):
+4233:    >>> for beginning, middle, end in windowed_complete(iterable, n):
+4263:def all_unique(iterable, key=None):
+4298:def nth_product(index, *iterables, repeat=1):
+4334:def nth_permutation(iterable, r, index):
+4370:def nth_combination_with_replacement(iterable, r, index):
+4413:def value_chain(*args):
+4450:def product_index(element, *iterables, repeat=1):
+4480:def combination_index(element, iterable):
+4487:        >>> combination_index('adf', 'abcdefg')
+4511:    n, _ = last(pool, default=(n, None))
+4522:def combination_with_replacement_index(element, iterable):
+4531:        >>> combination_with_replacement_index('adf', 'abcdefg')
+4565:def permutation_index(element, iterable):
+4607:    def __init__(self, iterable):
+4611:    def __iter__(self):
+4614:    def __next__(self):
+4621:def chunked_even(iterable, n):
+4671:def zip_broadcast(*objects, scalar_types=(str, bytes), strict=False):
+4682:    scalar. It is set to ``(str, bytes)`` by default. Set it to ``None`` to
+4693:    def get_iterator(obj):
+4725:def unique_in_window(iterable, n, key=None):
+4772:def duplicates_everseen(iterable, key=None):
+4807:def duplicates_justseen(iterable, key=None):
+4821:def classify_unique(iterable, key=None):
+4863:def minmax(iterable_or_value, *others, key=None, default=_marker):
+4879:    If a *default* value is provided, it will be returned if there are no
+4882:        >>> minmax([], default=(0, 0))
+4905:        if default is _marker:
+4908:                'Provide a `default` value to suppress this error.'
+4910:        return default
+4948:def constrained_batches(
+5000:def gray_product(*iterables, repeat=1):
+5046:def partial_product(*iterables, repeat=1):
+5076:def takewhile_inclusive(predicate, iterable):
+5090:def outer_product(func, xs, ys, *args, **kwargs):
+5124:def iter_suppress(iterable, *exceptions):
+5130:    >>> def breaks_at_five(x):
+5147:def filter_map(func, iterable):
+5161:def powerset_of_sets(iterable, *, baseset=set):
+5182:def join_mappings(**field_to_map):
+5191:    ret = defaultdict(dict)
+5200:def _complex_sumprod(v1, v2):
+5214:def dft(xarr):
+5238:def idft(Xarr):
+5262:def doublestarmap(func, iterable):
+5280:def _nth_prime_bounds(n):
+5299:def nth_prime(n, *, approximate=False):
+5325:def argmin(iterable, *, key=None):
+5337:        >>> def cost(x):
+5358:def argmax(iterable, *, key=None):
+5362:        >>> argmax('abcdefghabcd')
+5386:def _extract_monotonic(iterator, indices):
+5403:def _extract_buffered(iterator, index_and_position):
+5425:def extract(iterable, indices, *, monotonic=False):
+5430:        >>> data = 'abcdefghijklmnopqrstuvwxyz'
+5467:    def __init__(self, iterable):
+5471:    def __iter__(self):
+5474:    def __next__(self):
+5478:    def send(self, value, /):
+5486:    def throw(self, *args):
+5494:    def close(self):
+5503:def synchronized(func):
+5514:    Can also be used as a decorator for generator functions definitions
+5518:        def enumerate_and_timestamp(iterable):
+5525:    def inner(*args, **kwargs):
+5532:def concurrent_tee(iterable, n=2):
+5558:    def __init__(self, iterable):
+5568:    def __iter__(self):
+5571:    def __next__(self):
+5582:def subfactorial(n):
+5608:def _full_period_lcg(n):
+5632:def _random_ordered_indices(n):
+5643:def random_ordered_range(*args):
+
+[cwd: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-B-chain-fix\chain\repo]

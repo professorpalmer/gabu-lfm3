@@ -1,0 +1,122 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 9c56ab3..4d7e4b1 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -67,6 +67,7 @@ __all__ = [
+     'always_reversible',
+     'argmax',
+     'argmin',
++    'batched_by_weight',
+     'bucket',
+     'callback_iter',
+     'chunked',
+@@ -4941,6 +4942,43 @@ def minmax(iterable_or_value, *others, key=None, default=_marker):
+     return lo, hi
+ 
+ 
++def batched_by_weight(iterable, max_weight, weight=len):
++    """Yield batches of consecutive items from *iterable* whose combined
++    weight is limited to *max_weight*.
++
++    >>> iterable = [b'12345', b'123', b'12345678', b'1', b'1', b'12', b'1']
++    >>> list(batched_by_weight(iterable, 10))
++    [[b'12345', b'123'], [b'12345678', b'1', b'1'], [b'12', b'1']]
++
++    If an item is heavier than *max_weight* on its own, it forms a batch
++    by itself:
++
++    >>> list(batched_by_weight(['ab', 'cdef'], 3))
++    [['ab'], ['cdef']]
++
++    The *weight* function determines the weight of each item:
++
++    >>> list(batched_by_weight(range(1, 9), 12, weight=int))
++    [[1, 2, 3, 4], [5, 6], [7], [8]]
++    """
++    if max_weight <= 0:
++        raise ValueError('maximum weight must be greater than zero')
++
++    batch = []
++    batch_weight = 0
++    for item in iter(iterable):
++        item_weight = weight(item)
++        if batch and batch_weight + item_weight > max_weight:
++            yield list(batch)
++            batch = []
++            batch_weight = 0
++        batch.append(item)
++        batch_weight += item_weight
++
++    if batch:
++        yield list(batch)
++
++
+ def constrained_batches(
+     iterable, max_size, max_count=None, get_len=len, strict=True
+ ):
+diff --git a/more_itertools/more.pyi b/more_itertools/more.pyi
+index 2ae730e..3550887 100644
+--- a/more_itertools/more.pyi
++++ b/more_itertools/more.pyi
+@@ -41,6 +41,7 @@ __all__ = [
+     'always_reversible',
+     'argmax',
+     'argmin',
++    'batched_by_weight',
+     'bucket',
+     'callback_iter',
+     'chunked',
+@@ -945,6 +946,11 @@ def longest_common_prefix(
+     iterables: Iterable[Iterable[_T]],
+ ) -> Iterator[_T]: ...
+ def iequals(*iterables: Iterable[Any]) -> bool: ...
++def batched_by_weight(
++    iterable: Iterable[_T],
++    max_weight: int,
++    weight: Callable[[_T], object] = ...,
++) -> Iterator[list[_T]]: ...
+ def constrained_batches(
+     iterable: Iterable[_T],
+     max_size: int,
+diff --git a/tests/test_zz_hidden_weight.py b/tests/test_zz_hidden_weight.py
+new file mode 100644
+index 0000000..accb089
+--- /dev/null
++++ b/tests/test_zz_hidden_weight.py
+@@ -0,0 +1,36 @@
++import itertools
++
++import pytest
++
++import more_itertools as mi
++
++
++def test_default_weight_is_len():
++    data = ['ab', 'c', 'def', 'g', 'hijkl']
++    assert list(mi.batched_by_weight(data, 4)) == [['ab', 'c'], ['def', 'g'], ['hijkl']]
++
++
++def test_custom_weight():
++    got = list(mi.batched_by_weight([1, 2, 3, 4, 5], 5, weight=lambda x: x))
++    assert got == [[1, 2], [3], [4], [5]]
++
++
++def test_exact_fit_and_empty():
++    assert list(mi.batched_by_weight([1, 1, 1, 1], 2, weight=lambda x: x)) == [[1, 1], [1, 1]]
++    assert list(mi.batched_by_weight([], 3)) == []
++
++
++def test_lazy_on_infinite_input():
++    it = mi.batched_by_weight(itertools.count(1), 3, weight=lambda x: 1)
++    assert next(it) == [1, 2, 3]
++    assert next(it) == [4, 5, 6]
++
++
++def test_bad_max_weight():
++    with pytest.raises(ValueError):
++        list(mi.batched_by_weight([1], 0))
++
++
++def test_exported():
++    assert 'batched_by_weight' in mi.more.__all__
++    assert 'batched_by_weight' in dir(mi)

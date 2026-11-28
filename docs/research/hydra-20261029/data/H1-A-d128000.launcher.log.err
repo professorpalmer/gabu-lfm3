@@ -1,0 +1,1137 @@
+0.00.020.512 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.023.265 I srv    load_model: loading model 'C:\Users\owner\Projects\bonsai-2-27b-serve\models\Ternary-Bonsai-2-27B-PTQ1_0-mtp-procreations.gguf'
+0.03.799.876 I cmn          init: llama threadpool init, n_threads = 16
+0.03.801.710 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+0.04.085.530 I common_speculative_init_result: draft context sized to 20736 tokens (spec-draft-window 16384, target 262144)
+0.04.085.536 I common_speculative_init_result: MTP draft context n_ubatch 512 -> 256 (LLAMA_MTP_DRAFT_UBATCH)
+0.04.085.537 I common_speculative_init_result: creating MTP draft context against the target model 'C:\Users\owner\Projects\bonsai-2-27b-serve\models\Ternary-Bonsai-2-27B-PTQ1_0-mtp-procreations.gguf'
+0.04.544.717 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.04.558.554 I srv    load_model: speculative decoding enabled: ngram-mod,draft-mtp
+0.04.562.386 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.04.562.397 I srv  llama_server: model loaded
+0.04.562.398 I srv  llama_server: listening on http://127.0.0.1:18080
+0.05.633.324 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.05.633.437 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.05.633.440 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.716.243 W ggml_cuda_op_gated_delta_net_impl: chunked GDN prefill (MMA) engaged: 487 tokens (482 by MMA), K 5, H 48, H_k 16, raw 1, gather 1, seqs 1
+0.06.327.101 I slot print_timing: id  0 | task 0 | prompt eval time =     592.69 ms /   502 tokens (    1.18 ms per token,   846.99 tokens per second)
+0.06.327.104 I slot print_timing: id  0 | task 0 |        eval time =     100.84 ms /     8 tokens (   14.41 ms per token,    69.41 tokens per second)
+0.06.327.104 I slot print_timing: id  0 | task 0 |       total time =     693.53 ms /   510 tokens
+0.06.327.105 I slot print_timing: id  0 | task 0 |    graphs reused =          2
+0.06.327.117 I slot print_timing: id  0 | task 0 | draft acceptance = 0.80000 (    4 accepted /     5 generated), mean len =  2.33
+0.06.327.169 I slot      release: id  0 | task 0 | stop processing: n_tokens = 509, truncated = 0
+0.06.581.603 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 6308672
+0.06.668.461 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.06.668.586 I slot launch_slot_: id  0 | task 7 | processing task, is_child = 0
+0.11.373.122 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =   6144, progress = 0.05, t =   4.52 s / 1358.93 tokens per second
+0.13.003.780 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =   8192, progress = 0.07, t =   6.14 s / 1333.75 tokens per second
+0.14.685.895 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  10240, progress = 0.08, t =   7.82 s / 1308.84 tokens per second
+0.16.444.227 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  12288, progress = 0.10, t =   9.57 s / 1284.51 tokens per second
+0.18.211.605 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  14336, progress = 0.12, t =  11.33 s / 1265.39 tokens per second
+0.20.032.309 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  16384, progress = 0.13, t =  13.14 s / 1247.18 tokens per second
+0.21.899.605 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  18432, progress = 0.15, t =  15.01 s / 1228.25 tokens per second
+0.23.824.207 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  20480, progress = 0.16, t =  16.93 s / 1209.88 tokens per second
+0.25.841.252 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  22528, progress = 0.18, t =  18.94 s / 1189.37 tokens per second
+0.27.866.554 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  24576, progress = 0.20, t =  20.95 s / 1172.86 tokens per second
+0.29.945.531 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  26624, progress = 0.21, t =  23.03 s / 1156.10 tokens per second
+0.32.082.752 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  28672, progress = 0.23, t =  25.15 s / 1139.93 tokens per second
+0.34.263.093 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  30720, progress = 0.24, t =  27.33 s / 1123.96 tokens per second
+0.36.541.208 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  32768, progress = 0.26, t =  29.62 s / 1106.34 tokens per second
+0.38.833.128 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  34816, progress = 0.28, t =  31.89 s / 1091.67 tokens per second
+0.41.170.918 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  36864, progress = 0.29, t =  34.23 s / 1076.86 tokens per second
+0.43.559.114 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  38912, progress = 0.31, t =  36.61 s / 1062.78 tokens per second
+0.45.993.613 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  40960, progress = 0.32, t =  39.04 s / 1049.14 tokens per second
+0.48.525.235 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  43008, progress = 0.34, t =  41.56 s / 1034.72 tokens per second
+0.51.064.164 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  45056, progress = 0.36, t =  44.11 s / 1021.48 tokens per second
+0.53.653.934 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  47104, progress = 0.37, t =  46.69 s / 1008.83 tokens per second
+0.56.283.200 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  49152, progress = 0.39, t =  49.31 s / 996.79 tokens per second
+0.58.961.851 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  51200, progress = 0.40, t =  51.99 s / 984.85 tokens per second
+1.01.738.711 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  53248, progress = 0.42, t =  54.76 s / 972.33 tokens per second
+1.04.520.547 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  55296, progress = 0.44, t =  57.53 s / 961.11 tokens per second
+1.07.352.389 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  57344, progress = 0.45, t =  60.36 s / 950.04 tokens per second
+1.10.232.148 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  59392, progress = 0.47, t =  63.25 s / 939.06 tokens per second
+1.13.161.022 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  61440, progress = 0.48, t =  66.16 s / 928.62 tokens per second
+1.16.182.941 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  63488, progress = 0.50, t =  69.19 s / 917.64 tokens per second
+1.19.209.701 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  65536, progress = 0.52, t =  72.21 s / 907.60 tokens per second
+1.22.288.907 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  67584, progress = 0.53, t =  75.28 s / 897.80 tokens per second
+1.25.418.770 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  69632, progress = 0.55, t =  78.40 s / 888.12 tokens per second
+1.28.595.523 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  71680, progress = 0.56, t =  81.58 s / 878.69 tokens per second
+1.31.867.368 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  73728, progress = 0.58, t =  84.84 s / 868.98 tokens per second
+1.35.145.544 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  75776, progress = 0.60, t =  88.12 s / 859.90 tokens per second
+1.38.472.920 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  77824, progress = 0.61, t =  91.44 s / 851.05 tokens per second
+1.41.843.051 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  79872, progress = 0.63, t =  94.80 s / 842.50 tokens per second
+1.45.262.998 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  81920, progress = 0.64, t =  98.22 s / 834.02 tokens per second
+1.48.779.193 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  83968, progress = 0.66, t = 101.72 s / 825.44 tokens per second
+1.52.296.594 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  86016, progress = 0.68, t = 105.24 s / 817.30 tokens per second
+1.55.871.597 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  88064, progress = 0.69, t = 108.81 s / 809.32 tokens per second
+1.59.496.971 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  90112, progress = 0.71, t = 112.43 s / 801.51 tokens per second
+2.03.160.731 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  92160, progress = 0.72, t = 116.10 s / 793.81 tokens per second
+2.06.928.781 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  94208, progress = 0.74, t = 119.86 s / 786.02 tokens per second
+2.10.698.937 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  96256, progress = 0.76, t = 123.62 s / 778.63 tokens per second
+2.14.516.259 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens =  98304, progress = 0.77, t = 127.44 s / 771.38 tokens per second
+2.18.372.852 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 100352, progress = 0.79, t = 131.30 s / 764.31 tokens per second
+2.22.288.276 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 102400, progress = 0.80, t = 135.20 s / 757.38 tokens per second
+2.26.301.577 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 104448, progress = 0.82, t = 139.20 s / 750.33 tokens per second
+2.30.305.140 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 106496, progress = 0.84, t = 143.22 s / 743.60 tokens per second
+2.31.303.683 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.34.312.533 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.34.365.581 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 108544, progress = 0.85, t = 147.26 s / 737.07 tokens per second
+2.34.371.293 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.38.414.067 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.38.468.762 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 110592, progress = 0.87, t = 151.35 s / 730.68 tokens per second
+2.38.474.705 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.42.560.545 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.42.612.777 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 112640, progress = 0.89, t = 155.51 s / 724.33 tokens per second
+2.42.666.548 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.46.812.080 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.46.867.152 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 114688, progress = 0.90, t = 159.74 s / 717.95 tokens per second
+2.46.873.269 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.51.060.070 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.51.112.310 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 116736, progress = 0.92, t = 164.00 s / 711.80 tokens per second
+2.51.118.248 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.55.365.702 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.55.417.552 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 118784, progress = 0.93, t = 168.29 s / 705.82 tokens per second
+2.55.423.767 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+2.59.721.063 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+2.59.772.819 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 120832, progress = 0.95, t = 172.65 s / 699.87 tokens per second
+2.59.778.863 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.04.126.128 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.04.179.206 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 122880, progress = 0.97, t = 177.04 s / 694.06 tokens per second
+3.04.235.055 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.08.627.211 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.08.678.808 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 124928, progress = 0.98, t = 181.54 s / 688.17 tokens per second
+3.08.684.807 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.12.797.859 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.12.850.462 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 126824, progress = 1.00, t = 185.83 s / 682.48 tokens per second
+3.12.902.543 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.022.942 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.031.488 I slot print_timing: id  0 | task 7 | prompt processing, n_tokens = 127336, progress = 1.00, t = 186.94 s / 681.17 tokens per second
+3.14.089.144 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.136.336 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.156.132 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.211.198 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.219.339 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.273.173 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.281.333 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.335.027 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.342.861 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.396.145 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.403.755 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.456.669 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.464.812 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.517.609 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.525.300 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.577.752 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.585.462 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.637.843 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.645.510 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.697.268 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.704.924 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.758.008 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.765.801 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.817.628 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.825.353 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.877.675 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.885.463 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.937.708 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.14.945.366 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.14.997.803 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.005.685 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.058.036 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.065.709 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.118.238 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.126.035 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.178.577 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.186.442 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.238.844 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.246.437 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.298.873 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.306.492 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.358.814 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.366.449 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.419.099 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.426.714 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.479.537 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.487.324 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.539.797 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.547.279 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.600.104 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.608.452 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.662.126 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.669.838 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.722.547 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.730.688 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.783.434 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.791.459 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.844.324 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.852.306 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.904.956 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.912.642 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.15.965.169 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.15.973.033 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.026.306 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.034.011 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.086.614 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.094.502 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.146.929 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.154.961 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.207.809 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.215.352 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.268.201 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.275.914 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.328.735 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.336.466 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.389.320 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.397.294 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.449.705 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.457.293 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.510.256 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.518.274 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.570.662 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.578.367 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.631.479 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.638.966 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.692.544 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.700.394 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.752.791 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.760.478 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.813.449 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.821.647 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.874.236 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.881.886 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.935.646 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.16.943.593 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.16.996.360 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.004.407 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.057.520 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.065.841 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.118.929 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.126.617 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.178.927 I slot print_timing: id  0 | task 7 | n_gen =    107, tg =  34.85 t/s, tg_3s =  35.18 t/s
+3.17.179.366 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.187.824 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.241.164 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.249.286 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.301.710 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.309.665 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.362.638 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.370.758 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.423.563 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.431.237 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.484.636 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.492.978 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.545.176 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.552.668 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.604.959 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.612.722 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.665.462 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.673.112 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.724.914 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.732.576 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.784.586 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.792.270 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.844.292 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.851.982 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.903.706 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.911.403 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.17.964.567 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.17.972.220 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.024.127 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.031.799 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.084.011 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.091.814 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.143.449 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.151.162 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.203.588 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.211.172 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.263.225 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.270.668 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.322.417 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.330.063 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.381.538 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.389.138 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.441.995 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.449.844 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.503.051 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.510.811 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.563.942 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.572.121 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.625.106 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.632.915 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.685.110 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.692.740 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.746.122 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.754.297 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.807.113 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.814.815 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.868.365 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.877.835 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.931.068 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.938.732 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.18.991.432 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.18.999.571 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.052.637 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.060.283 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.112.745 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.120.969 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.173.862 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.181.948 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.234.842 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.242.993 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.295.847 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.303.490 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.356.394 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.364.304 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.416.812 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.424.561 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.478.019 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.486.376 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.539.186 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.546.667 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.598.987 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.606.843 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.659.586 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.667.243 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.719.625 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.727.132 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.780.178 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.788.204 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.841.498 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.849.613 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.903.043 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.910.738 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.19.964.026 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.19.972.084 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.025.492 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.033.507 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.086.513 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.094.541 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.147.150 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.155.334 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.208.061 I slot print_timing: id  0 | task 7 | n_gen =    212, tg =  34.76 t/s, tg_3s =  34.66 t/s
+3.20.208.503 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.216.698 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.270.131 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.278.224 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.331.071 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.339.212 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.392.069 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.399.830 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.452.457 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.459.928 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.513.025 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.520.823 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.573.264 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.581.109 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.633.683 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.641.665 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.693.866 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.701.955 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.754.339 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.762.430 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.814.264 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.822.006 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.873.726 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.881.769 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.934.637 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.20.942.761 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.20.995.296 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.003.328 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.055.926 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.064.125 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.116.340 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.124.195 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.176.537 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.184.321 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.237.665 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.245.530 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.298.077 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.305.695 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.358.570 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.366.762 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.418.925 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.427.072 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.480.296 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.488.353 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.541.299 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.549.513 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.602.926 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.611.058 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.664.293 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.673.021 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.726.805 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.734.935 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.788.668 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.796.536 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.850.141 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.858.236 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.911.935 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.920.410 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.21.973.549 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.21.981.568 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.034.712 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.042.835 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.096.117 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.104.124 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.158.020 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.165.793 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.218.804 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.226.856 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.280.631 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.289.059 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.342.663 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.350.836 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.403.563 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.411.554 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.464.863 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.472.384 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.525.781 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.534.338 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.587.623 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.595.767 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.649.768 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.657.988 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.711.073 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.719.250 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.772.595 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.780.791 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.834.629 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.842.758 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.896.678 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.904.751 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.22.958.122 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.22.965.621 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.019.234 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.027.573 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.080.338 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.088.342 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.141.243 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.149.262 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.202.536 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.210.867 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.263.409 I slot print_timing: id  0 | task 7 | n_gen =    360, tg =  39.34 t/s, tg_3s =  48.44 t/s
+3.23.263.834 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.271.621 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.325.755 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.333.933 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.387.207 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.395.001 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.448.799 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.456.705 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.509.321 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.517.255 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.569.729 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.577.436 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.630.588 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.638.767 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.691.370 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.699.479 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.752.139 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.760.230 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.813.128 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.821.210 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.874.442 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.880.226 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.922.462 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.23.926.159 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.23.967.618 I slot print_timing: id  0 | task 7 | prompt eval time =  187467.80 ms / 127340 tokens (    1.47 ms per token,   679.26 tokens per second)
+3.23.967.621 I slot print_timing: id  0 | task 7 |        eval time =    9830.08 ms /   400 tokens (   24.64 ms per token,    40.59 tokens per second)
+3.23.967.622 I slot print_timing: id  0 | task 7 |       total time =  197297.88 ms / 127740 tokens
+3.23.967.622 I slot print_timing: id  0 | task 7 |    graphs reused =        160
+3.23.967.635 I slot print_timing: id  0 | task 7 | draft acceptance = 0.36858 (  237 accepted /   643 generated), mean len =  2.46
+3.23.969.193 I slot      release: id  0 | task 7 | stop processing: n_tokens = 128226, truncated = 0
+3.24.091.684 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.997
+3.24.091.835 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+3.24.091.942 I slot launch_slot_: id  0 | task 234 | processing task, is_child = 0
+3.25.302.199 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.367.694 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.415.190 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.425.246 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.478.404 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.486.077 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.539.610 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.547.497 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.601.452 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.609.114 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.662.755 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.670.353 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.724.525 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.732.154 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.785.524 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.793.294 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.847.338 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.854.956 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.909.592 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.917.229 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.25.971.176 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.25.978.781 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.032.618 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.040.214 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.094.367 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.102.204 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.156.528 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.164.105 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.217.872 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.225.707 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.278.572 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.286.206 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.339.041 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.346.530 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.399.928 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.407.483 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.461.371 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.468.946 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.522.409 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.530.140 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.583.968 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.591.650 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.644.790 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.652.329 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.705.009 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.712.466 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.765.393 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.772.957 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.826.355 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.833.943 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.887.540 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.895.137 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.26.948.767 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.26.956.523 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.010.470 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.018.078 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.071.828 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.079.385 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.132.387 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.140.015 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.193.546 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.201.124 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.254.280 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.261.779 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.314.165 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.321.665 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.373.936 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.381.412 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.434.514 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.442.388 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.496.666 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.504.357 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.558.455 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.566.406 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.620.115 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.627.731 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.681.247 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.689.091 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.743.151 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.750.933 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.804.347 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.812.456 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.866.334 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.873.983 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.927.854 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.935.710 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.27.989.219 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.27.996.781 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.050.251 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.058.017 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.111.797 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.119.489 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.172.945 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.180.615 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.234.655 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.242.321 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.295.935 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.303.735 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.356.534 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.364.025 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.417.298 I slot print_timing: id  0 | task 234 | n_gen =    112, tg =  36.99 t/s, tg_3s =  37.32 t/s
+3.28.417.697 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.425.335 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.479.058 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.486.822 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.540.522 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.548.499 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.602.591 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.610.373 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.664.382 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.672.525 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.726.371 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.734.051 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.787.882 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.795.874 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.850.034 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.857.543 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.911.293 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.919.033 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.28.972.612 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.28.980.390 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.034.477 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.042.520 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.096.276 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.104.109 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.158.036 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.165.926 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.220.240 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.228.039 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.281.653 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.289.461 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.343.240 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.350.844 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.404.361 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.412.246 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.465.815 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.473.343 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.526.752 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.534.443 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.587.984 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.595.483 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.649.295 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.656.888 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.709.721 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.717.215 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.769.856 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.777.400 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.831.234 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.838.987 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.891.692 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.899.382 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.29.952.783 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.29.960.653 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.012.769 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.020.314 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.072.444 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.080.350 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.132.730 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.140.369 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.192.466 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.201.521 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.254.702 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.262.326 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.316.033 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.323.660 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.376.556 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.384.221 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.438.006 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.445.853 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.499.352 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.506.860 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.560.220 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.568.414 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.622.228 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.629.765 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.683.484 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.691.148 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.745.212 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.752.736 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.806.369 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.814.205 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.868.008 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.875.502 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.928.678 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.936.495 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.30.989.432 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.30.997.129 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.051.370 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.059.332 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.113.068 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.120.650 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.174.469 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.182.456 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.236.400 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.244.094 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.297.995 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.305.754 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.360.076 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.367.759 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.421.841 I slot print_timing: id  0 | task 234 | n_gen =    223, tg =  36.97 t/s, tg_3s =  36.94 t/s
+3.31.422.304 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.430.313 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.484.818 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.492.487 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.546.899 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.554.862 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.609.392 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.617.075 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.670.976 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.678.832 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.732.619 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.740.391 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.793.697 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.801.445 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.855.745 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.863.588 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.917.372 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.925.236 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.31.979.317 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.31.987.098 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.040.011 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.047.648 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.101.003 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.108.638 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.161.321 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.169.348 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.223.151 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.230.860 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.284.034 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.292.030 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.345.229 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.352.947 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.406.700 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.414.860 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.467.947 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.475.547 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.528.328 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.536.150 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.589.007 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.596.621 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.648.952 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.656.468 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.708.691 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.716.364 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.769.855 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.777.465 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.829.997 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.837.620 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.889.817 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.897.347 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.32.949.501 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.32.957.065 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.009.341 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.016.860 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.069.427 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.076.952 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.129.526 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.137.153 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.190.002 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.197.987 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.250.985 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.258.552 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.311.451 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.319.109 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.371.806 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.379.481 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.431.855 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.439.471 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.492.398 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.499.940 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.553.357 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.561.228 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.614.297 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.621.963 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.676.352 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.684.355 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.738.366 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.746.093 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.799.456 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.807.296 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.860.382 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.868.108 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.921.229 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.929.258 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.33.982.576 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.33.990.283 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.043.676 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.051.350 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.104.379 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.112.102 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.165.772 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.173.635 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.226.861 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.234.509 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.287.134 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.294.952 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.348.117 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.355.736 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.409.877 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.418.059 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.471.119 I slot print_timing: id  0 | task 234 | n_gen =    341, tg =  37.55 t/s, tg_3s =  38.70 t/s
+3.34.471.568 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.479.227 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.533.055 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.540.711 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.594.123 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.601.895 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.655.124 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.662.804 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.716.613 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.724.253 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.777.659 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.785.336 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.839.015 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.847.000 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.900.075 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.907.598 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.34.960.130 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.34.967.903 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.020.710 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.028.281 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.080.804 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.088.367 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.141.135 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.148.732 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.201.537 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.209.111 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.262.403 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.269.994 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.323.143 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.331.035 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.384.175 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.391.973 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.445.568 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.453.364 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.507.046 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.514.743 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.567.736 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.575.456 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.628.540 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.636.048 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.689.018 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.696.611 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.748.972 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.756.618 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.809.015 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.816.617 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.868.778 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.876.421 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.930.355 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.937.976 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.35.990.807 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.35.998.429 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.36.050.812 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.36.058.421 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.36.111.596 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.36.118.909 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.36.161.621 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.36.167.024 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.36.209.617 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.36.213.100 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.36.254.776 I slot print_timing: id  0 | task 234 | prompt eval time =    1324.12 ms /   512 tokens (    2.59 ms per token,   386.67 tokens per second)
+3.36.254.780 I slot print_timing: id  0 | task 234 |        eval time =   10838.52 ms /   400 tokens (   27.16 ms per token,    36.81 tokens per second)
+3.36.254.780 I slot print_timing: id  0 | task 234 |       total time =   12162.65 ms /   912 tokens
+3.36.254.781 I slot print_timing: id  0 | task 234 |    graphs reused =        333
+3.36.254.794 I slot print_timing: id  0 | task 234 | draft acceptance = 0.31303 (  221 accepted /   706 generated), mean len =  2.24
+3.36.256.305 I slot      release: id  0 | task 234 | stop processing: n_tokens = 128222, truncated = 0
+3.36.373.050 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.997
+3.36.373.220 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+3.36.373.339 I slot launch_slot_: id  0 | task 415 | processing task, is_child = 0
+3.37.569.161 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.633.760 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.37.680.187 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.690.365 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.37.743.103 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.750.714 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.37.803.788 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.811.572 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.37.863.854 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.871.473 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.37.924.346 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.931.932 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.37.984.316 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.37.991.884 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.045.036 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.052.612 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.105.112 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.112.684 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.165.653 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.173.112 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.226.175 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.234.025 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.288.374 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.295.966 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.350.510 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.358.228 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.412.317 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.419.964 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.473.762 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.481.350 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.534.858 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.542.524 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.595.690 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.603.657 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.656.657 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.665.008 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.718.111 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.725.780 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.778.803 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.786.501 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.840.287 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.847.996 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.901.714 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.909.286 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.38.962.278 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.38.970.030 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.023.042 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.030.656 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.084.237 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.091.894 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.145.492 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.153.124 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.206.503 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.214.059 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.294.564 I slot print_timing: id  0 | task 415 | prompt eval time =    1307.73 ms /   516 tokens (    2.53 ms per token,   394.58 tokens per second)
+3.39.294.570 I slot print_timing: id  0 | task 415 |        eval time =    1613.35 ms /    70 tokens (   23.38 ms per token,    42.77 tokens per second)
+3.39.294.570 I slot print_timing: id  0 | task 415 |       total time =    2921.07 ms /   586 tokens
+3.39.294.571 I slot print_timing: id  0 | task 415 |    graphs reused =        358
+3.39.294.586 I slot print_timing: id  0 | task 415 | draft acceptance = 0.43269 (   45 accepted /   104 generated), mean len =  2.73
+3.39.296.116 I slot      release: id  0 | task 415 | stop processing: n_tokens = 127898, truncated = 0
+3.39.524.666 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.999 (> 0.100 thold), f_keep = 1.000
+3.39.524.829 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+3.39.524.933 I slot launch_slot_: id  0 | task 444 | processing task, is_child = 0
+3.39.582.225 W ggml_cuda_op_gated_delta_net_impl: chunked GDN prefill (MMA) skipped: 66 tokens, K 5, kda 0, seqs 1
+3.39.762.478 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.820.724 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.868.185 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.878.119 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.930.821 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.938.682 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.39.992.295 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.39.999.952 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.053.755 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.061.658 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.115.231 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.122.797 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.176.066 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.184.020 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.237.643 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.245.229 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.298.751 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.308.017 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.361.229 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.369.036 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.422.519 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.430.381 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.484.447 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.492.291 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.546.706 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.554.345 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.607.435 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.615.037 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.669.367 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.677.020 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.731.078 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.738.798 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.792.319 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.800.167 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.854.357 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.861.947 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.915.810 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.923.589 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.40.977.790 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.40.985.404 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.039.400 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.047.212 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.100.485 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.108.020 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.161.675 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.169.342 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.222.350 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.229.947 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.283.392 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.291.203 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.344.223 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.351.835 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.405.342 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.412.916 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.466.699 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.474.334 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.528.705 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.536.412 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.589.556 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.597.045 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.651.030 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.658.694 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.712.296 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.719.935 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.772.574 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.780.196 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.833.826 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.841.462 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.894.196 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.901.750 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.41.955.149 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.41.963.112 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.017.184 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.025.067 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.078.598 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.086.236 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.140.458 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.148.292 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.201.304 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.209.123 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.261.431 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.268.897 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.321.179 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.328.638 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.381.392 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.389.018 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.442.891 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.450.487 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.504.271 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.511.839 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.566.296 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.573.871 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.627.699 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.635.613 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.689.626 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.697.307 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.750.482 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.758.079 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.812.536 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.820.247 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.873.830 I slot print_timing: id  0 | task 444 | n_gen =    161, tg =  53.25 t/s, tg_3s =  53.58 t/s
+3.42.874.285 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.881.978 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.935.871 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.42.943.660 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.42.998.058 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.005.659 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.059.412 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.067.026 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.121.754 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.129.501 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.182.905 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.190.533 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.244.938 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.252.558 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.306.815 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.314.456 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.368.282 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.375.988 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.429.768 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.437.582 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.491.147 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.498.707 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.552.278 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.559.802 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.613.417 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.621.248 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.675.570 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.683.342 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.736.892 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.744.561 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.798.065 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.805.613 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.859.575 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.867.491 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.921.475 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.929.137 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.43.982.484 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.43.990.092 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.043.335 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.050.905 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.104.705 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.112.680 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.166.823 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.174.712 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.228.511 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.236.400 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.289.345 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.296.977 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.350.189 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.357.945 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.411.317 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.418.992 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.472.544 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.480.244 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.534.277 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.541.788 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.595.558 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.603.407 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.657.196 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.664.850 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.718.445 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.726.125 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.779.527 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.787.379 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.840.685 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.848.344 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.901.539 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.909.214 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.44.962.619 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.44.970.339 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.022.114 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.029.611 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.082.649 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.090.253 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.142.566 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.150.163 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.202.121 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.209.711 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.261.775 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.269.261 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.321.497 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.328.955 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.381.523 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.389.237 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.442.348 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.450.151 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.504.443 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.512.117 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.565.988 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.573.769 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.627.466 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.636.457 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.690.296 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.698.162 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.752.315 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.759.921 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.813.877 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.821.848 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.875.765 I slot print_timing: id  0 | task 444 | n_gen =    297, tg =  49.28 t/s, tg_3s =  45.30 t/s
+3.45.876.389 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.883.935 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.45.938.101 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.45.945.670 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.000.136 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.007.746 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.061.981 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.069.769 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.123.973 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.131.814 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.186.160 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.193.888 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.247.473 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.255.362 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.308.481 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.316.028 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.369.678 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.377.717 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.431.483 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.439.188 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.493.543 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.501.166 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.555.581 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.563.200 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.617.692 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.625.484 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.679.261 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.687.025 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.741.397 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.749.321 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.803.517 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.811.052 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.865.502 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.873.389 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.928.095 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.935.859 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.46.990.659 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.46.998.458 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.053.207 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.060.937 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.115.372 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.123.047 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.176.824 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.184.564 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.238.687 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.246.315 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.299.866 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.307.625 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.361.072 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.368.940 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.422.732 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+3.47.428.239 W ggml_cuda_graph_check_compability: attention reads the host tail of the tiered KV cache: CUDA graphs off, tier prefetch pipeline on
+3.47.471.092 I slot print_timing: id  0 | task 444 | prompt eval time =     344.12 ms /    70 tokens (    4.92 ms per token,   203.42 tokens per second)
+3.47.471.095 I slot print_timing: id  0 | task 444 |        eval time =    7601.87 ms /   400 tokens (   19.05 ms per token,    52.49 tokens per second)
+3.47.471.096 I slot print_timing: id  0 | task 444 |       total time =    7945.99 ms /   470 tokens
+3.47.471.096 I slot print_timing: id  0 | task 444 |    graphs reused =        478
+3.47.471.109 I slot print_timing: id  0 | task 444 | draft acceptance = 0.55668 (  275 accepted /   494 generated), mean len =  3.22
+3.47.472.641 I slot      release: id  0 | task 444 | stop processing: n_tokens = 128367, truncated = 0

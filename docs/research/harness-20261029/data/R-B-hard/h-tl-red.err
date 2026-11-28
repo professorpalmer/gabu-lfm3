@@ -1,0 +1,30 @@
+Checkpoint error during snapshot: Command '['git', 'commit-tree', '5c7d315d6581aed7669d43c976ff7f2281e673d1', '-m', 'pmharness-checkpoint: Before editing src/tomli/_re.py [edit_file]', '-p', '4102bac4d89b77077ab741a86446fb9eed229fef']' returned non-zero exit status 128.
+Checkpoint error during snapshot: Command '['git', 'commit-tree', 'fffe70742e542fc51a3fa4c2e2725f53aaecea80', '-m', 'pmharness-checkpoint: Live hunk baseline [hunk_baseline]', '-p', '4102bac4d89b77077ab741a86446fb9eed229fef']' returned non-zero exit status 128.
+Checkpoint error during snapshot: Command '['git', 'commit-tree', 'fffe70742e542fc51a3fa4c2e2725f53aaecea80', '-m', 'pmharness-checkpoint: Before editing src/tomli/_re.py [edit_file]', '-p', '4102bac4d89b77077ab741a86446fb9eed229fef']' returned non-zero exit status 128.
+Checkpoint error during snapshot: Command '['git', 'commit-tree', '8cf29c61e561ab1384597f259cc07665c734608c', '-m', 'pmharness-checkpoint: Live hunk baseline [hunk_baseline]', '-p', '4102bac4d89b77077ab741a86446fb9eed229fef']' returned non-zero exit status 128.
+Exception in thread Thread-166 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+  File "C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "C:\Users\owner\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x9d in position 7225: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\owner\Projects\tinnin\tools\mar_task.py", line 144, in <module>
+    main()
+  File "C:\Users\owner\Projects\tinnin\tools\mar_task.py", line 131, in main
+    g = mtasks.grade(a.task, repo)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\owner\Projects\tinnin\tools\mtasks.py", line 86, in grade
+    suite = run_suite(t["lib"], d)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\owner\Projects\tinnin\tools\mtasks.py", line 70, in run_suite
+    out = p.stdout + p.stderr
+          ~~~~~~~~~^~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'NoneType' and 'str'

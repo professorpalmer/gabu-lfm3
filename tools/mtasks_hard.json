@@ -1,0 +1,74 @@
+{
+  "note": "Hard tier. 'edits' = several seeded bugs (the issue names no symptom); 'hidden' = test files copied in only at grade time (dest -> tools/mtasks_hidden/<file>); 'ref' = reference solution in tools/mtasks_ref.py, used only by validate.",
+  "tasks": [
+    {
+      "id": "h-mi-red",
+      "lib": "more-itertools",
+      "edits": [
+        {"file": "more_itertools/more.py",
+         "old": "            if maxsplit == 1:\n                yield list(it)\n                return\n            buf = []\n            maxsplit -= 1\n        else:\n            buf.append(item)\n    yield buf\n\n\ndef split_before(",
+         "new": "            if maxsplit == 0:\n                yield list(it)\n                return\n            buf = []\n            maxsplit -= 1\n        else:\n            buf.append(item)\n    yield buf\n\n\ndef split_before("},
+        {"file": "more_itertools/more.py",
+         "old": "            yield first, False, a\n            a = b\n            first = False\n",
+         "new": "            yield first, False, a\n            a = b\n"},
+        {"file": "more_itertools/more.py",
+         "old": "                yield islice(iterator_with_repeat, n - 1)",
+         "new": "                yield islice(iterator_with_repeat, n)"}
+      ],
+      "issue": "The test suite in this repo (more-itertools) fails. Find the cause or causes in the library source and fix them so the whole suite passes."
+    },
+    {
+      "id": "h-tz-red",
+      "lib": "toolz",
+      "edits": [
+        {"file": "toolz/itertoolz.py",
+         "old": "    inposed = concat(zip(itertools.repeat(el), seq))",
+         "new": "    inposed = concat(zip(seq, itertools.repeat(el)))"},
+        {"file": "toolz/itertoolz.py",
+         "old": "        d[item] += 1\n    return dict(d)",
+         "new": "        d[item] = 1\n    return dict(d)"},
+        {"file": "toolz/dicttoolz.py",
+         "old": "        result[k] = func(v.__self__)",
+         "new": "        result[k] = func(v.__self__[-1:])"}
+      ],
+      "issue": "The test suite in this repo (toolz) fails. Find the cause or causes in the library source and fix them so the whole suite passes (test_has_version fails on a clean checkout too; ignore it)."
+    },
+    {
+      "id": "h-tl-red",
+      "lib": "tomli",
+      "edits": [
+        {"file": "src/tomli/_re.py",
+         "old": "            hours=sign * int(hour_str),",
+         "new": "            hours=int(hour_str),"},
+        {"file": "src/tomli/_re.py",
+         "old": "    return int(match.group(), 0)",
+         "new": "    return int(match.group(), 10)"},
+        {"file": "src/tomli/_parser.py",
+         "old": "        pos = skip_comments_and_array_ws(src, pos)\n        if src.startswith(\"]\", pos):\n            return pos + 1, array",
+         "new": "        pos = skip_comments_and_array_ws(src, pos)\n        if src.startswith(\"]\", pos):\n            raise TOMLDecodeError(\"Unclosed array\", src, pos)"}
+      ],
+      "issue": "The test suite in this repo (tomli) fails. Find the cause or causes in the library source and fix them so the whole suite passes."
+    },
+    {
+      "id": "f-tz-deepmerge",
+      "lib": "toolz",
+      "hidden": {"toolz/tests/test_zz_hidden_deep_merge.py": "test_deep_merge.py"},
+      "ref": "tz_deep_merge",
+      "issue": "Add `deep_merge(*dicts, **kwargs)` to toolz (in the dict utilities, next to `merge`). It works like `merge`: later dicts win, it also accepts one sequence of dicts, and it takes the same `factory` keyword. The difference: when the values for a key are dicts (Mappings) in both inputs, they are merged recursively, and the nested results use the same factory. Do not change the inputs. Export it from `toolz` and from `toolz.curried` like the other dict functions. The existing test suite must still pass."
+    },
+    {
+      "id": "f-mi-weight",
+      "lib": "more-itertools",
+      "hidden": {"tests/test_zz_hidden_weight.py": "test_weight.py"},
+      "ref": "mi_batched_by_weight",
+      "issue": "Add `batched_by_weight(iterable, max_weight, weight=len)` to more-itertools (in more.py). It yields lists of consecutive items whose total weight (sum of `weight(item)`) is at most `max_weight`; a new list starts when the next item would go over. An item that is heavier than `max_weight` on its own goes alone in its own list. It must be lazy (work on infinite iterators) and raise ValueError when max_weight <= 0. Export it like the other functions (including the type stubs). The existing test suite must still pass."
+    },
+    {
+      "id": "f-tl-parseint",
+      "lib": "tomli",
+      "hidden": {"tests/test_zz_hidden_parse_int.py": "test_parse_int.py"},
+      "ref": "tl_parse_int",
+      "issue": "Add a `parse_int` keyword to `tomli.loads()` and `tomli.load()`, like the existing `parse_float`. It is called with the integer literal exactly as written in the TOML (for example '1_000', '0xff', '-3') and its return value is stored. The default keeps today's behaviour. It must work everywhere a value can appear (top level, arrays, inline tables). Floats must not go through it. The existing test suite must still pass."
+    }
+  ]
+}

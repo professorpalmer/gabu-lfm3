@@ -1,0 +1,24 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 36c8c59..e234395 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1595,16 +1595,14 @@ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+ 
+     buf = []
+     it = iter(iterable)
++    splits = 0
+     for item in it:
+-        if pred(item):
++        if pred(item) and (maxsplit == -1 or splits < maxsplit):
+             yield buf
+             if keep_separator:
+                 yield [item]
+-            if maxsplit == 0:
+-                yield list(it)
+-                return
++            splits += 1
+             buf = []
+-            maxsplit -= 1
+         else:
+             buf.append(item)
+     yield buf

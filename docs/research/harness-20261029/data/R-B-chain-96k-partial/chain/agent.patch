@@ -1,0 +1,17 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index c7644c1..3a6d2f7 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1074,8 +1074,10 @@ def windowed(seq, n, fillvalue=None, step=1):
+     padding = (fillvalue,) * (n - 1 if step >= n else step - 1)
+     filler = map(window.append, chain(iterator, padding))
+ 
+-    # Generate the rest of the windows
+-    for _ in islice(filler, step, None, step):
++    # Generate the rest of the windows. Each window is formed after the deque
++    # has been advanced by exactly *step* items, so the slice starts at *step*
++    # (0-indexed) items consumed, i.e. ``step - 1``.
++    for _ in islice(filler, step - 1, None, step):
+         yield tuple(window)
+ 
+ 

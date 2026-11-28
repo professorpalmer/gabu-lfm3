@@ -1,0 +1,2 @@
+{"turn": 1, "screen": "diff", "wall_s": 4.4, "facts_hit": 4, "facts": 4, "missed": [], "prompt_n": 487, "answer": "- Line 16: timeoutMs: 30_000 \u2192 5_000\n- Line 18: endpoints: added 'us-1', removed 'eu-2'"}
+{"turn": 2, "screen": "diff", "wall_s": 1.2, "facts_hit": 0, "facts": 4, "missed": ["30_000", "5_000", "16", "us-1"], "prompt_n": 75, "answer": "Yes \u2014 a 5 s timeout is far tighter than the previous 30 s, so requests to high-latency regions (or any endpoint that occasionally exceeds ~5 s) would now fail where they previously succeeded."}

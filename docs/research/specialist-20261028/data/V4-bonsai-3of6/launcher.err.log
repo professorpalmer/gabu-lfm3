@@ -1,0 +1,135 @@
+0.00.024.465 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.040.911 I srv    load_model: loading model 'C:\Users\owner\Projects\bonsai-2-27b-serve\models\Ternary-Bonsai-2-27B-PTQ1_0-mtp-procreations.gguf'
+0.08.182.768 I cmn          init: llama threadpool init, n_threads = 16
+0.08.186.813 W ggml_cuda_graph_check_compability: attention does not read the host tail of the tiered KV cache: CUDA graphs on
+0.08.495.937 I common_speculative_init_result: draft context sized to 20736 tokens (spec-draft-window 16384, target 262144)
+0.08.495.947 I common_speculative_init_result: MTP draft context n_ubatch 512 -> 256 (LLAMA_MTP_DRAFT_UBATCH)
+0.08.495.950 I common_speculative_init_result: creating MTP draft context against the target model 'C:\Users\owner\Projects\bonsai-2-27b-serve\models\Ternary-Bonsai-2-27B-PTQ1_0-mtp-procreations.gguf'
+0.08.510.695 W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+0.08.510.697 W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+0.08.510.697 W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+0.16.307.425 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\bonsai-2-27b-serve\models\Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf'
+0.16.801.592 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+0.16.816.652 I srv    load_model: speculative decoding enabled: ngram-mod,draft-mtp
+0.16.834.730 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.16.834.748 I srv  llama_server: model loaded
+0.16.834.751 I srv  llama_server: listening on http://127.0.0.1:18080
+0.21.166.121 I srv  oaicompat_ch: max_tokens 16384 raised to 24576 (thinking on, --reasoning-max-tokens-floor)
+0.21.213.170 I slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+0.21.214.670 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.21.214.675 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.21.379.721 W ggml_cuda_op_gated_delta_net_impl: chunked GDN prefill (MMA) engaged: 487 tokens (482 by MMA), K 5, H 48, H_k 16, raw 1, gather 1, seqs 1
+0.22.437.130 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.22.437.137 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.22.437.137 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 281 new tokens
+0.22.437.575 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.22.670.474 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.23.163.457 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 281 new tokens
+0.23.312.829 W find_slot: non-consecutive token position 565 after 491 for sequence 0 with 30 new tokens
+0.23.312.912 W find_slot: non-consecutive token position 565 after 491 for sequence 0 with 30 new tokens
+0.26.511.490 I slot print_timing: id  0 | task 0 | n_gen =    258, tg =  85.64 t/s, tg_3s =  85.97 t/s
+0.26.673.770 I slot print_timing: id  0 | task 0 | prompt eval time =    2295.48 ms /  1830 tokens (    1.25 ms per token,   797.22 tokens per second)
+0.26.673.774 I slot print_timing: id  0 | task 0 |        eval time =    3163.25 ms /   271 tokens (   11.72 ms per token,    85.36 tokens per second)
+0.26.673.774 I slot print_timing: id  0 | task 0 |       total time =    5458.73 ms /  2101 tokens
+0.26.673.775 I slot print_timing: id  0 | task 0 |    graphs reused =        119
+0.26.673.788 I slot print_timing: id  0 | task 0 | draft acceptance = 0.63333 (  152 accepted /   240 generated), mean len =  2.27
+0.26.673.893 I slot      release: id  0 | task 0 | stop processing: n_tokens = 2102, truncated = 0
+0.26.888.434 I srv  oaicompat_ch: max_tokens 16384 raised to 24576 (thinking on, --reasoning-max-tokens-floor)
+0.26.926.899 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.215 (> 0.100 thold), f_keep = 0.234
+0.27.031.424 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.27.031.562 I slot launch_slot_: id  0 | task 125 | processing task, is_child = 0
+0.27.960.147 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.27.960.151 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.27.960.152 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.27.960.152 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 192 new tokens
+0.27.960.678 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.28.207.399 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.28.569.102 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.28.942.869 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 192 new tokens
+0.29.177.262 W find_slot: non-consecutive token position 601 after 491 for sequence 0 with 63 new tokens
+0.29.177.336 W find_slot: non-consecutive token position 601 after 491 for sequence 0 with 63 new tokens
+0.32.382.486 I slot print_timing: id  0 | task 125 | n_gen =    263, tg =  86.82 t/s, tg_3s =  87.15 t/s
+0.34.195.207 I slot print_timing: id  0 | task 125 | prompt eval time =    2333.03 ms /  1799 tokens (    1.30 ms per token,   771.10 tokens per second)
+0.34.195.213 I slot print_timing: id  0 | task 125 |        eval time =    4830.44 ms /   435 tokens (   11.13 ms per token,    89.85 tokens per second)
+0.34.195.213 I slot print_timing: id  0 | task 125 |       total time =    7163.47 ms /  2234 tokens
+0.34.195.215 I slot print_timing: id  0 | task 125 |    graphs reused =        300
+0.34.195.227 I slot print_timing: id  0 | task 125 | draft acceptance = 0.67935 (  250 accepted /   368 generated), mean len =  2.36
+0.34.195.273 I slot      release: id  0 | task 125 | stop processing: n_tokens = 2720, truncated = 0
+0.34.327.551 I srv  oaicompat_ch: max_tokens 16384 raised to 24576 (thinking on, --reasoning-max-tokens-floor)
+0.34.358.389 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.279 (> 0.100 thold), f_keep = 0.181
+0.34.484.933 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.34.485.035 I slot launch_slot_: id  0 | task 313 | processing task, is_child = 0
+0.35.024.253 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.35.024.258 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.35.024.259 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 172 new tokens
+0.35.024.643 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.35.354.713 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.35.625.890 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 172 new tokens
+0.35.872.625 W find_slot: non-consecutive token position 604 after 491 for sequence 0 with 68 new tokens
+0.35.872.684 W find_slot: non-consecutive token position 604 after 491 for sequence 0 with 68 new tokens
+0.35.911.706 W ggml_cuda_op_gated_delta_net_impl: chunked GDN prefill (MMA) skipped: 68 tokens, K 5, kda 0, seqs 1
+0.39.062.677 I slot print_timing: id  0 | task 313 | n_gen =    255, tg =  84.44 t/s, tg_3s =  84.77 t/s
+0.41.024.414 I slot print_timing: id  0 | task 313 | prompt eval time =    1569.58 ms /  1272 tokens (    1.23 ms per token,   810.41 tokens per second)
+0.41.024.417 I slot print_timing: id  0 | task 313 |        eval time =    4969.64 ms /   429 tokens (   11.61 ms per token,    86.12 tokens per second)
+0.41.024.417 I slot print_timing: id  0 | task 313 |       total time =    6539.23 ms /  1701 tokens
+0.41.024.418 I slot print_timing: id  0 | task 313 |    graphs reused =        487
+0.41.024.430 I slot print_timing: id  0 | task 313 | draft acceptance = 0.62895 (  239 accepted /   380 generated), mean len =  2.26
+0.41.024.476 I slot      release: id  0 | task 313 | stop processing: n_tokens = 2188, truncated = 0
+0.41.206.095 I srv  oaicompat_ch: max_tokens 16384 raised to 24576 (thinking on, --reasoning-max-tokens-floor)
+0.41.248.055 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.269 (> 0.100 thold), f_keep = 0.224
+0.41.367.190 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.41.367.301 I slot launch_slot_: id  0 | task 507 | processing task, is_child = 0
+0.42.024.762 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.42.024.769 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.42.024.769 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 281 new tokens
+0.42.025.159 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.42.354.336 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.42.631.519 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 281 new tokens
+0.42.922.091 W find_slot: non-consecutive token position 562 after 491 for sequence 0 with 27 new tokens
+0.42.922.135 W find_slot: non-consecutive token position 562 after 491 for sequence 0 with 27 new tokens
+0.44.320.669 I slot print_timing: id  0 | task 507 | prompt eval time =    1731.12 ms /  1340 tokens (    1.29 ms per token,   774.06 tokens per second)
+0.44.320.673 I slot print_timing: id  0 | task 507 |        eval time =    1222.10 ms /   117 tokens (   10.54 ms per token,    94.92 tokens per second)
+0.44.320.674 I slot print_timing: id  0 | task 507 |       total time =    2953.22 ms /  1457 tokens
+0.44.320.674 I slot print_timing: id  0 | task 507 |    graphs reused =        533
+0.44.320.686 I slot print_timing: id  0 | task 507 | draft acceptance = 0.75532 (   71 accepted /    94 generated), mean len =  2.51
+0.44.320.732 I slot      release: id  0 | task 507 | stop processing: n_tokens = 1945, truncated = 0
+0.44.504.659 I srv  oaicompat_ch: max_tokens 16384 raised to 24576 (thinking on, --reasoning-max-tokens-floor)
+0.44.547.750 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.265 (> 0.100 thold), f_keep = 0.252
+0.44.664.665 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.44.664.784 I slot launch_slot_: id  0 | task 558 | processing task, is_child = 0
+0.45.285.420 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.45.285.425 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.45.285.425 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 281 new tokens
+0.45.285.811 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.45.519.270 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.45.989.022 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 281 new tokens
+0.46.163.207 W find_slot: non-consecutive token position 587 after 491 for sequence 0 with 52 new tokens
+0.46.163.259 W find_slot: non-consecutive token position 587 after 491 for sequence 0 with 52 new tokens
+0.49.371.887 I slot print_timing: id  0 | task 558 | n_gen =    227, tg =  75.33 t/s, tg_3s =  75.66 t/s
+0.49.533.997 I slot print_timing: id  0 | task 558 | prompt eval time =    1706.81 ms /  1365 tokens (    1.25 ms per token,   799.74 tokens per second)
+0.49.534.000 I slot print_timing: id  0 | task 558 |        eval time =    3162.25 ms /   239 tokens (   13.29 ms per token,    75.26 tokens per second)
+0.49.534.001 I slot print_timing: id  0 | task 558 |       total time =    4869.06 ms /  1604 tokens
+0.49.534.001 I slot print_timing: id  0 | task 558 |    graphs reused =        644
+0.49.534.014 I slot print_timing: id  0 | task 558 | draft acceptance = 0.48450 (  125 accepted /   258 generated), mean len =  2.10
+0.49.534.070 I slot      release: id  0 | task 558 | stop processing: n_tokens = 2092, truncated = 0
+0.49.779.487 I srv  oaicompat_ch: max_tokens 16384 raised to 24576 (thinking on, --reasoning-max-tokens-floor)
+0.49.817.095 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.216 (> 0.100 thold), f_keep = 0.235
+0.49.938.658 W common_sampler_init: backend sampling is not compatible with grammar, disabling
+0.49.938.788 I slot launch_slot_: id  0 | task 677 | processing task, is_child = 0
+0.50.871.445 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.50.871.450 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.50.871.451 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.50.871.451 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 192 new tokens
+0.50.871.972 W find_slot: non-consecutive token position 491 after 490 for sequence 0 with 512 new tokens
+0.51.110.930 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.51.596.861 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 512 new tokens
+0.51.841.281 W find_slot: non-consecutive token position 491 after 491 for sequence 0 with 192 new tokens
+0.52.075.550 W find_slot: non-consecutive token position 592 after 491 for sequence 0 with 54 new tokens
+0.52.075.633 W find_slot: non-consecutive token position 592 after 491 for sequence 0 with 54 new tokens
+0.53.214.645 I slot print_timing: id  0 | task 677 | prompt eval time =    2320.37 ms /  1790 tokens (    1.30 ms per token,   771.43 tokens per second)
+0.53.214.648 I slot print_timing: id  0 | task 677 |        eval time =     955.35 ms /    82 tokens (   11.79 ms per token,    84.79 tokens per second)
+0.53.214.649 I slot print_timing: id  0 | task 677 |       total time =    3275.72 ms /  1872 tokens
+0.53.214.649 I slot print_timing: id  0 | task 677 |    graphs reused =        672
+0.53.214.661 I slot print_timing: id  0 | task 677 | draft acceptance = 0.55435 (   51 accepted /    92 generated), mean len =  2.65
+0.53.214.716 I slot      release: id  0 | task 677 | stop processing: n_tokens = 2360, truncated = 0

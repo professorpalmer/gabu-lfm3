@@ -1,0 +1,736 @@
+(read_file full.log returned)
+..............s...                               [100%]
+================================== FAILURES ===================================
+____________________ TestData.test_valid [trailing-comma] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'arr=[1,]', pos = 7, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 8)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+________________ TestData.test_valid [multiline-inline-table] _________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'multiline = {\n  "a" = 1, "b" = 2,\n  c = [\n       1,\n       2,\n       3,\n      ],# comment\n  d = 3,\n  e = 4, f = {\n              # comment\n             },\n}\n'
+pos = 78, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 7, column 7)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_______________________ TestData.test_valid [multibyte] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# Test multibyte throughout\n\n# Tèƨƭ ƒïℓè ƒôř TÓM£\n# Óñℓ¥ ƭλïƨ ôñè ƭřïèƨ ƭô è₥úℓáƭè á TÓM£ ƒïℓè ωřïƭƭèñ β¥ á úƨèř ô... "Ýôú δôñ\'ƭ ƭλïñƙ ƨô₥è úƨèř ωôñ\'ƭ δô ƭλáƭ?"\n\t\tmulti_line_array = [\n\t\t\t"]",\n\t\t\t# ] Óλ ¥èƨ Ì δïδ\n\t\t\t]\n'
+pos = 712, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 20, column 4)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_________________________ TestData.test_valid [array] _________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'ints = [1, 2, 3, ]\nfloats = [1.1, 2.1, 3.1]\nstrings = ["a", "b", "c"]\ndates = [\n\t1987-07-05T17:45:00Z,\n\t1979-05-27T07:32:00,\n\t2006-06-01,\n\t11:00:00,\n]\ncomments = [\n         1,\n         2, #this is ok\n]\n'
+pos = 17, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 18)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_________________ TestData.test_valid [string-quote-comma-02] _________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'title = [ " \\", ",]\n', pos = 18, parse_float = <class 'float'>
+nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 19)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+____________________ TestData.test_valid [trailing-comma] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'arr-1 = [1,]\n\narr-2 = [2,3,]\n\narr-3 = [4,\n]\n\narr-4 = [\n\t5,\n\t6,\n]\n'
+pos = 11, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 12)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+______________________ TestData.test_valid [everywhere] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# Top comment.\n  # Top comment.\n# Top comment.\n\n# [no-extraneous-groups-please]\n\n[group] # Comment\nanswer = 42...32:12-07:00  # c\nd = 1979-05-27 # Comment\n\n[[aot]] # Comment\nk = 98 # Comment\n[[aot]]# Comment\nk = 99# Comment\n'
+pos = 437, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 24, column 1)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_______________________ TestData.test_valid [array-03] ________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'b = { a = [\n\t\t1,\n\t\t2,\n\t], b = [\n\t\t3,\n\t\t4,\n\t]}\n'
+pos = 23, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 2)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_____________________ TestData.test_valid [key-dotted-06] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'top.dot.dot = [\n\t{dot.dot.dot = 1},\n\t{dot.dot.dot = 2},\n]\n'
+pos = 56, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 1)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+____________________ TestData.test_valid [newline-comment] ____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# Identical to newline.toml, but with comments that shouldn\'t affect the\n# results.\n\ntrailing-comma-1 = {#comment...ment\n\t\t k = 1,#comment\n\t}#comment\n}#comment\n\ntbl-2 = {#comment\n\tk = """\n\tHello\n\t"""#comment\n}#comment\n'
+pos = 336, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 17, column 10)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+________________________ TestData.test_valid [newline] ________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# TOML 1.1 supports newlines in inline tables and trailing commas.\n\ntrailing-comma-1 = {\n\tc = 1,\n}\ntrailing-com...\n\t"""\n}\n\nno-newline-before-brace = {\na = 1,\nb = 2}\n\nno-newline-before-brace-with-comma = {\na = 1,\nb = 2,}\n'
+pos = 218, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 14, column 10)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_______________________ TestData.test_valid [common-36] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'integers2 = [\n  1, 2, 3\n]\n\nintegers3 = [\n  1,\n  2, # this is ok\n]\n'
+pos = 64, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 8, column 1)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+=========================== short test summary info ===========================
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[multiline-inline-table] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[multibyte] tests/test_data.py::TestData::test_valid - tomli._parser...
+SUBFAILED[array] tests/test_data.py::TestData::test_valid - tomli._parser.TOM...
+SUBFAILED[string-quote-comma-02] tests/test_data.py::TestData::test_valid - t...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[everywhere] tests/test_data.py::TestData::test_valid - tomli._parse...
+SUBFAILED[array-03] tests/test_data.py::TestData::test_valid - tomli._parser....
+SUBFAILED[key-dotted-06] tests/test_data.py::TestData::test_valid - tomli._pa...
+SUBFAILED[newline-comment] tests/test_data.py::TestData::test_valid - tomli._...
+SUBFAILED[newline] tests/test_data.py::TestData::test_valid - tomli._parser.T...
+SUBFAILED[common-36] tests/test_data.py::TestData::test_valid - tomli._parser...
+12 failed, 17 passed, 1 skipped, 732 subtests passed in 0.40s

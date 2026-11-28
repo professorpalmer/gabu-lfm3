@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 0ee4871..9c56ab3 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1886,7 +1886,7 @@ def distribute(n, iterable):
+         raise ValueError('n must be at least 1')
+ 
+     children = tee(iterable, n)
+-    return [islice(it, index, None, n + 1) for index, it in enumerate(children)]
++    return [islice(it, index, None, n) for index, it in enumerate(children)]
+ 
+ 
+ def stagger(iterable, offsets=(-1, 0, 1), longest=False, fillvalue=None):

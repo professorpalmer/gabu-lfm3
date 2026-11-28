@@ -1,0 +1,1264 @@
+.........F....s...                               [100%]
+================================== FAILURES ===================================
+_____________________ TestData.test_invalid [invalid-bin] _____________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0b001'
+
+src\tomli\_re.py:119: ValueError
+___________________ TestData.test_invalid [invalid-hex-01] ____________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0xaaf'
+
+src\tomli\_re.py:119: ValueError
+_____________________ TestData.test_invalid [invalid-oct] _____________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0o77'
+
+src\tomli\_re.py:119: ValueError
+___________________ TestData.test_invalid [trailing-us-bin] ___________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0b1'
+
+src\tomli\_re.py:119: ValueError
+___________________ TestData.test_invalid [trailing-us-hex] ___________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0x1'
+
+src\tomli\_re.py:119: ValueError
+___________________ TestData.test_invalid [trailing-us-oct] ___________________
+
+self = <tests.test_data.TestData testMethod=test_invalid>
+
+    def test_invalid(self):
+        for invalid in INVALID_FILES:
+            with self.subTest(msg=invalid.stem):
+                toml_bytes = invalid.read_bytes()
+                try:
+                    toml_str = toml_bytes.decode()
+                except UnicodeDecodeError:
+                    # Some BurntSushi tests are not valid UTF-8. Skip those.
+                    continue
+                with self.assertRaises(tomllib.TOMLDecodeError):
+>                   tomllib.loads(toml_str)
+
+tests\test_data.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0o1'
+
+src\tomli\_re.py:119: ValueError
+____________________ TestData.test_valid [trailing-comma] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'arr=[1,]', pos = 7, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 8)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+________________ TestData.test_valid [multiline-inline-table] _________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'multiline = {\n  "a" = 1, "b" = 2,\n  c = [\n       1,\n       2,\n       3,\n      ],# comment\n  d = 3,\n  e = 4, f = {\n              # comment\n             },\n}\n'
+pos = 78, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 7, column 7)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_______________________ TestData.test_valid [multibyte] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# Test multibyte throughout\n\n# Tèƨƭ ƒïℓè ƒôř TÓM£\n# Óñℓ¥ ƭλïƨ ôñè ƭřïèƨ ƭô è₥úℓáƭè á TÓM£ ƒïℓè ωřïƭƭèñ β¥ á úƨèř ô... "Ýôú δôñ\'ƭ ƭλïñƙ ƨô₥è úƨèř ωôñ\'ƭ δô ƭλáƭ?"\n\t\tmulti_line_array = [\n\t\t\t"]",\n\t\t\t# ] Óλ ¥èƨ Ì δïδ\n\t\t\t]\n'
+pos = 712, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 20, column 4)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+________________ TestData.test_valid [spec-example-1-compact] _________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'tit[46 chars]'}, 'owner': {'name': {'type': 'string', 'valu[858 chars]'}]}} != {'tit[46 chars]'}, 'clients': {'data': [[{'type': 'string', '[858 chars]'}}}}
+E               Diff is 1492 characters long. Set self.maxDiff to None to see it.
+
+tests\test_data.py:47: AssertionError
+____________________ TestData.test_valid [spec-example-1] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'tit[46 chars]'}, 'owner': {'name': {'type': 'string', 'valu[858 chars]'}]}} != {'tit[46 chars]'}, 'clients': {'data': [[{'type': 'string', '[858 chars]'}}}}
+E               Diff is 1492 characters long. Set self.maxDiff to None to see it.
+
+tests\test_data.py:47: AssertionError
+_________________________ TestData.test_valid [array] _________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'ints = [1, 2, 3, ]\nfloats = [1.1, 2.1, 3.1]\nstrings = ["a", "b", "c"]\ndates = [\n\t1987-07-05T17:45:00Z,\n\t1979-05-27T07:32:00,\n\t2006-06-01,\n\t11:00:00,\n]\ncomments = [\n         1,\n         2, #this is ok\n]\n'
+pos = 17, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 18)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_________________ TestData.test_valid [string-quote-comma-02] _________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'title = [ " \\", ",]\n', pos = 18, parse_float = <class 'float'>
+nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 19)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+____________________ TestData.test_valid [trailing-comma] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'arr-1 = [1,]\n\narr-2 = [2,3,]\n\narr-3 = [4,\n]\n\narr-4 = [\n\t5,\n\t6,\n]\n'
+pos = 11, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 12)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+______________________ TestData.test_valid [everywhere] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# Top comment.\n  # Top comment.\n# Top comment.\n\n# [no-extraneous-groups-please]\n\n[group] # Comment\nanswer = 42...32:12-07:00  # c\nd = 1979-05-27 # Comment\n\n[[aot]] # Comment\nk = 98 # Comment\n[[aot]]# Comment\nk = 99# Comment\n'
+pos = 437, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 24, column 1)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+______________________ TestData.test_valid [no-seconds] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'wit[209 chars]32:00+07:00'}, 'without-seconds-4': {'type': '[44 chars]00'}} != {'wit[209 chars]32:00-07:00'}, 'without-seconds-4': {'type': '[44 chars]00'}}
+E                 {'without-seconds-1': {'type': 'time-local', 'value': '13:37:00'},
+E                  'without-seconds-2': {'type': 'datetime',
+E                                        'value': '1979-05-27T07:32:00+00:00'},
+E                  'without-seconds-3': {'type': 'datetime',
+E               -                        'value': '1979-05-27T07:32:00+07:00'},
+E               ?                                                     ^
+E               
+E               +                        'value': '1979-05-27T07:32:00-07:00'},
+E               ?                                                     ^
+E               
+E                  'without-seconds-4': {'type': 'datetime-local',
+E                                        'value': '1979-05-27T07:32:00'}}
+
+tests\test_data.py:47: AssertionError
+_______________________ TestData.test_valid [timezone] ________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'utc': {'type': 'datetime', 'value': '1987[222 chars]00'}} != {'nzdt': {'type': 'datetime', 'value': '198[222 chars]00'}}
+E                 {'nzdt': {'type': 'datetime', 'value': '1987-07-05T17:45:56+13:00'},
+E                  'nzst': {'type': 'datetime', 'value': '1987-07-05T17:45:56+12:00'},
+E               -  'pdt': {'type': 'datetime', 'value': '1987-07-05T17:45:56+05:00'},
+E               ?                                                           ^
+E               
+E               +  'pdt': {'type': 'datetime', 'value': '1987-07-05T17:45:56-05:00'},
+E               ?                                                           ^
+E               
+E                  'utc': {'type': 'datetime', 'value': '1987-07-05T17:45:56+00:00'}}
+
+tests\test_data.py:47: AssertionError
+_______________________ TestData.test_valid [array-03] ________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'b = { a = [\n\t\t1,\n\t\t2,\n\t], b = [\n\t\t3,\n\t\t4,\n\t]}\n'
+pos = 23, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 2)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_____________________ TestData.test_valid [key-dotted-06] _____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'top.dot.dot = [\n\t{dot.dot.dot = 1},\n\t{dot.dot.dot = 2},\n]\n'
+pos = 56, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 1)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+____________________ TestData.test_valid [newline-comment] ____________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# Identical to newline.toml, but with comments that shouldn\'t affect the\n# results.\n\ntrailing-comma-1 = {#comment...ment\n\t\t k = 1,#comment\n\t}#comment\n}#comment\n\ntbl-2 = {#comment\n\tk = """\n\tHello\n\t"""#comment\n}#comment\n'
+pos = 336, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 17, column 10)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+________________________ TestData.test_valid [newline] ________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = '# TOML 1.1 supports newlines in inline tables and trailing commas.\n\ntrailing-comma-1 = {\n\tc = 1,\n}\ntrailing-com...\n\t"""\n}\n\nno-newline-before-brace = {\na = 1,\nb = 2}\n\nno-newline-before-brace-with-comma = {\na = 1,\nb = 2,}\n'
+pos = 218, parse_float = <class 'float'>, nest_lvl = 2
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 14, column 10)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_______________________ TestData.test_valid [literals] ________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+match = <re.Match object; span=(7, 17), match='0b11010110'>
+parse_float = <class 'float'>
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0b11010110'
+
+src\tomli\_re.py:119: ValueError
+_________________________ TestData.test_valid [zero] __________________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+match = <re.Match object; span=(29, 32), match='0x0'>
+parse_float = <class 'float'>
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0x0'
+
+src\tomli\_re.py:119: ValueError
+_______________________ TestData.test_valid [common-22] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+match = <re.Match object; span=(38, 48), match='0xDEADBEEF'>
+parse_float = <class 'float'>
+
+    def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+        if match.group("floatpart"):
+            return parse_float(match.group())
+>       return int(match.group(), 10)
+               ^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0xDEADBEEF'
+
+src\tomli\_re.py:119: ValueError
+_______________________ TestData.test_valid [common-27] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'odt[117 chars]32:00+07:00'}, 'odt3': {'type': 'datetime', 'v[105 chars]00'}} != {'odt[117 chars]32:00-07:00'}, 'odt3': {'type': 'datetime', 'v[105 chars]00'}}
+E               Diff is 905 characters long. Set self.maxDiff to None to see it.
+
+tests\test_data.py:47: AssertionError
+_______________________ TestData.test_valid [common-29] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+                actual = tomllib.loads(toml_str)
+                actual = burntsushi.convert(actual)  # type: ignore[no-untyped-call]
+                expected = burntsushi.normalize(expected)
+>               self.assertEqual(actual, expected)
+E               AssertionError: {'odt[68 chars]6': {'type': 'datetime', 'value': '1979-05-27T07:32:00+07:00'}} != {'odt[68 chars]6': {'type': 'datetime', 'value': '1979-05-27T07:32:00-07:00'}}
+E                 {'odt5': {'type': 'datetime', 'value': '1979-05-27T07:32:00+00:00'},
+E               -  'odt6': {'type': 'datetime', 'value': '1979-05-27T07:32:00+07:00'}}
+E               ?                                                            ^
+E               
+E               +  'odt6': {'type': 'datetime', 'value': '1979-05-27T07:32:00-07:00'}}
+E               ?                                                            ^
+
+tests\test_data.py:47: AssertionError
+_______________________ TestData.test_valid [common-36] _______________________
+
+self = <tests.test_data.TestData testMethod=test_valid>
+
+    def test_valid(self):
+        for valid, expected in zip(VALID_FILES, VALID_FILES_EXPECTED):
+            with self.subTest(msg=valid.stem):
+                toml_str = valid.read_bytes().decode()
+>               actual = tomllib.loads(toml_str)
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_data.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+src = 'integers2 = [\n  1, 2, 3\n]\n\nintegers3 = [\n  1,\n  2, # this is ok\n]\n'
+pos = 64, parse_float = <class 'float'>, nest_lvl = 1
+
+    def parse_array(
+        src: str, pos: Pos, parse_float: ParseFloat, nest_lvl: int
+    ) -> tuple[Pos, list[Any]]:
+        pos += 1
+        array: list[Any] = []
+    
+        pos = skip_comments_and_array_ws(src, pos)
+        if src.startswith("]", pos):
+            return pos + 1, array
+        while True:
+            pos, val = parse_value(src, pos, parse_float, nest_lvl)
+            array.append(val)
+            pos = skip_comments_and_array_ws(src, pos)
+    
+            c = src[pos : pos + 1]
+            if c == "]":
+                return pos + 1, array
+            if c != ",":
+                raise TOMLDecodeError("Unclosed array", src, pos)
+            pos += 1
+    
+            pos = skip_comments_and_array_ws(src, pos)
+            if src.startswith("]", pos):
+>               raise TOMLDecodeError("Unclosed array", src, pos)
+E               tomli._parser.TOMLDecodeError: Unclosed array (at line 8, column 1)
+
+src\tomli\_parser.py:544: TOMLDecodeError
+_______________________ TestMiscellaneous.test_deepcopy _______________________
+
+self = <tests.test_misc.TestMiscellaneous testMethod=test_deepcopy>
+
+    def test_deepcopy(self):
+        doc = """
+              [bliibaa.diibaa]
+              offsettime=[1979-05-27T00:32:00.999999-07:00]
+              """
+        obj = tomllib.loads(doc)
+        obj_copy = copy.deepcopy(obj)
+        self.assertEqual(obj_copy, obj)
+        expected_obj = {
+            "bliibaa": {
+                "diibaa": {
+                    "offsettime": [
+                        datetime.datetime(
+                            1979,
+                            5,
+                            27,
+                            0,
+                            32,
+                            0,
+                            999999,
+                            tzinfo=datetime.timezone(datetime.timedelta(hours=-7)),
+                        )
+                    ]
+                }
+            }
+        }
+>       self.assertEqual(obj_copy, expected_obj)
+E       AssertionError: {'bli[93 chars]etime.timezone(datetime.timedelta(seconds=25200)))]}}} != {'bli[93 chars]etime.timezone(datetime.timedelta(days=-1, seconds=61200)))]}}}
+E       - {'bliibaa': {'diibaa': {'offsettime': [datetime.datetime(1979, 5, 27, 0, 32, 0, 999999, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))]}}}
+E       ?                                                                                                                                             ^^
+E       
+E       + {'bliibaa': {'diibaa': {'offsettime': [datetime.datetime(1979, 5, 27, 0, 32, 0, 999999, tzinfo=datetime.timezone(datetime.timedelta(days=-1, seconds=61200)))]}}}
+E       ?                                                                                                                                     +++++++++        ^^
+
+tests\test_misc.py:103: AssertionError
+=========================== short test summary info ===========================
+SUBFAILED[invalid-bin] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[invalid-hex-01] tests/test_data.py::TestData::test_invalid - ValueE...
+SUBFAILED[invalid-oct] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[trailing-us-bin] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-hex] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-oct] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[multiline-inline-table] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[multibyte] tests/test_data.py::TestData::test_valid - tomli._parser...
+SUBFAILED[spec-example-1-compact] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[spec-example-1] tests/test_data.py::TestData::test_valid - Assertio...
+SUBFAILED[array] tests/test_data.py::TestData::test_valid - tomli._parser.TOM...
+SUBFAILED[string-quote-comma-02] tests/test_data.py::TestData::test_valid - t...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[everywhere] tests/test_data.py::TestData::test_valid - tomli._parse...
+SUBFAILED[no-seconds] tests/test_data.py::TestData::test_valid - AssertionErr...
+SUBFAILED[timezone] tests/test_data.py::TestData::test_valid - AssertionError...
+SUBFAILED[array-03] tests/test_data.py::TestData::test_valid - tomli._parser....
+SUBFAILED[key-dotted-06] tests/test_data.py::TestData::test_valid - tomli._pa...
+SUBFAILED[newline-comment] tests/test_data.py::TestData::test_valid - tomli._...
+SUBFAILED[newline] tests/test_data.py::TestData::test_valid - tomli._parser.T...
+SUBFAILED[literals] tests/test_data.py::TestData::test_valid - ValueError: in...
+SUBFAILED[zero] tests/test_data.py::TestData::test_valid - ValueError: invali...
+SUBFAILED[common-22] tests/test_data.py::TestData::test_valid - ValueError: i...
+SUBFAILED[common-27] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-29] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-36] tests/test_data.py::TestData::test_valid - tomli._parser...
+FAILED tests/test_misc.py::TestMiscellaneous::test_deepcopy - AssertionError:...
+28 failed, 16 passed, 1 skipped, 717 subtests passed in 0.49s

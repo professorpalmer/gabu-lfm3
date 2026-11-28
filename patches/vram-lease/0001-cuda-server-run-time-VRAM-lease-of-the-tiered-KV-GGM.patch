@@ -1,0 +1,322 @@
+From 0dc25a960aef4694f67a3ec9447164b476fc553d Mon Sep 17 00:00:00 2001
+From: Gabu <gabu@localhost>
+Date: Thu, 29 Oct 2026 08:23:45 -0400
+Subject: [PATCH 1/3] cuda + server: run-time VRAM lease of the tiered KV
+ (GGML_CUDA_KV_TIER_LEASE=1, POST /kv-tier): the demotable VRAM chunks move to
+ pinned system RAM and back on demand, host pages pinned ahead and kept
+
+---
+ ggml/src/ggml-cuda/ggml-cuda.cu | 79 +++++++++++++++++++++++++++++++--
+ tools/server/server-context.cpp | 61 +++++++++++++++++++++++++
+ tools/server/server-context.h   |  1 +
+ tools/server/server-task.cpp    |  9 ++++
+ tools/server/server-task.h      | 12 +++++
+ tools/server/server.cpp         |  2 +
+ 6 files changed, 161 insertions(+), 3 deletions(-)
+
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index db0eaa1d2..a3cb4967c 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -1229,9 +1229,18 @@ struct ggml_cuda_tier_span {
+ static std::vector<ggml_cuda_tier_span> g_tier_spans; // guarded by g_tier_mutex
+ 
+ // one allocation of a tiered buffer (demot: the top of a VRAM head that GGML_CUDA_KV_TIER_DEMOTE_FRAC set apart)
++// spare: a pinned host handle kept for the next demotion (the VRAM lease pool: pinning at lease time costs ~0.3 s/GiB)
+ struct ggml_cuda_tier_vrun {
+     CUdeviceptr ptr; size_t len; CUmemGenericAllocationHandle h; bool staged; bool host; bool demot;
++    CUmemGenericAllocationHandle spare = 0;
+ };
++// GGML_CUDA_KV_TIER_LEASE=1: the demotable chunks (GGML_CUDA_KV_TIER_DEMOTE_FRAC) are a VRAM lease that the application
++// gives to another process and takes back at run time (ggml_backend_cuda_tier_lease); their host pages are pinned at
++// allocation and kept, so a lease or a return is a copy and a remap
++static bool ggml_cuda_tier_lease_on() {
++    static const bool on = [] { const char * e = getenv("GGML_CUDA_KV_TIER_LEASE"); return e && atoi(e) != 0; }();
++    return on;
++}
+ // a tiered buffer with demotable chunks (late reserve for the sparse page bounds)
+ struct ggml_cuda_tier_rec {
+     CUdeviceptr va = 0, va2 = 0;
+@@ -1361,8 +1370,11 @@ static size_t ggml_cuda_tier_demote_all() {
+             if (!rr.demot || rr.host) {
+                 continue;
+             }
+-            CUmemGenericAllocationHandle hh;
+-            CU_CHECK(cuMemCreate(&hh, rr.len, &ph, 0));
++            CUmemGenericAllocationHandle hh = rr.spare;
++            rr.spare = 0;
++            if (!hh) {
++                CU_CHECK(cuMemCreate(&hh, rr.len, &ph, 0));
++            }
+             // copy the chunk through a temporary mapping of the host handle, then swap the mapping at the same address
+             CUdeviceptr tmp = 0;
+             CU_CHECK(cuMemAddressReserve(&tmp, rr.len, 0, 0, 0));
+@@ -1479,7 +1491,11 @@ static bool ggml_cuda_tier_promote_all() {
+                     }
+                 }
+             }
+-            CU_CHECK(cuMemRelease(rr.h));
++            if (ggml_cuda_tier_lease_on()) {
++                rr.spare = rr.h;   // the pinned pages stay for the next lease
++            } else {
++                CU_CHECK(cuMemRelease(rr.h));
++            }
+             rr.h    = hv;
+             rr.host = false;
+         }
+@@ -1489,6 +1505,41 @@ static bool ggml_cuda_tier_promote_all() {
+     return ok;
+ }
+ 
++// VRAM lease (GGML_CUDA_KV_TIER_LEASE=1, size from GGML_CUDA_KV_TIER_DEMOTE_FRAC): on != 0 moves the demotable top of
++// every VRAM head to pinned system RAM and returns the VRAM bytes given back to the driver (another process can then
++// allocate them); on == 0 moves it back and returns the bytes returned to VRAM, or -1 if VRAM was short (the chunks
++// that did not fit stay in system RAM, still correct). The caller runs no graph meanwhile (llama-server: between
++// batches, all slots idle). *vram_free: the device's free VRAM afterwards. Not with GGML_CUDA_FA_SPARSE, which owns the
++// same chunks.
++static int64_t ggml_backend_cuda_tier_lease(int on, size_t * vram_free) {
++    static const bool sparse = [] { const char * e = getenv("GGML_CUDA_FA_SPARSE"); return e && atoll(e) > 0; }();
++    if (!ggml_cuda_tier_lease_on() || sparse) {
++        return -2;
++    }
++    CUDA_CHECK(cudaDeviceSynchronize());
++    int64_t moved = 0;
++    if (on) {
++        moved = (int64_t) ggml_cuda_tier_demote_all();
++    } else {
++        {
++            std::lock_guard<std::mutex> lock(g_tier_mutex);
++            for (auto & rec : g_tier_recs) {
++                for (auto & rr : rec->runs) {
++                    moved += rr.demot && rr.host ? (int64_t) rr.len : 0;
++                }
++            }
++        }
++        if (!ggml_cuda_tier_promote_all()) {
++            moved = -1;
++        }
++    }
++    if (vram_free) {
++        size_t total = 0;
++        CUDA_CHECK(cudaMemGetInfo(vram_free, &total));
++    }
++    return moved;
++}
++
+ // For a tensor range [ptr, ptr + nbytes) inside a tiered buffer with a staging alias: copy its host-backed
+ // bytes into the staging buffers (stream-ordered) and return the same range in the alias, whose pages are
+ // all VRAM. nullptr when ptr is not in such a buffer or no byte of the range is host-backed.
+@@ -1683,6 +1734,20 @@ static ggml_backend_buffer_t ggml_backend_cuda_tier_alloc(ggml_backend_buffer_ty
+         return nullptr;
+     }
+ 
++    if (ggml_cuda_tier_lease_on()) {
++        size_t pooled = 0;
++        for (auto & rr : runs) {
++            if (rr.demot) {
++                if (cuMemCreate(&rr.spare, rr.len, &ph, 0) == CUDA_SUCCESS) {
++                    pooled += rr.len;
++                } else {
++                    rr.spare = 0;   // pinned at lease time instead
++                }
++            }
++        }
++        GGML_LOG_INFO("%s: %s: VRAM lease %.2f MiB, host pages pinned ahead\n", __func__, bctx->name.c_str(), pooled/1048576.0);
++    }
++
+     GGML_LOG_INFO("%s: %s %.2f MiB: %.2f MiB VRAM + %.2f MiB host (%zu runs, %d parts)\n", __func__, bctx->name.c_str(),
+         size/1048576.0, n_vram*gran/1048576.0, (n_pages - n_vram)*gran/1048576.0, runs.size(), parts);
+ 
+@@ -1769,6 +1834,9 @@ static ggml_backend_buffer_t ggml_backend_cuda_tier_alloc(ggml_backend_buffer_ty
+         for (auto & rr : runs) {
+             cuMemUnmap(rr.ptr, rr.len);
+             cuMemRelease(rr.h);
++            if (rr.spare) {
++                cuMemRelease(rr.spare);
++            }
+         }
+         cuMemAddressFree(va, total);
+         std::lock_guard<std::mutex> lock(g_tier_mutex);
+@@ -7635,6 +7703,11 @@ static void * ggml_backend_cuda_reg_get_proc_address(ggml_backend_reg_t reg, con
+     if (strcmp(name, "ggml_backend_cuda_tier_buffer_type") == 0) {
+         return (void *)ggml_backend_cuda_tier_buffer_type;
+     }
++#if defined(GGML_USE_VMM) && !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
++    if (strcmp(name, "ggml_backend_cuda_tier_lease") == 0) {
++        return (void *)ggml_backend_cuda_tier_lease;
++    }
++#endif
+     return nullptr;
+ }
+ 
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index 935a056a6..b9bbc6993 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -2760,6 +2760,35 @@ private:
+                     res->id = task.id;
+                     queue_results.send(std::move(res));
+                 } break;
++            case SERVER_TASK_TYPE_KV_TIER:
++                {
++                    // the remap needs the device idle: wait until no slot is working
++                    bool busy = false;
++                    for (auto & slot : slots) {
++                        busy = busy || slot.is_processing();
++                    }
++                    if (busy) {
++                        queue_tasks.defer(std::move(task));
++                        break;
++                    }
++                    using lease_fn_t = int64_t (*)(int, size_t *);
++                    ggml_backend_reg_t reg = ggml_backend_reg_by_name("CUDA");
++                    auto * fn = reg ? (lease_fn_t) ggml_backend_reg_get_proc_address(reg, "ggml_backend_cuda_tier_lease") : nullptr;
++                    auto res = std::make_unique<server_task_result_kv_tier>();
++                    res->id    = task.id;
++                    res->lease = task.kv_tier_lease == 1;
++                    const int64_t t0 = ggml_time_us();
++                    res->moved = fn ? fn(res->lease ? 1 : 0, &res->vram_free) : -2;
++                    res->t_ms  = (ggml_time_us() - t0) / 1000.0;
++                    if (res->moved == -2) {
++                        send_error(task, "no VRAM lease: needs the CUDA tiered KV with GGML_CUDA_KV_TIER_LEASE=1 and GGML_CUDA_KV_TIER_DEMOTE_FRAC > 0, without GGML_CUDA_FA_SPARSE",
++                            ERROR_TYPE_NOT_SUPPORTED);
++                        break;
++                    }
++                    SRV_INF("kv tier %s: %.1f MiB in %.1f ms, VRAM free %.1f MiB\n", res->lease ? "lease" : "return",
++                        res->moved / 1048576.0, res->t_ms, res->vram_free / 1048576.0);
++                    queue_results.send(std::move(res));
++                } break;
+         }
+ 
+         return true;
+@@ -5357,6 +5386,38 @@ void server_routes::init_routes() {
+         res->ok(result->to_json());
+         return res;
+     };
++
++    // VRAM lease of the tiered KV: {"lease": true} gives the demotable VRAM chunks to another process (a model that
++    // runs beside this one), {"lease": false} takes them back. Applied between batches, when every slot is idle.
++    this->post_kv_tier = [this](const server_http_req & req) {
++        auto res = create_response();
++        const json body = json::parse(req.body);
++        if (!body.contains("lease") || !body.at("lease").is_boolean()) {
++            res->error(format_error_response("Request body must be {\"lease\": true|false}", ERROR_TYPE_INVALID_REQUEST));
++            return res;
++        }
++
++        auto & rd = res->rd;
++        {
++            server_task task(SERVER_TASK_TYPE_KV_TIER);
++            task.id = rd.get_new_id();
++            task.kv_tier_lease = body.at("lease").get<bool>() ? 1 : 0;
++            rd.post_task(std::move(task));
++        }
++
++        auto result = rd.next(req.should_stop);
++        if (!result) {
++            GGML_ASSERT(req.should_stop());
++            return res;
++        }
++        if (result->is_error()) {
++            res->error(result->to_json());
++            return res;
++        }
++        GGML_ASSERT(dynamic_cast<server_task_result_kv_tier*>(result.get()) != nullptr);
++        res->ok(result->to_json());
++        return res;
++    };
+ }
+ 
+ std::unique_ptr<server_res_generator> server_routes::handle_slots_save(const server_http_req & req, int id_slot) {
+diff --git a/tools/server/server-context.h b/tools/server/server-context.h
+index 6afa8c36b..4b8234697 100644
+--- a/tools/server/server-context.h
++++ b/tools/server/server-context.h
+@@ -156,6 +156,7 @@ struct server_routes {
+     server_http_context::handler_t post_rerank;
+     server_http_context::handler_t get_lora_adapters;
+     server_http_context::handler_t post_lora_adapters;
++    server_http_context::handler_t post_kv_tier;
+ 
+     // to be used in router mode
+     json get_model_info() const;
+diff --git a/tools/server/server-task.cpp b/tools/server/server-task.cpp
+index dde0e720b..c8b3524c0 100644
+--- a/tools/server/server-task.cpp
++++ b/tools/server/server-task.cpp
+@@ -1689,6 +1689,15 @@ json server_task_result_apply_lora::to_json() {
+     return json {{ "success", true }};
+ }
+ 
++json server_task_result_kv_tier::to_json() {
++    return json {
++        { "lease",         lease },
++        { "moved_mib",     moved < 0 ? -1.0 : moved / 1048576.0 },
++        { "vram_free_mib", vram_free / 1048576.0 },
++        { "t_ms",          t_ms },
++    };
++}
++
+ //
+ // server_prompt_cache
+ //
+diff --git a/tools/server/server-task.h b/tools/server/server-task.h
+index 81785d332..ea9e219a5 100644
+--- a/tools/server/server-task.h
++++ b/tools/server/server-task.h
+@@ -27,6 +27,7 @@ enum server_task_type {
+     SERVER_TASK_TYPE_SLOT_ERASE,
+     SERVER_TASK_TYPE_GET_LORA,
+     SERVER_TASK_TYPE_SET_LORA,
++    SERVER_TASK_TYPE_KV_TIER,
+ };
+ 
+ // TODO: change this to more generic "response_format" to replace the "format_response_*" in server-common
+@@ -174,6 +175,9 @@ struct server_task {
+     // used by SERVER_TASK_TYPE_METRICS
+     bool metrics_reset_bucket = false;
+ 
++    // used by SERVER_TASK_TYPE_KV_TIER: 1 = lease the VRAM chunks to another process, 0 = take them back
++    int kv_tier_lease = -1;
++
+     // used by SERVER_TASK_TYPE_SET_LORA
+     std::map<int, float> set_lora; // mapping adapter ID -> scale
+ 
+@@ -565,6 +569,14 @@ struct server_task_result_apply_lora : server_task_result {
+     virtual json to_json() override;
+ };
+ 
++struct server_task_result_kv_tier : server_task_result {
++    bool    lease = false;
++    int64_t moved = 0;     // bytes moved (lease: VRAM given back; return: bytes back in VRAM); -1: VRAM was short
++    size_t  vram_free = 0; // device free VRAM after the move
++    double  t_ms = 0.0;
++    virtual json to_json() override;
++};
++
+ struct server_prompt {
+     server_tokens tokens;
+ 
+diff --git a/tools/server/server.cpp b/tools/server/server.cpp
+index 5fe2729ba..8654005d2 100644
+--- a/tools/server/server.cpp
++++ b/tools/server/server.cpp
+@@ -217,6 +217,7 @@ int llama_server(common_params & params, int argc, char ** argv) {
+         routes.post_responses_tok_oai      = models_routes->proxy_post;
+         routes.get_lora_adapters           = models_routes->proxy_get;
+         routes.post_lora_adapters          = models_routes->proxy_post;
++        routes.post_kv_tier                = models_routes->proxy_post;
+         routes.get_slots                   = models_routes->proxy_get;
+         routes.post_slots                  = models_routes->proxy_post;
+ 
+@@ -269,6 +270,7 @@ int llama_server(common_params & params, int argc, char ** argv) {
+     // LoRA adapters hotswap
+     ctx_http.get ("/lora-adapters",            ex_wrapper(routes.get_lora_adapters));
+     ctx_http.post("/lora-adapters",            ex_wrapper(routes.post_lora_adapters));
++    ctx_http.post("/kv-tier",                  ex_wrapper(routes.post_kv_tier));
+     // Save & load slots
+     ctx_http.get ("/slots",                    ex_wrapper(routes.get_slots));
+     ctx_http.post("/slots/:id_slot",           ex_wrapper(routes.post_slots));
+-- 
+2.55.0.windows.3
+

@@ -1,0 +1,75 @@
+From 0685cd93209c783ac898aa75b9df3732a1dacb24 Mon Sep 17 00:00:00 2001
+From: Gabu <gabu@localhost>
+Date: Thu, 29 Oct 2026 08:34:13 -0400
+Subject: [PATCH 2/3] cuda: a returned VRAM lease also releases the demoted
+ chunks' staging slots (L2: +135 MiB kept after the first return); pool line
+ logged once
+
+---
+ ggml/src/ggml-cuda/ggml-cuda.cu | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
+
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index a3cb4967c..b5f58032d 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -1321,9 +1321,12 @@ static std::string ggml_cuda_tier_staging_key(const std::string & name) {
+     return name.substr(a + 6, b == std::string::npos ? std::string::npos : b - (a + 6));
+ }
+ 
++static std::mutex g_tier_staging_mutex;
++static std::map<std::pair<std::string, int>, std::pair<CUmemGenericAllocationHandle, size_t>> g_tier_staging_handles;
++
+ static bool ggml_cuda_tier_staging_handle(int physical, const std::string & key, int slot, size_t len, CUmemGenericAllocationHandle * out) {
+-    static std::mutex m;
+-    static std::map<std::pair<std::string, int>, std::pair<CUmemGenericAllocationHandle, size_t>> handles;
++    auto & m       = g_tier_staging_mutex;
++    auto & handles = g_tier_staging_handles;
+     std::lock_guard<std::mutex> lock(m);
+     auto it = handles.find({ key, slot });
+     if (it == handles.end()) {
+@@ -1345,6 +1348,20 @@ static bool ggml_cuda_tier_staging_handle(int physical, const std::string & key,
+     return true;
+ }
+ 
++// release the staging slots from slot0 up (the demoted chunks' slots, 64+) once no alias maps them: a VRAM lease
++// that is returned gives that VRAM back too
++static void ggml_cuda_tier_staging_release_from(int slot0) {
++    std::lock_guard<std::mutex> lock(g_tier_staging_mutex);
++    for (auto it = g_tier_staging_handles.begin(); it != g_tier_staging_handles.end(); ) {
++        if (it->first.second >= slot0) {
++            CU_CHECK(cuMemRelease(it->second.first));
++            it = g_tier_staging_handles.erase(it);
++        } else {
++            ++it;
++        }
++    }
++}
++
+ // Late reserve (GGML_CUDA_KV_TIER_DEMOTE_FRAC): move the demotable chunk at the top of every VRAM head to pinned system
+ // RAM, at the same virtual address, so its VRAM is free for the sparse page bounds. Called once, with the device idle,
+ // when sparse attention first engages. The chunk joins the staged host tail: its alias pages get a VRAM staging slot of
+@@ -1531,6 +1548,8 @@ static int64_t ggml_backend_cuda_tier_lease(int on, size_t * vram_free) {
+         }
+         if (!ggml_cuda_tier_promote_all()) {
+             moved = -1;
++        } else {
++            ggml_cuda_tier_staging_release_from(64);   // the chunks' staging slots (ggml_cuda_tier_demote_all)
+         }
+     }
+     if (vram_free) {
+@@ -1745,7 +1764,10 @@ static ggml_backend_buffer_t ggml_backend_cuda_tier_alloc(ggml_backend_buffer_ty
+                 }
+             }
+         }
+-        GGML_LOG_INFO("%s: %s: VRAM lease %.2f MiB, host pages pinned ahead\n", __func__, bctx->name.c_str(), pooled/1048576.0);
++        static int n_logged = 0;
++        if (n_logged++ == 0) {   // once: every K/V buffer has one
++            GGML_LOG_WARN("%s: %s: VRAM lease %.2f MiB, host pages pinned ahead\n", __func__, bctx->name.c_str(), pooled/1048576.0);
++        }
+     }
+ 
+     GGML_LOG_INFO("%s: %s %.2f MiB: %.2f MiB VRAM + %.2f MiB host (%zu runs, %d parts)\n", __func__, bctx->name.c_str(),
+-- 
+2.55.0.windows.3
+

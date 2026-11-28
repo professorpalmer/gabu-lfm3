@@ -1,0 +1,22 @@
+diff --git a/toolz/itertoolz.py b/toolz/itertoolz.py
+index 489ca05..dd2ff84 100644
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -525,12 +525,14 @@ def interpose(el, seq):
+     >>> list(interpose("a", []))
+     []
+     """
+-    inposed = concat(zip(seq, itertools.repeat(el)))
++    seq = iter(seq)
+     try:
+-        next(inposed)
++        first = next(seq)
+     except StopIteration:
+         return iter([])
+-    return inposed
++    return itertools.chain.from_iterable(
++        itertools.chain(iter([first]), ((el, x) for x in seq))
++    )
+ 
+ 
+ def frequencies(seq):

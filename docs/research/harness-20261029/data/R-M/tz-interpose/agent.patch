@@ -1,0 +1,210 @@
+diff --git a/check_interpose.py b/check_interpose.py
+new file mode 100644
+index 0000000..7f0391e
+--- /dev/null
++++ b/check_interpose.py
+@@ -0,0 +1,12 @@
++import itertools
++from toolz.itertoolz import interpose
++from toolz import first
++from toolz.itertoolz import rest
++
++print(list(interpose('a', [1, 2, 3])))
++print(list(interpose('a', [])))
++print(first(rest(interpose('a', range(1000000000)))))
++print(list(interpose(0, itertools.repeat(1, 4))))
++print(list(interpose('.', ['a', 'b', 'c'])))
++print(list(interpose(None, [1, None])))
++print("".join(interpose("X", "tarzan")))
+diff --git a/pytest_run.log b/pytest_run.log
+new file mode 100644
+index 0000000..2683f26
+--- /dev/null
++++ b/pytest_run.log
+@@ -0,0 +1,156 @@
++============================= test session starts =============================
++platform win32 -- Python 3.11.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-M\tz-interpose\venv\Scripts\python.exe
++cachedir: .pytest_cache
++rootdir: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-M\tz-interpose\repo
++configfile: pyproject.toml
++testpaths: toolz
++collecting ... collected 193 items
++
++toolz/sandbox/tests/test_core.py::test_EqualityHashKey_default_key PASSED [  0%]
++toolz/sandbox/tests/test_core.py::test_EqualityHashKey_callable_key PASSED [  1%]
++toolz/sandbox/tests/test_core.py::test_EqualityHashKey_index_key PASSED  [  1%]
++toolz/sandbox/tests/test_core.py::test_unzip PASSED                      [  2%]
++toolz/sandbox/tests/test_parallel.py::test_fold PASSED                   [  2%]
++toolz/tests/test_compatibility.py::test_compat_warn PASSED               [  3%]
++toolz/tests/test_curried.py::test_take PASSED                            [  3%]
++toolz/tests/test_curried.py::test_first PASSED                           [  4%]
++toolz/tests/test_curried.py::test_merge PASSED                           [  4%]
++toolz/tests/test_curried.py::test_merge_with PASSED                      [  5%]
++toolz/tests/test_curried.py::test_merge_with_list PASSED                 [  5%]
++toolz/tests/test_curried.py::test_sorted PASSED                          [  6%]
++toolz/tests/test_curried.py::test_reduce PASSED                          [  6%]
++toolz/tests/test_curried.py::test_module_name PASSED                     [  7%]
++toolz/tests/test_curried.py::test_curried_operator PASSED                [  7%]
++toolz/tests/test_curried.py::test_curried_namespace PASSED               [  8%]
++toolz/tests/test_curried_doctests.py::test_doctests PASSED               [  8%]
++toolz/tests/test_dicttoolz.py::TestDict::test_merge PASSED               [  9%]
++toolz/tests/test_dicttoolz.py::TestDict::test_merge_iterable_arg PASSED  [  9%]
++toolz/tests/test_dicttoolz.py::TestDict::test_merge_with PASSED          [ 10%]
++toolz/tests/test_dicttoolz.py::TestDict::test_merge_with_iterable_arg PASSED [ 10%]
++toolz/tests/test_dicttoolz.py::TestDict::test_valmap PASSED              [ 11%]
++toolz/tests/test_dicttoolz.py::TestDict::test_keymap PASSED              [ 11%]
++toolz/tests/test_dicttoolz.py::TestDict::test_itemmap PASSED             [ 12%]
++toolz/tests/test_dicttoolz.py::TestDict::test_valfilter PASSED           [ 12%]
++toolz/tests/test_dicttoolz.py::TestDict::test_keyfilter PASSED           [ 13%]
++toolz/tests/test_dicttoolz.py::TestDict::test_itemfilter PASSED          [ 13%]
++toolz/tests/test_dicttoolz.py::TestDict::test_assoc PASSED               [ 14%]
++toolz/tests/test_dicttoolz.py::TestDict::test_dissoc PASSED              [ 15%]
++toolz/tests/test_dicttoolz.py::TestDict::test_assoc_in PASSED            [ 15%]
++toolz/tests/test_dicttoolz.py::TestDict::test_update_in PASSED           [ 16%]
++toolz/tests/test_dicttoolz.py::TestDict::test_factory PASSED             [ 16%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_merge PASSED        [ 17%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_merge_iterable_arg PASSED [ 17%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_merge_with PASSED   [ 18%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_merge_with_iterable_arg PASSED [ 18%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_valmap PASSED       [ 19%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_keymap PASSED       [ 19%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_itemmap PASSED      [ 20%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_valfilter PASSED    [ 20%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_keyfilter PASSED    [ 21%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_itemfilter PASSED   [ 21%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_assoc PASSED        [ 22%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_dissoc PASSED       [ 22%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_assoc_in PASSED     [ 23%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_update_in PASSED    [ 23%]
++toolz/tests/test_dicttoolz.py::TestDefaultDict::test_factory PASSED      [ 24%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_merge PASSED      [ 24%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_merge_iterable_arg PASSED [ 25%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_merge_with PASSED [ 25%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_merge_with_iterable_arg PASSED [ 26%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valmap PASSED     [ 26%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_keymap PASSED     [ 27%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_itemmap PASSED    [ 27%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valfilter PASSED  [ 28%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_keyfilter PASSED  [ 29%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_itemfilter PASSED [ 29%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_assoc PASSED      [ 30%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_dissoc PASSED     [ 30%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_assoc_in PASSED   [ 31%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_update_in PASSED  [ 31%]
++toolz/tests/test_dicttoolz.py::TestCustomMapping::test_factory PASSED    [ 32%]
++toolz/tests/test_dicttoolz.py::test_environ PASSED                       [ 32%]
++toolz/tests/test_dicttoolz.py::test_merge_with_non_dict_mappings PASSED  [ 33%]
++toolz/tests/test_dicttoolz.py::test_merge_kwarg_error_names_the_offending_keyword PASSED [ 33%]
++toolz/tests/test_dicttoolz.py::test_get_in_returns_default_for_a_missing_path PASSED [ 34%]
++toolz/tests/test_dicttoolz.py::test_get_in_raises_when_no_default_is_set PASSED [ 34%]
++toolz/tests/test_dicttoolz.py::test_dissoc_agrees_on_both_sides_of_its_size_heuristic PASSED [ 35%]
++toolz/tests/test_functoolz.py::test_apply PASSED                         [ 35%]
++toolz/tests/test_functoolz.py::test_thread_first PASSED                  [ 36%]
++toolz/tests/test_functoolz.py::test_thread_last PASSED                   [ 36%]
++toolz/tests/test_functoolz.py::test_memoize PASSED                       [ 37%]
++toolz/tests/test_functoolz.py::test_memoize_kwargs PASSED                [ 37%]
++toolz/tests/test_functoolz.py::test_memoize_curried PASSED               [ 38%]
++toolz/tests/test_functoolz.py::test_memoize_partial PASSED               [ 38%]
++toolz/tests/test_functoolz.py::test_memoize_key_signature PASSED         [ 39%]
++toolz/tests/test_functoolz.py::test_memoize_curry_cache PASSED           [ 39%]
++toolz/tests/test_functoolz.py::test_memoize_key PASSED                   [ 40%]
++toolz/tests/test_functoolz.py::test_memoize_wrapped PASSED               [ 40%]
++toolz/tests/test_functoolz.py::test_curry_simple PASSED                  [ 41%]
++toolz/tests/test_functoolz.py::test_curry_kwargs PASSED                  [ 41%]
++toolz/tests/test_functoolz.py::test_curry_passes_errors PASSED           [ 42%]
++toolz/tests/test_functoolz.py::test_curry_docstring PASSED               [ 43%]
++toolz/tests/test_functoolz.py::test_curry_is_like_partial PASSED         [ 43%]
++toolz/tests/test_functoolz.py::test_curry_is_idempotent PASSED           [ 44%]
++toolz/tests/test_functoolz.py::test_curry_attributes_readonly PASSED     [ 44%]
++toolz/tests/test_functoolz.py::test_curry_attributes_writable PASSED     [ 45%]
++toolz/tests/test_functoolz.py::test_curry_module PASSED                  [ 45%]
++toolz/tests/test_functoolz.py::test_curry_comparable PASSED              [ 46%]
++toolz/tests/test_functoolz.py::test_curry_doesnot_transmogrify PASSED    [ 46%]
++toolz/tests/test_functoolz.py::test_curry_on_classmethods PASSED         [ 47%]
++toolz/tests/test_functoolz.py::test_memoize_on_classmethods PASSED       [ 47%]
++toolz/tests/test_functoolz.py::test_curry_call PASSED                    [ 48%]
++toolz/tests/test_functoolz.py::test_curry_bind PASSED                    [ 48%]
++toolz/tests/test_functoolz.py::test_curry_unknown_args PASSED            [ 49%]
++toolz/tests/test_functoolz.py::test_curry_bad_types PASSED               [ 49%]
++toolz/tests/test_functoolz.py::test_curry_subclassable PASSED            [ 50%]
++toolz/tests/test_functoolz.py::test_compose PASSED                       [ 50%]
++toolz/tests/test_functoolz.py::test_compose_metadata PASSED              [ 51%]
++toolz/tests/test_functoolz.py::test_compose_annotations PASSED           [ 51%]
++toolz/tests/test_functoolz.py::test_compose_annotations_formats SKIPPED  [ 52%]
++toolz/tests/test_functoolz.py::test_compose_left PASSED                  [ 52%]
++toolz/tests/test_functoolz.py::test_pipe PASSED                          [ 53%]
++toolz/tests/test_functoolz.py::test_complement PASSED                    [ 53%]
++toolz/tests/test_functoolz.py::test_do PASSED                            [ 54%]
++toolz/tests/test_functoolz.py::test_juxt_generator_input PASSED          [ 54%]
++toolz/tests/test_functoolz.py::test_flip PASSED                          [ 55%]
++toolz/tests/test_functoolz.py::test_excepts PASSED                       [ 55%]
++toolz/tests/test_inspect_args.py::test_make_func PASSED                  [ 56%]
++toolz/tests/test_inspect_args.py::test_is_valid PASSED                   [ 56%]
++toolz/tests/test_inspect_args.py::test_is_valid_py3 PASSED               [ 57%]
++toolz/tests/test_inspect_args.py::test_is_partial PASSED                 [ 58%]
++toolz/tests/test_inspect_args.py::test_is_valid_curry PASSED             [ 58%]
++toolz/tests/test_inspect_args.py::test_func_keyword PASSED               [ 59%]
++toolz/tests/test_inspect_args.py::test_has_unknown_args PASSED           [ 59%]
++toolz/tests/test_inspect_args.py::test_num_required_args PASSED          [ 60%]
++toolz/tests/test_inspect_args.py::test_has_keywords PASSED               [ 60%]
++toolz/tests/test_inspect_args.py::test_has_varargs PASSED                [ 61%]
++toolz/tests/test_inspect_args.py::test_is_arity PASSED                   [ 61%]
++toolz/tests/test_inspect_args.py::test_introspect_curry_valid_py3 PASSED [ 62%]
++toolz/tests/test_inspect_args.py::test_introspect_curry_partial_py3 PASSED [ 62%]
++toolz/tests/test_inspect_args.py::test_introspect_curry_py3 PASSED       [ 63%]
++toolz/tests/test_inspect_args.py::test_introspect_builtin_modules PASSED [ 63%]
++toolz/tests/test_inspect_args.py::test_inspect_signature_property PASSED [ 64%]
++toolz/tests/test_inspect_args.py::test_inspect_wrapped_property PASSED   [ 64%]
++toolz/tests/test_itertoolz.py::test_remove PASSED                        [ 65%]
++toolz/tests/test_itertoolz.py::test_groupby PASSED                       [ 65%]
++toolz/tests/test_itertoolz.py::test_groupby_non_callable PASSED          [ 66%]
++toolz/tests/test_itertoolz.py::test_merge_sorted PASSED                  [ 66%]
++toolz/tests/test_itertoolz.py::test_interleave PASSED                    [ 67%]
++toolz/tests/test_itertoolz.py::test_unique PASSED                        [ 67%]
++toolz/tests/test_itertoolz.py::test_isiterable PASSED                    [ 68%]
++toolz/tests/test_itertoolz.py::test_isdistinct PASSED                    [ 68%]
++toolz/tests/test_itertoolz.py::test_nth PASSED                           [ 69%]
++toolz/tests/test_itertoolz.py::test_first PASSED                         [ 69%]
++toolz/tests/test_itertoolz.py::test_second PASSED                        [ 70%]
++toolz/tests/test_itertoolz.py::test_last PASSED                          [ 70%]
++toolz/tests/test_itertoolz.py::test_rest PASSED                          [ 71%]
++toolz/tests/test_itertoolz.py::test_take PASSED                          [ 72%]
++toolz/tests/test_itertoolz.py::test_tail PASSED                          [ 72%]
++toolz/tests/test_itertoolz.py::test_drop PASSED                          [ 73%]
++toolz/tests/test_itertoolz.py::test_take_nth PASSED                      [ 73%]
++toolz/tests/test_itertoolz.py::test_get PASSED                           [ 74%]
++toolz/tests/test_itertoolz.py::test_mapcat PASSED                        [ 74%]
++toolz/tests/test_itertoolz.py::test_cons PASSED                          [ 75%]
++toolz/tests/test_itertoolz.py::test_concat PASSED                        [ 75%]
++toolz/tests/test_itertoolz.py::test_concatv PASSED                       [ 76%]
++toolz/tests/test_itertoolz.py::test_interpose 
+\ No newline at end of file
+diff --git a/toolz/itertoolz.py b/toolz/itertoolz.py
+index 489ca05..7696988 100644
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -525,12 +525,18 @@ def interpose(el, seq):
+     >>> list(interpose("a", []))
+     []
+     """
+-    inposed = concat(zip(seq, itertools.repeat(el)))
+-    try:
+-        next(inposed)
+-    except StopIteration:
+-        return iter([])
+-    return inposed
++    sentinel = object()
++    it = iter(seq)
++    prev = next(it, sentinel)
++    if prev is sentinel:
++        return iter(())
++    while True:
++        yield prev
++        nxt = next(it, sentinel)
++        if nxt is sentinel:
++            return
++        yield el
++        prev = nxt
+ 
+ 
+ def frequencies(seq):

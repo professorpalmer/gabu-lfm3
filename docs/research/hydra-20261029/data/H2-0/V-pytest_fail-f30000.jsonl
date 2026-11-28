@@ -1,0 +1,2 @@
+{"turn": 1, "screen": "pytest_fail", "wall_s": 42.6, "facts_hit": 5, "facts": 5, "missed": [], "prompt_n": 39886, "answer": "`test_total_with_tax` failed in `tests/test_invoice.py` line 41. Actual `inv.total()` was **162.0502**, expected **162.05**."}
+{"turn": 2, "screen": "pytest_fail", "wall_s": 15.4, "facts_hit": 2, "facts": 5, "missed": ["tests/test_invoice.py", "41", "test_total_with_tax"], "prompt_n": 85, "answer": "Float-comparison problem (true product is 162.05025, which rounds to 162.05, so raw `==` fails). Fix: `assert round(inv.total(), 2) == 162.05`."}

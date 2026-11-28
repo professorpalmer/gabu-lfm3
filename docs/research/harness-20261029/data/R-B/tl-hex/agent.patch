@@ -1,0 +1,18 @@
+diff --git a/pytest_exit.txt b/pytest_exit.txt
+new file mode 100644
+index 0000000..bac51de
+--- /dev/null
++++ b/pytest_exit.txt
+@@ -0,0 +1,2 @@
++
++no tests ran in 0.00s
+diff --git a/src/tomli/_re.py b/src/tomli/_re.py
+index 55c38bf..fc374ed 100644
+--- a/src/tomli/_re.py
++++ b/src/tomli/_re.py
+@@ -116,4 +116,4 @@ def match_to_localtime(match: re.Match[str]) -> time:
+ def match_to_number(match: re.Match[str], parse_float: ParseFloat) -> Any:
+     if match.group("floatpart"):
+         return parse_float(match.group())
+-    return int(match.group(), 10)
++    return int(match.group(), 0)

@@ -1,0 +1,13 @@
+model  Qwen3.8-27B-S-mirai-mtpq4.gguf  (Mirai S, trellis 2.4b, on engine ?)
+window 262144 / q8_0
+kv     tiered: cells 0..42496 in VRAM, 42496..262144 in system RAM (VRAM margin 1300 MiB)
+ckpt   also every 8192 tokens inside long messages (MIRAI_CKPT_EVERY=0 turns it off)
+ram    32 GB: prompt cache 4096 MiB, checkpoints 32; the server can commit ~29972 MiB (VRAM 11735, K/V tail 7293), 31180 MiB free now
+vram   11735 of 12282 MiB free at start (other programs: 547 MiB); each GiB more free moves the line by about 33k cells
+spec   mtp draft 2 (4 past the VRAM line), draft window 16384 (drafting on); lookup ngram-mod up to 32 (MIRAI_LOOKUP=0 turns it off)
+env    set in this window, these change the defaults: MIRAI_STDERR_FILE=C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\R-M-hard-c3\mirai.stderr
+       A new PowerShell window starts without them. Remove-Item Env:NAME removes one.
+listen 0.0.0.0:8080  think=True effort=medium budget=20480  harness-proofing=True  backend-sampling=True
+prefill ubatch 1024  mask=packed 1-bit  planes=ffn  level chunk 128 MiB
+api    Authorization: Bearer <artifacts/api_key.txt>
+layer  on: clients use :8080 (API cards, API check, sandboxed Python); llama-server on 127.0.0.1:18080

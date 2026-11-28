@@ -1,0 +1,75 @@
+{
+ "pytest_fail": {
+  "file": "tests/test_invoice.py",
+  "line": "41",
+  "actual": "162.0502",
+  "expected": "162.05",
+  "test": "test_total_with_tax"
+ },
+ "ts_error": {
+  "file1": "CartSummary.tsx",
+  "line1": "87",
+  "code1": "TS2345",
+  "file2": "useCheckout.ts",
+  "line2": "142",
+  "code2": "TS7006"
+ },
+ "dense_log": {
+  "q": [
+   "This is my server log. Find the error: which order failed, what upstream status code, which worker, and at what time? Answer in one line.",
+   "Thanks. Should we retry it now? One line."
+  ],
+  "facts": {
+   "order": "A-88213-K",
+   "status": "503",
+   "worker": "worker-7",
+   "time": "14:07:33"
+  }
+ },
+ "grid": {
+  "q": [
+   "This is the sales sheet. What is the Q3 revenue of the Nordics, and which region has the highest churn % (with the value)? Two short lines.",
+   "Thanks. Is that churn a problem? One line."
+  ],
+  "facts": {
+   "q3": "1,284,390",
+   "churn_region": "Balkans",
+   "churn": "11.4"
+  }
+ },
+ "chart": {
+  "q": [
+   "This is our signups dashboard. Which month had the lowest signups, and how many? Which month had the most? One line.",
+   "Thanks. What could explain the dip? One line."
+  ],
+  "facts": {
+   "low_month": "Jun",
+   "low": "1,947",
+   "high_month": "Sep"
+  }
+ },
+ "dialog": {
+  "q": [
+   "Why does this dialog not let me save? Say which option is selected, the host, the port value, and the warning. Two lines.",
+   "Thanks. What port should I use for a typical HTTP proxy? One line."
+  ],
+  "facts": {
+   "option": "Manual proxy",
+   "host": "proxy.corp.internal",
+   "port": "70800",
+   "range": "65535"
+  }
+ },
+ "diff": {
+  "q": [
+   "Review this diff: what changed on each changed line (old -> new values) and at which line numbers? Two short lines.",
+   "Thanks. Could the timeout change break slow regions? One line."
+  ],
+  "facts": {
+   "old": "30_000",
+   "new": "5_000",
+   "line": "16",
+   "region": "us-1"
+  }
+ }
+}

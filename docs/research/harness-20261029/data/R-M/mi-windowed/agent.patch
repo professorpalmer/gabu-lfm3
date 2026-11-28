@@ -1,0 +1,22 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 7bbe600..9046554 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1074,9 +1074,14 @@ def windowed(seq, n, fillvalue=None, step=1):
+     padding = (fillvalue,) * (n - 1 if step >= n else step - 1)
+     filler = map(window.append, chain(iterator, padding))
+ 
+-    # Generate the rest of the windows
+-    for _ in islice(filler, step, None, step):
+-        yield tuple(window)
++    # Generate the rest of the windows, advancing by exactly *step* elements
++    # each time so windows slide over by *step*.
++    appended = 0
++    for _ in filler:
++        appended += 1
++        if appended == step:
++            yield tuple(window)
++            appended = 0
+ 
+ 
+ def substrings(iterable):

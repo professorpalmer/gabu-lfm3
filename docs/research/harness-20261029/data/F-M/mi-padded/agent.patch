@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index aa429a2..9c56ab3 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1815,7 +1815,7 @@ def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+         def slice_generator():
+             for first in iterator:
+                 yield (first,)
+-                yield islice(iterator_with_repeat, n)
++                yield islice(iterator_with_repeat, n - 1)
+ 
+         # While elements exist produce slices of size n
+         return chain.from_iterable(slice_generator())

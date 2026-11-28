@@ -1,0 +1,34 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 36c8c59..8196b05 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1593,18 +1593,22 @@ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+         yield list(iterable)
+         return
+ 
++    # Allow unlimited splits when maxsplit is -1 or positive.
++    remaining_splits = maxsplit if maxsplit > 0 else float('inf')
+     buf = []
+     it = iter(iterable)
+     for item in it:
+         if pred(item):
+-            yield buf
+-            if keep_separator:
+-                yield [item]
+-            if maxsplit == 0:
+-                yield list(it)
++            if remaining_splits > 0:
++                yield buf
++                if keep_separator:
++                    yield [item]
++                buf = []
++                remaining_splits -= 1
++            else:
++                # No more splits allowed: emit the rest of the iterable starting with this delimiter.
++                yield buf + [item] + list(it)
+                 return
+-            buf = []
+-            maxsplit -= 1
+         else:
+             buf.append(item)
+     yield buf

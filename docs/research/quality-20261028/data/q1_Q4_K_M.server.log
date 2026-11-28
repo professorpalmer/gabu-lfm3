@@ -1,0 +1,23 @@
+0.00.019.346 I srv  llama_server: initializing ...
+0.00.019.357 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.019.566 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.023.398 I srv    load_model: loading model 'models\LFM3-1.7B-Q4_K_M.gguf'
+0.01.429.936 I cmn          init: llama threadpool init, n_threads = 16
+0.01.475.120 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 32768, kv_unified = 'false'
+0.01.479.554 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.01.479.570 I srv  server_run_i: model loaded
+0.01.479.573 I srv  server_on_li: listening on http://127.0.0.1:18090
+0.02.023.350 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.02.023.377 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.02.676.226 I slot print_timing: id  0 | task 0 | prompt eval time =      61.67 ms /   159 tokens (    0.39 ms per token,  2578.32 tokens per second)
+0.02.676.229 I slot print_timing: id  0 | task 0 |        eval time =     591.17 ms /   168 tokens (    3.54 ms per token,   282.49 tokens per second)
+0.02.676.230 I slot print_timing: id  0 | task 0 |       total time =     652.83 ms /   327 tokens
+0.02.676.232 I slot print_timing: id  0 | task 0 |    graphs reused =        166
+0.02.676.232 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.02.676.255 I slot      release: id  0 | task 0 | stop processing: n_tokens = 326, truncated = 0
+0.02.745.600 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.250 (> 0.100 thold), f_keep = 0.120
+0.02.748.633 I slot launch_slot_: id  0 | task 171 | processing task, is_child = 0
+0.05.769.087 I slot print_timing: id  0 | task 171 | n_gen =    866, tg = 288.29 t/s, tg_3s = 288.62 t/s
+0.08.772.155 I slot print_timing: id  0 | task 171 | n_gen =   1716, tg = 285.67 t/s, tg_3s = 283.05 t/s
+0.11.772.435 I slot print_timing: id  0 | task 171 | n_gen =   2560, tg = 284.21 t/s, tg_3s = 281.31 t/s
+0.14.773.386 I slot print_timing: id  0 | task 171 | n_gen =   3399, tg = 283.06 t/s, tg_3s = 279.58 t/s

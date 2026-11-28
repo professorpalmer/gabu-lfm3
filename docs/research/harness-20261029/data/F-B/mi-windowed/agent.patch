@@ -1,0 +1,13 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 7bbe600..9c56ab3 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1075,7 +1075,7 @@ def windowed(seq, n, fillvalue=None, step=1):
+     filler = map(window.append, chain(iterator, padding))
+ 
+     # Generate the rest of the windows
+-    for _ in islice(filler, step, None, step):
++    for _ in islice(filler, step - 1, None, step):
+         yield tuple(window)
+ 
+ 

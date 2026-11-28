@@ -1,0 +1,524 @@
+(read_file tl_data.log returned)
+.. [100%]
+================================== FAILURES ===================================
+_____________________ TestData.test_invalid [invalid-bin] _____________________
+tests\test_data.py:38: in test_invalid
+    tomllib.loads(toml_str)
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0b001'
+___________________ TestData.test_invalid [invalid-hex-01] ____________________
+tests\test_data.py:38: in test_invalid
+    tomllib.loads(toml_str)
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0xaaf'
+_____________________ TestData.test_invalid [invalid-oct] _____________________
+tests\test_data.py:38: in test_invalid
+    tomllib.loads(toml_str)
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0o77'
+___________________ TestData.test_invalid [trailing-us-bin] ___________________
+tests\test_data.py:38: in test_invalid
+    tomllib.loads(toml_str)
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0b1'
+___________________ TestData.test_invalid [trailing-us-hex] ___________________
+tests\test_data.py:38: in test_invalid
+    tomllib.loads(toml_str)
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0x1'
+___________________ TestData.test_invalid [trailing-us-oct] ___________________
+tests\test_data.py:38: in test_invalid
+    tomllib.loads(toml_str)
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0o1'
+____________________ TestData.test_valid [trailing-comma] _____________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 8)
+________________ TestData.test_valid [multiline-inline-table] _________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 7, column 7)
+_______________________ TestData.test_valid [multibyte] _______________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 20, column 4)
+________________ TestData.test_valid [spec-example-1-compact] _________________
+tests\test_data.py:47: in test_valid
+    self.assertEqual(actual, expected)
+E   AssertionError: {'tit[46 chars]'}, 'owner': {'name': {'type': 'string', 'valu[858 chars]'}]}} != {'tit[46 chars]'}, 'clients': {'data': [[{'type': 'string', '[858 chars]'}}}}
+E   Diff is 1492 characters long. Set self.maxDiff to None to see it.
+____________________ TestData.test_valid [spec-example-1] _____________________
+tests\test_data.py:47: in test_valid
+    self.assertEqual(actual, expected)
+E   AssertionError: {'tit[46 chars]'}, 'owner': {'name': {'type': 'string', 'valu[858 chars]'}]}} != {'tit[46 chars]'}, 'clients': {'data': [[{'type': 'string', '[858 chars]'}}}}
+E   Diff is 1492 characters long. Set self.maxDiff to None to see it.
+_________________________ TestData.test_valid [array] _________________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 18)
+_________________ TestData.test_valid [string-quote-comma-02] _________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 19)
+____________________ TestData.test_valid [trailing-comma] _____________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 1, column 12)
+______________________ TestData.test_valid [everywhere] _______________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 24, column 1)
+______________________ TestData.test_valid [no-seconds] _______________________
+tests\test_data.py:47: in test_valid
+    self.assertEqual(actual, expected)
+E   AssertionError: {'wit[209 chars]32:00+07:00'}, 'without-seconds-4': {'type': '[44 chars]00'}} != {'wit[209 chars]32:00-07:00'}, 'without-seconds-4': {'type': '[44 chars]00'}}
+E     {'without-seconds-1': {'type': 'time-local', 'value': '13:37:00'},
+E      'without-seconds-2': {'type': 'datetime',
+E                            'value': '1979-05-27T07:32:00+00:00'},
+E      'without-seconds-3': {'type': 'datetime',
+E   -                        'value': '1979-05-27T07:32:00+07:00'},
+E   ?                                                     ^
+E   
+E   +                        'value': '1979-05-27T07:32:00-07:00'},
+E   ?                                                     ^
+E   
+E      'without-seconds-4': {'type': 'datetime-local',
+E                            'value': '1979-05-27T07:32:00'}}
+_______________________ TestData.test_valid [timezone] ________________________
+tests\test_data.py:47: in test_valid
+    self.assertEqual(actual, expected)
+E   AssertionError: {'utc': {'type': 'datetime', 'value': '1987[222 chars]00'}} != {'nzdt': {'type': 'datetime', 'value': '198[222 chars]00'}}
+E     {'nzdt': {'type': 'datetime', 'value': '1987-07-05T17:45:56+13:00'},
+E      'nzst': {'type': 'datetime', 'value': '1987-07-05T17:45:56+12:00'},
+E   -  'pdt': {'type': 'datetime', 'value': '1987-07-05T17:45:56+05:00'},
+E   ?                                                           ^
+E   
+E   +  'pdt': {'type': 'datetime', 'value': '1987-07-05T17:45:56-05:00'},
+E   ?                                                           ^
+E   
+E      'utc': {'type': 'datetime', 'value': '1987-07-05T17:45:56+00:00'}}
+_______________________ TestData.test_valid [array-03] ________________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 2)
+_____________________ TestData.test_valid [key-dotted-06] _____________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 4, column 1)
+____________________ TestData.test_valid [newline-comment] ____________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 17, column 10)
+________________________ TestData.test_valid [newline] ________________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:747: in parse_value
+    return parse_inline_table(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:558: in parse_inline_table
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 14, column 10)
+_______________________ TestData.test_valid [literals] ________________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0b11010110'
+_________________________ TestData.test_valid [zero] __________________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0x0'
+_______________________ TestData.test_valid [common-22] _______________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:766: in parse_value
+    return number_match.end(), match_to_number(number_match, parse_float)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_re.py:119: in match_to_number
+    return int(match.group(), 10)
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: invalid literal for int() with base 10: '0xDEADBEEF'
+_______________________ TestData.test_valid [common-27] _______________________
+tests\test_data.py:47: in test_valid
+    self.assertEqual(actual, expected)
+E   AssertionError: {'odt[117 chars]32:00+07:00'}, 'odt3': {'type': 'datetime', 'v[105 chars]00'}} != {'odt[117 chars]32:00-07:00'}, 'odt3': {'type': 'datetime', 'v[105 chars]00'}}
+E   Diff is 905 characters long. Set self.maxDiff to None to see it.
+_______________________ TestData.test_valid [common-29] _______________________
+tests\test_data.py:47: in test_valid
+    self.assertEqual(actual, expected)
+E   AssertionError: {'odt[68 chars]6': {'type': 'datetime', 'value': '1979-05-27T07:32:00+07:00'}} != {'odt[68 chars]6': {'type': 'datetime', 'value': '1979-05-27T07:32:00-07:00'}}
+E     {'odt5': {'type': 'datetime', 'value': '1979-05-27T07:32:00+00:00'},
+E   -  'odt6': {'type': 'datetime', 'value': '1979-05-27T07:32:00+07:00'}}
+E   ?                                                            ^
+E   
+E   +  'odt6': {'type': 'datetime', 'value': '1979-05-27T07:32:00-07:00'}}
+E   ?                                                            ^
+_______________________ TestData.test_valid [common-36] _______________________
+tests\test_data.py:44: in test_valid
+    actual = tomllib.loads(toml_str)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:202: in loads
+    pos = key_value_rule(src, pos, out, header, parse_float)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:431: in key_value_rule
+    pos, key, value = parse_key_value_pair(src, pos, parse_float, nest_lvl=0)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:474: in parse_key_value_pair
+    pos, value = parse_value(src, pos, parse_float, nest_lvl)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:743: in parse_value
+    return parse_array(src, pos, parse_float, nest_lvl + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\tomli\_parser.py:544: in parse_array
+    raise TOMLDecodeError("Unclosed array", src, pos)
+E   tomli._parser.TOMLDecodeError: Unclosed array (at line 8, column 1)
+=========================== short test summary info ===========================
+SUBFAILED[invalid-bin] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[invalid-hex-01] tests/test_data.py::TestData::test_invalid - ValueE...
+SUBFAILED[invalid-oct] tests/test_data.py::TestData::test_invalid - ValueErro...
+SUBFAILED[trailing-us-bin] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-hex] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-us-oct] tests/test_data.py::TestData::test_invalid - Value...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[multiline-inline-table] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[multibyte] tests/test_data.py::TestData::test_valid - tomli._parser...
+SUBFAILED[spec-example-1-compact] tests/test_data.py::TestData::test_valid - ...
+SUBFAILED[spec-example-1] tests/test_data.py::TestData::test_valid - Assertio...
+SUBFAILED[array] tests/test_data.py::TestData::test_valid - tomli._parser.TOM...
+SUBFAILED[string-quote-comma-02] tests/test_data.py::TestData::test_valid - t...
+SUBFAILED[trailing-comma] tests/test_data.py::TestData::test_valid - tomli._p...
+SUBFAILED[everywhere] tests/test_data.py::TestData::test_valid - tomli._parse...
+SUBFAILED[no-seconds] tests/test_data.py::TestData::test_valid - AssertionErr...
+SUBFAILED[timezone] tests/test_data.py::TestData::test_valid - AssertionError...
+SUBFAILED[array-03] tests/test_data.py::TestData::test_valid - tomli._parser....
+SUBFAILED[key-dotted-06] tests/test_data.py::TestData::test_valid - tomli._pa...
+SUBFAILED[newline-comment] tests/test_data.py::TestData::test_valid - tomli._...
+SUBFAILED[newline] tests/test_data.py::TestData::test_valid - tomli._parser.T...
+SUBFAILED[literals] tests/test_data.py::TestData::test_valid - ValueError: in...
+SUBFAILED[zero] tests/test_data.py::TestData::test_valid - ValueError: invali...
+SUBFAILED[common-22] tests/test_data.py::TestData::test_valid - ValueError: i...
+SUBFAILED[common-27] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-29] tests/test_data.py::TestData::test_valid - AssertionErro...
+SUBFAILED[common-36] tests/test_data.py::TestData::test_valid - tomli._parser...
+27 failed, 2 passed, 717 subtests passed in 0.35s

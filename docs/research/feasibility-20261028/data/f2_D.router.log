@@ -1,0 +1,893 @@
+0.00.002.002 I srv  llama_server: initializing ...
+0.00.018.736 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.018.742 I srv  server_run_r: starting server in router mode. models will be automatically loaded on-demand
+0.00.212.779 I srv   operator (): Available models (6):
+0.00.212.782 I srv   operator ():   [    preset] audio
+0.00.212.782 I srv   operator ():   [    preset] d1
+0.00.212.783 I srv   operator ():   [    preset] d1omni
+0.00.212.783 I srv   operator ():   [    preset] omni
+0.00.212.783 I srv   operator ():   [    preset] text
+0.00.212.783 I srv   operator ():   [    preset] vl
+0.00.212.869 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.212.873 W srv  server_setup: security: router mode enabled - do not expose to untrusted environments
+0.00.218.119 I srv  server_on_li: listening on http://127.0.0.1:8899
+0.00.435.141 I srv          join: request for name=text queued at position 1
+0.00.435.152 I srv  ensure_model: waiting until model name=text is fully loaded...
+0.00.435.166 I srv  ensure_model: slot available, loading queued model name=text
+0.00.435.320 I srv          load: spawning server instance with name=text on port 56762
+0.00.435.402 I srv          load: spawning server instance with args:
+0.00.435.403 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.00.435.403 I srv          load:   --host
+0.00.435.404 I srv          load:   127.0.0.1
+0.00.435.404 I srv          load:   --log-colors
+0.00.435.404 I srv          load:   off
+0.00.435.405 I srv          load:   --port
+0.00.435.405 I srv          load:   56762
+0.00.435.406 I srv          load:   --alias
+0.00.435.406 I srv          load:   text
+0.00.435.406 I srv          load:   --ctx-size
+0.00.435.407 I srv          load:   8192
+0.00.435.407 I srv          load:   --model
+0.00.435.407 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.00.435.408 I srv          load:   --n-gpu-layers
+0.00.435.408 I srv          load:   99
+0.00.435.408 I srv          load:   --parallel
+0.00.435.409 I srv          load:   1
+0.00.435.409 I srv          load:   --reasoning
+0.00.435.409 I srv          load:   off
+[56762] 0.00.018.436 I srv  llama_server: initializing ...
+[56762] 0.00.018.449 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56762] 0.00.018.670 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56762] 0.00.032.025 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[56762] 0.00.723.278 I cmn          init: llama threadpool init, n_threads = 16
+[56762] 0.00.766.261 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.01.327.652 I srv  proxy_reques: proxying request to model text on port 56762
+[56762] 0.00.770.382 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56762] 0.00.770.397 I srv  server_run_i: model loaded
+[56762] 0.00.770.401 I srv  server_on_li: listening on http://127.0.0.1:56762
+[56762] 0.00.770.560 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56762] 0.00.833.033 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56762] 0.00.833.082 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.01.443.582 I srv          join: request for name=vl queued at position 1
+0.01.443.585 I srv  ensure_model: waiting until model name=vl is fully loaded...
+0.01.443.587 I srv  ensure_model: slot available, loading queued model name=vl
+0.01.443.632 I srv          load: spawning server instance with name=vl on port 56766
+0.01.443.651 I srv          load: spawning server instance with args:
+0.01.443.652 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.01.443.652 I srv          load:   --host
+0.01.443.652 I srv          load:   127.0.0.1
+0.01.443.652 I srv          load:   --log-colors
+0.01.443.652 I srv          load:   off
+0.01.443.653 I srv          load:   --port
+0.01.443.653 I srv          load:   56766
+0.01.443.653 I srv          load:   --alias
+0.01.443.653 I srv          load:   vl
+0.01.443.653 I srv          load:   --ctx-size
+0.01.443.654 I srv          load:   8192
+0.01.443.654 I srv          load:   --model
+0.01.443.654 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf
+0.01.443.654 I srv          load:   --mmproj
+0.01.443.655 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf
+0.01.443.655 I srv          load:   --n-gpu-layers
+0.01.443.655 I srv          load:   99
+0.01.443.655 I srv          load:   --parallel
+0.01.443.655 I srv          load:   1
+0.01.443.656 I srv          load:   --reasoning
+0.01.443.656 I srv          load:   off
+[56762] 0.00.899.419 I slot print_timing: id  0 | task 0 | prompt eval time =      37.09 ms /    17 tokens (    2.18 ms per token,   458.41 tokens per second)
+[56762] 0.00.899.422 I slot print_timing: id  0 | task 0 |        eval time =      29.23 ms /     8 tokens (    4.18 ms per token,   239.46 tokens per second)
+[56762] 0.00.899.423 I slot print_timing: id  0 | task 0 |       total time =      66.32 ms /    25 tokens
+[56762] 0.00.899.423 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+[56762] 0.00.899.424 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56762] 0.00.899.435 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24, truncated = 0
+[56766] 0.00.017.816 I srv  llama_server: initializing ...
+[56766] 0.00.017.829 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56766] 0.00.018.034 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56766] 0.00.027.355 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf'
+[56766] 0.00.735.868 I cmn          init: llama threadpool init, n_threads = 16
+[56766] 0.00.909.176 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf'
+[56766] 0.00.921.964 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56766] 0.00.925.859 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56766] 0.00.925.874 I srv  server_run_i: model loaded
+[56766] 0.00.925.877 I srv  server_on_li: listening on http://127.0.0.1:56766
+[56766] 0.00.926.029 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.02.444.307 I srv  proxy_reques: proxying request to model vl on port 56766
+[56766] 0.00.957.434 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56766] 0.00.957.463 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56766] 0.01.027.203 I slot print_timing: id  0 | task 0 | prompt eval time =      31.55 ms /    17 tokens (    1.86 ms per token,   538.90 tokens per second)
+[56766] 0.01.027.206 I slot print_timing: id  0 | task 0 |        eval time =      38.17 ms /    11 tokens (    3.82 ms per token,   261.97 tokens per second)
+[56766] 0.01.027.207 I slot print_timing: id  0 | task 0 |       total time =      69.72 ms /    28 tokens
+[56766] 0.01.027.207 I slot print_timing: id  0 | task 0 |    graphs reused =         10
+[56766] 0.01.027.208 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56766] 0.01.027.219 I slot      release: id  0 | task 0 | stop processing: n_tokens = 27, truncated = 0
+0.02.590.871 I srv          join: request for name=omni queued at position 1
+0.02.590.873 I srv          tick: evicting idle LRU name=text for a queued request
+0.02.590.875 I srv  ensure_model: waiting until model name=omni is fully loaded...
+[56762] 0.02.132.098 I srv   operator (): exit command received, exiting...
+[56762] 0.02.132.560 I srv   operator (): operator (): cleaning up before exit...
+0.02.816.004 I srv           run: instance name=text exited with status 0
+0.02.816.014 I srv  ensure_model: slot available, loading queued model name=omni
+0.02.816.101 I srv          load: spawning server instance with name=omni on port 56770
+0.02.816.121 I srv          load: spawning server instance with args:
+0.02.816.122 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.02.816.123 I srv          load:   --host
+0.02.816.123 I srv          load:   127.0.0.1
+0.02.816.123 I srv          load:   --log-colors
+0.02.816.123 I srv          load:   off
+0.02.816.123 I srv          load:   --port
+0.02.816.123 I srv          load:   56770
+0.02.816.123 I srv          load:   --alias
+0.02.816.124 I srv          load:   omni
+0.02.816.124 I srv          load:   --ctx-size
+0.02.816.124 I srv          load:   8192
+0.02.816.124 I srv          load:   --model
+0.02.816.124 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf
+0.02.816.124 I srv          load:   --mmproj
+0.02.816.124 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf
+0.02.816.124 I srv          load:   --n-gpu-layers
+0.02.816.125 I srv          load:   99
+0.02.816.125 I srv          load:   --parallel
+0.02.816.125 I srv          load:   1
+0.02.816.125 I srv          load:   --reasoning
+0.02.816.125 I srv          load:   off
+[56770] 0.00.018.322 I srv  llama_server: initializing ...
+[56770] 0.00.018.335 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56770] 0.00.018.544 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56770] 0.00.033.593 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf'
+[56770] 0.00.781.648 I cmn          init: llama threadpool init, n_threads = 16
+[56770] 0.01.174.652 W init_audio: audio input is in experimental stage and may have reduced quality:
+[56770]     https://github.com/ggml-org/llama.cpp/discussions/13759
+[56770] 0.01.174.699 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf'
+[56770] 0.01.180.139 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56770] 0.01.185.618 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56770] 0.01.185.634 I srv  server_run_i: model loaded
+[56770] 0.01.185.636 I srv  server_on_li: listening on http://127.0.0.1:56770
+[56770] 0.01.185.806 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.04.069.133 I srv  proxy_reques: proxying request to model omni on port 56770
+[56770] 0.01.208.393 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56770] 0.01.208.417 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.04.184.178 I srv          join: request for name=text queued at position 1
+0.04.184.180 I srv          tick: evicting idle LRU name=vl for a queued request
+0.04.184.184 I srv  ensure_model: waiting until model name=text is fully loaded...
+[56770] 0.01.266.208 I slot print_timing: id  0 | task 0 | prompt eval time =      34.97 ms /    17 tokens (    2.06 ms per token,   486.19 tokens per second)
+[56770] 0.01.266.212 I slot print_timing: id  0 | task 0 |        eval time =      22.81 ms /     7 tokens (    3.80 ms per token,   263.04 tokens per second)
+[56770] 0.01.266.212 I slot print_timing: id  0 | task 0 |       total time =      57.78 ms /    24 tokens
+[56770] 0.01.266.213 I slot print_timing: id  0 | task 0 |    graphs reused =          6
+[56770] 0.01.266.213 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56770] 0.01.266.229 I slot      release: id  0 | task 0 | stop processing: n_tokens = 23, truncated = 0
+[56766] 0.02.689.788 I srv   operator (): exit command received, exiting...
+[56766] 0.02.689.941 I srv   operator (): operator (): cleaning up before exit...
+0.04.380.177 I srv           run: instance name=vl exited with status 0
+0.04.380.187 I srv  ensure_model: slot available, loading queued model name=text
+0.04.380.280 I srv          load: spawning server instance with name=text on port 56774
+0.04.380.300 I srv          load: spawning server instance with args:
+0.04.380.301 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.04.380.301 I srv          load:   --host
+0.04.380.301 I srv          load:   127.0.0.1
+0.04.380.301 I srv          load:   --log-colors
+0.04.380.302 I srv          load:   off
+0.04.380.302 I srv          load:   --port
+0.04.380.302 I srv          load:   56774
+0.04.380.302 I srv          load:   --alias
+0.04.380.302 I srv          load:   text
+0.04.380.303 I srv          load:   --ctx-size
+0.04.380.303 I srv          load:   8192
+0.04.380.303 I srv          load:   --model
+0.04.380.304 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.04.380.304 I srv          load:   --n-gpu-layers
+0.04.380.304 I srv          load:   99
+0.04.380.304 I srv          load:   --parallel
+0.04.380.304 I srv          load:   1
+0.04.380.305 I srv          load:   --reasoning
+0.04.380.305 I srv          load:   off
+[56774] 0.00.017.298 I srv  llama_server: initializing ...
+[56774] 0.00.017.311 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56774] 0.00.017.517 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56774] 0.00.032.606 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[56774] 0.00.714.985 I cmn          init: llama threadpool init, n_threads = 16
+[56774] 0.00.756.449 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.05.264.286 I srv  proxy_reques: proxying request to model text on port 56774
+[56774] 0.00.760.557 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56774] 0.00.760.571 I srv  server_run_i: model loaded
+[56774] 0.00.760.574 I srv  server_on_li: listening on http://127.0.0.1:56774
+[56774] 0.00.760.729 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56774] 0.00.826.417 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56774] 0.00.826.499 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.378.618 I srv          join: request for name=vl queued at position 1
+0.05.378.622 I srv          tick: evicting idle LRU name=omni for a queued request
+0.05.378.624 I srv  ensure_model: waiting until model name=vl is fully loaded...
+[56774] 0.00.894.278 I slot print_timing: id  0 | task 0 | prompt eval time =      38.39 ms /    17 tokens (    2.26 ms per token,   442.78 tokens per second)
+[56774] 0.00.894.282 I slot print_timing: id  0 | task 0 |        eval time =      29.36 ms /     8 tokens (    4.19 ms per token,   238.46 tokens per second)
+[56774] 0.00.894.282 I slot print_timing: id  0 | task 0 |       total time =      67.75 ms /    25 tokens
+[56774] 0.00.894.282 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+[56774] 0.00.894.283 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56774] 0.00.894.294 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24, truncated = 0
+[56770] 0.02.512.027 I srv   operator (): exit command received, exiting...
+[56770] 0.02.512.205 I srv   operator (): operator (): cleaning up before exit...
+0.05.574.924 I srv           run: instance name=omni exited with status 0
+0.05.574.930 I srv  ensure_model: slot available, loading queued model name=vl
+0.05.575.015 I srv          load: spawning server instance with name=vl on port 56778
+0.05.575.038 I srv          load: spawning server instance with args:
+0.05.575.039 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.05.575.040 I srv          load:   --host
+0.05.575.040 I srv          load:   127.0.0.1
+0.05.575.040 I srv          load:   --log-colors
+0.05.575.040 I srv          load:   off
+0.05.575.040 I srv          load:   --port
+0.05.575.041 I srv          load:   56778
+0.05.575.041 I srv          load:   --alias
+0.05.575.041 I srv          load:   vl
+0.05.575.041 I srv          load:   --ctx-size
+0.05.575.041 I srv          load:   8192
+0.05.575.042 I srv          load:   --model
+0.05.575.042 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf
+0.05.575.042 I srv          load:   --mmproj
+0.05.575.042 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf
+0.05.575.042 I srv          load:   --n-gpu-layers
+0.05.575.042 I srv          load:   99
+0.05.575.042 I srv          load:   --parallel
+0.05.575.043 I srv          load:   1
+0.05.575.043 I srv          load:   --reasoning
+0.05.575.043 I srv          load:   off
+[56778] 0.00.017.921 I srv  llama_server: initializing ...
+[56778] 0.00.017.934 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56778] 0.00.018.129 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56778] 0.00.034.498 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf'
+[56778] 0.00.757.259 I cmn          init: llama threadpool init, n_threads = 16
+[56778] 0.00.925.325 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf'
+[56778] 0.00.937.903 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.06.637.510 I srv  proxy_reques: proxying request to model vl on port 56778
+[56778] 0.00.942.094 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56778] 0.00.942.111 I srv  server_run_i: model loaded
+[56778] 0.00.942.114 I srv  server_on_li: listening on http://127.0.0.1:56778
+[56778] 0.00.942.266 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56778] 0.01.022.595 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56778] 0.01.022.699 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56778] 0.01.097.586 I slot print_timing: id  0 | task 0 | prompt eval time =      35.99 ms /    17 tokens (    2.12 ms per token,   472.29 tokens per second)
+[56778] 0.01.097.589 I slot print_timing: id  0 | task 0 |        eval time =      38.86 ms /    11 tokens (    3.89 ms per token,   257.33 tokens per second)
+[56778] 0.01.097.590 I slot print_timing: id  0 | task 0 |       total time =      74.85 ms /    28 tokens
+[56778] 0.01.097.590 I slot print_timing: id  0 | task 0 |    graphs reused =         10
+[56778] 0.01.097.591 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56778] 0.01.097.602 I slot      release: id  0 | task 0 | stop processing: n_tokens = 27, truncated = 0
+0.06.783.010 I srv          join: request for name=omni queued at position 1
+0.06.783.014 I srv          tick: evicting idle LRU name=text for a queued request
+0.06.783.017 I srv  ensure_model: waiting until model name=omni is fully loaded...
+[56774] 0.02.380.946 I srv   operator (): exit command received, exiting...
+[56774] 0.02.381.210 I srv   operator (): operator (): cleaning up before exit...
+0.07.009.369 I srv           run: instance name=text exited with status 0
+0.07.009.377 I srv  ensure_model: slot available, loading queued model name=omni
+0.07.009.480 I srv          load: spawning server instance with name=omni on port 56782
+0.07.009.503 I srv          load: spawning server instance with args:
+0.07.009.504 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.07.009.504 I srv          load:   --host
+0.07.009.504 I srv          load:   127.0.0.1
+0.07.009.505 I srv          load:   --log-colors
+0.07.009.505 I srv          load:   off
+0.07.009.505 I srv          load:   --port
+0.07.009.505 I srv          load:   56782
+0.07.009.505 I srv          load:   --alias
+0.07.009.505 I srv          load:   omni
+0.07.009.506 I srv          load:   --ctx-size
+0.07.009.506 I srv          load:   8192
+0.07.009.506 I srv          load:   --model
+0.07.009.506 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf
+0.07.009.506 I srv          load:   --mmproj
+0.07.009.506 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf
+0.07.009.506 I srv          load:   --n-gpu-layers
+0.07.009.506 I srv          load:   99
+0.07.009.507 I srv          load:   --parallel
+0.07.009.507 I srv          load:   1
+0.07.009.507 I srv          load:   --reasoning
+0.07.009.507 I srv          load:   off
+[56782] 0.00.017.461 I srv  llama_server: initializing ...
+[56782] 0.00.017.474 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56782] 0.00.017.683 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56782] 0.00.035.112 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf'
+[56782] 0.00.770.385 I cmn          init: llama threadpool init, n_threads = 16
+0.08.262.937 I srv  proxy_reques: proxying request to model omni on port 56782
+[56782] 0.01.153.120 W init_audio: audio input is in experimental stage and may have reduced quality:
+[56782]     https://github.com/ggml-org/llama.cpp/discussions/13759
+[56782] 0.01.153.169 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf'
+[56782] 0.01.158.584 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56782] 0.01.164.059 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56782] 0.01.164.074 I srv  server_run_i: model loaded
+[56782] 0.01.164.077 I srv  server_on_li: listening on http://127.0.0.1:56782
+[56782] 0.01.164.240 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56782] 0.01.195.796 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56782] 0.01.195.837 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56782] 0.01.250.267 I slot print_timing: id  0 | task 0 | prompt eval time =      32.41 ms /    17 tokens (    1.91 ms per token,   524.59 tokens per second)
+[56782] 0.01.250.271 I slot print_timing: id  0 | task 0 |        eval time =      22.01 ms /     7 tokens (    3.67 ms per token,   272.65 tokens per second)
+[56782] 0.01.250.271 I slot print_timing: id  0 | task 0 |       total time =      54.41 ms /    24 tokens
+[56782] 0.01.250.272 I slot print_timing: id  0 | task 0 |    graphs reused =          6
+[56782] 0.01.250.272 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56782] 0.01.250.282 I slot      release: id  0 | task 0 | stop processing: n_tokens = 23, truncated = 0
+0.08.364.221 I srv          join: request for name=text queued at position 1
+0.08.364.225 I srv          tick: evicting idle LRU name=vl for a queued request
+0.08.364.226 I srv  ensure_model: waiting until model name=text is fully loaded...
+[56778] 0.02.755.255 I srv   operator (): exit command received, exiting...
+[56778] 0.02.755.387 I srv   operator (): operator (): cleaning up before exit...
+0.08.580.390 I srv           run: instance name=vl exited with status 0
+0.08.580.397 I srv  ensure_model: slot available, loading queued model name=text
+0.08.580.484 I srv          load: spawning server instance with name=text on port 56787
+0.08.580.504 I srv          load: spawning server instance with args:
+0.08.580.505 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.08.580.506 I srv          load:   --host
+0.08.580.506 I srv          load:   127.0.0.1
+0.08.580.506 I srv          load:   --log-colors
+0.08.580.506 I srv          load:   off
+0.08.580.506 I srv          load:   --port
+0.08.580.506 I srv          load:   56787
+0.08.580.507 I srv          load:   --alias
+0.08.580.507 I srv          load:   text
+0.08.580.507 I srv          load:   --ctx-size
+0.08.580.507 I srv          load:   8192
+0.08.580.507 I srv          load:   --model
+0.08.580.507 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.08.580.507 I srv          load:   --n-gpu-layers
+0.08.580.508 I srv          load:   99
+0.08.580.508 I srv          load:   --parallel
+0.08.580.508 I srv          load:   1
+0.08.580.508 I srv          load:   --reasoning
+0.08.580.508 I srv          load:   off
+[56787] 0.00.017.604 I srv  llama_server: initializing ...
+[56787] 0.00.017.617 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56787] 0.00.017.814 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56787] 0.00.033.596 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[56787] 0.00.721.307 I cmn          init: llama threadpool init, n_threads = 16
+[56787] 0.00.764.745 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56787] 0.00.769.816 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56787] 0.00.769.832 I srv  server_run_i: model loaded
+[56787] 0.00.769.835 I srv  server_on_li: listening on http://127.0.0.1:56787
+[56787] 0.00.769.989 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.09.461.079 I srv  proxy_reques: proxying request to model text on port 56787
+[56787] 0.00.824.121 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56787] 0.00.824.186 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56787] 0.00.889.791 I slot print_timing: id  0 | task 0 | prompt eval time =      36.23 ms /    17 tokens (    2.13 ms per token,   469.21 tokens per second)
+[56787] 0.00.889.794 I slot print_timing: id  0 | task 0 |        eval time =      29.35 ms /     8 tokens (    4.19 ms per token,   238.51 tokens per second)
+[56787] 0.00.889.794 I slot print_timing: id  0 | task 0 |       total time =      65.58 ms /    25 tokens
+[56787] 0.00.889.795 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+[56787] 0.00.889.795 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56787] 0.00.889.806 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24, truncated = 0
+0.09.592.054 I srv          join: request for name=vl queued at position 1
+0.09.592.057 I srv          tick: evicting idle LRU name=omni for a queued request
+0.09.592.060 I srv  ensure_model: waiting until model name=vl is fully loaded...
+[56782] 0.02.580.595 I srv   operator (): exit command received, exiting...
+[56782] 0.02.581.133 I srv   operator (): operator (): cleaning up before exit...
+0.09.836.277 I srv           run: instance name=omni exited with status 0
+0.09.836.281 I srv  ensure_model: slot available, loading queued model name=vl
+0.09.836.396 I srv          load: spawning server instance with name=vl on port 56791
+0.09.836.420 I srv          load: spawning server instance with args:
+0.09.836.422 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.09.836.422 I srv          load:   --host
+0.09.836.422 I srv          load:   127.0.0.1
+0.09.836.422 I srv          load:   --log-colors
+0.09.836.422 I srv          load:   off
+0.09.836.422 I srv          load:   --port
+0.09.836.423 I srv          load:   56791
+0.09.836.423 I srv          load:   --alias
+0.09.836.423 I srv          load:   vl
+0.09.836.423 I srv          load:   --ctx-size
+0.09.836.423 I srv          load:   8192
+0.09.836.423 I srv          load:   --model
+0.09.836.426 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf
+0.09.836.426 I srv          load:   --mmproj
+0.09.836.435 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf
+0.09.836.435 I srv          load:   --n-gpu-layers
+0.09.836.435 I srv          load:   99
+0.09.836.436 I srv          load:   --parallel
+0.09.836.436 I srv          load:   1
+0.09.836.436 I srv          load:   --reasoning
+0.09.836.436 I srv          load:   off
+[56791] 0.00.017.515 I srv  llama_server: initializing ...
+[56791] 0.00.017.530 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56791] 0.00.017.740 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56791] 0.00.032.226 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf'
+[56791] 0.00.742.431 I cmn          init: llama threadpool init, n_threads = 16
+[56791] 0.00.907.335 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf'
+[56791] 0.00.919.499 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56791] 0.00.923.533 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56791] 0.00.923.548 I srv  server_run_i: model loaded
+[56791] 0.00.923.551 I srv  server_on_li: listening on http://127.0.0.1:56791
+[56791] 0.00.923.714 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.10.835.934 I srv  proxy_reques: proxying request to model vl on port 56791
+[56791] 0.00.955.999 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56791] 0.00.956.044 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56791] 0.01.028.588 I slot print_timing: id  0 | task 0 | prompt eval time =      34.10 ms /    17 tokens (    2.01 ms per token,   498.50 tokens per second)
+[56791] 0.01.028.591 I slot print_timing: id  0 | task 0 |        eval time =      38.42 ms /    11 tokens (    3.84 ms per token,   260.26 tokens per second)
+[56791] 0.01.028.592 I slot print_timing: id  0 | task 0 |       total time =      72.53 ms /    28 tokens
+[56791] 0.01.028.592 I slot print_timing: id  0 | task 0 |    graphs reused =         10
+[56791] 0.01.028.593 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56791] 0.01.028.603 I slot      release: id  0 | task 0 | stop processing: n_tokens = 27, truncated = 0
+0.10.984.875 I srv          join: request for name=omni queued at position 1
+0.10.984.879 I srv          tick: evicting idle LRU name=text for a queued request
+0.10.984.881 I srv  ensure_model: waiting until model name=omni is fully loaded...
+[56787] 0.02.384.626 I srv   operator (): exit command received, exiting...
+[56787] 0.02.384.809 I srv   operator (): operator (): cleaning up before exit...
+0.11.212.500 I srv           run: instance name=text exited with status 0
+0.11.212.508 I srv  ensure_model: slot available, loading queued model name=omni
+0.11.212.599 I srv          load: spawning server instance with name=omni on port 56795
+0.11.212.620 I srv          load: spawning server instance with args:
+0.11.212.621 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.11.212.621 I srv          load:   --host
+0.11.212.621 I srv          load:   127.0.0.1
+0.11.212.621 I srv          load:   --log-colors
+0.11.212.621 I srv          load:   off
+0.11.212.621 I srv          load:   --port
+0.11.212.622 I srv          load:   56795
+0.11.212.622 I srv          load:   --alias
+0.11.212.622 I srv          load:   omni
+0.11.212.622 I srv          load:   --ctx-size
+0.11.212.622 I srv          load:   8192
+0.11.212.622 I srv          load:   --model
+0.11.212.623 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf
+0.11.212.623 I srv          load:   --mmproj
+0.11.212.623 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf
+0.11.212.623 I srv          load:   --n-gpu-layers
+0.11.212.623 I srv          load:   99
+0.11.212.623 I srv          load:   --parallel
+0.11.212.623 I srv          load:   1
+0.11.212.624 I srv          load:   --reasoning
+0.11.212.624 I srv          load:   off
+[56795] 0.00.018.761 I srv  llama_server: initializing ...
+[56795] 0.00.018.773 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56795] 0.00.018.973 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56795] 0.00.036.220 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf'
+[56795] 0.00.770.692 I cmn          init: llama threadpool init, n_threads = 16
+[56795] 0.01.161.188 W init_audio: audio input is in experimental stage and may have reduced quality:
+0.12.469.596 I srv  proxy_reques: proxying request to model omni on port 56795
+[56795]     https://github.com/ggml-org/llama.cpp/discussions/13759
+[56795] 0.01.161.233 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf'
+[56795] 0.01.166.944 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56795] 0.01.172.127 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56795] 0.01.172.142 I srv  server_run_i: model loaded
+[56795] 0.01.172.145 I srv  server_on_li: listening on http://127.0.0.1:56795
+[56795] 0.01.172.296 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56795] 0.01.199.444 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56795] 0.01.199.483 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56795] 0.01.257.528 I slot print_timing: id  0 | task 0 | prompt eval time =      35.32 ms /    17 tokens (    2.08 ms per token,   481.35 tokens per second)
+[56795] 0.01.257.531 I slot print_timing: id  0 | task 0 |        eval time =      22.71 ms /     7 tokens (    3.78 ms per token,   264.21 tokens per second)
+[56795] 0.01.257.532 I slot print_timing: id  0 | task 0 |       total time =      58.03 ms /    24 tokens
+[56795] 0.01.257.532 I slot print_timing: id  0 | task 0 |    graphs reused =          6
+[56795] 0.01.257.533 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56795] 0.01.257.544 I slot      release: id  0 | task 0 | stop processing: n_tokens = 23, truncated = 0
+0.12.607.287 I srv          join: request for name=text queued at position 1
+0.12.607.302 I srv          tick: evicting idle LRU name=vl for a queued request
+0.12.607.307 I srv  ensure_model: waiting until model name=text is fully loaded...
+[56791] 0.02.756.663 I srv   operator (): exit command received, exiting...
+[56791] 0.02.756.819 I srv   operator (): operator (): cleaning up before exit...
+0.12.840.747 I srv           run: instance name=vl exited with status 0
+0.12.840.765 I srv  ensure_model: slot available, loading queued model name=text
+0.12.840.859 I srv          load: spawning server instance with name=text on port 56799
+0.12.840.880 I srv          load: spawning server instance with args:
+0.12.840.881 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.12.840.881 I srv          load:   --host
+0.12.840.882 I srv          load:   127.0.0.1
+0.12.840.882 I srv          load:   --log-colors
+0.12.840.882 I srv          load:   off
+0.12.840.883 I srv          load:   --port
+0.12.840.883 I srv          load:   56799
+0.12.840.883 I srv          load:   --alias
+0.12.840.883 I srv          load:   text
+0.12.840.883 I srv          load:   --ctx-size
+0.12.840.883 I srv          load:   8192
+0.12.840.883 I srv          load:   --model
+0.12.840.884 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.12.840.884 I srv          load:   --n-gpu-layers
+0.12.840.884 I srv          load:   99
+0.12.840.884 I srv          load:   --parallel
+0.12.840.884 I srv          load:   1
+0.12.840.885 I srv          load:   --reasoning
+0.12.840.885 I srv          load:   off
+[56799] 0.00.017.871 I srv  llama_server: initializing ...
+[56799] 0.00.017.885 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56799] 0.00.018.075 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56799] 0.00.034.666 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[56799] 0.00.719.903 I cmn          init: llama threadpool init, n_threads = 16
+0.13.718.090 I srv  proxy_reques: proxying request to model text on port 56799
+[56799] 0.00.762.513 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56799] 0.00.766.736 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56799] 0.00.766.750 I srv  server_run_i: model loaded
+[56799] 0.00.766.752 I srv  server_on_li: listening on http://127.0.0.1:56799
+[56799] 0.00.766.911 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56799] 0.00.822.117 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56799] 0.00.822.201 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56799] 0.00.893.099 I slot print_timing: id  0 | task 0 | prompt eval time =      41.96 ms /    17 tokens (    2.47 ms per token,   405.14 tokens per second)
+[56799] 0.00.893.102 I slot print_timing: id  0 | task 0 |        eval time =      28.91 ms /     8 tokens (    4.13 ms per token,   242.11 tokens per second)
+[56799] 0.00.893.103 I slot print_timing: id  0 | task 0 |       total time =      70.87 ms /    25 tokens
+[56799] 0.00.893.103 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+[56799] 0.00.893.104 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56799] 0.00.893.114 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24, truncated = 0
+0.13.848.688 I srv          join: request for name=vl queued at position 1
+0.13.848.691 I srv          tick: evicting idle LRU name=omni for a queued request
+0.13.848.693 I srv  ensure_model: waiting until model name=vl is fully loaded...
+[56795] 0.02.631.831 I srv   operator (): exit command received, exiting...
+[56795] 0.02.632.227 I srv   operator (): operator (): cleaning up before exit...
+0.14.091.244 I srv           run: instance name=omni exited with status 0
+0.14.091.250 I srv  ensure_model: slot available, loading queued model name=vl
+0.14.091.347 I srv          load: spawning server instance with name=vl on port 56803
+0.14.091.367 I srv          load: spawning server instance with args:
+0.14.091.368 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.14.091.369 I srv          load:   --host
+0.14.091.369 I srv          load:   127.0.0.1
+0.14.091.370 I srv          load:   --log-colors
+0.14.091.370 I srv          load:   off
+0.14.091.370 I srv          load:   --port
+0.14.091.371 I srv          load:   56803
+0.14.091.371 I srv          load:   --alias
+0.14.091.371 I srv          load:   vl
+0.14.091.371 I srv          load:   --ctx-size
+0.14.091.371 I srv          load:   8192
+0.14.091.372 I srv          load:   --model
+0.14.091.372 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf
+0.14.091.372 I srv          load:   --mmproj
+0.14.091.372 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf
+0.14.091.372 I srv          load:   --n-gpu-layers
+0.14.091.373 I srv          load:   99
+0.14.091.373 I srv          load:   --parallel
+0.14.091.373 I srv          load:   1
+0.14.091.373 I srv          load:   --reasoning
+0.14.091.373 I srv          load:   off
+[56803] 0.00.017.511 I srv  llama_server: initializing ...
+[56803] 0.00.017.525 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56803] 0.00.017.724 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56803] 0.00.034.954 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf'
+[56803] 0.00.743.741 I cmn          init: llama threadpool init, n_threads = 16
+[56803] 0.00.912.922 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf'
+0.15.092.910 I srv  proxy_reques: proxying request to model vl on port 56803
+[56803] 0.00.925.362 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56803] 0.00.929.391 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56803] 0.00.929.406 I srv  server_run_i: model loaded
+[56803] 0.00.929.409 I srv  server_on_li: listening on http://127.0.0.1:56803
+[56803] 0.00.929.580 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56803] 0.00.957.865 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56803] 0.00.957.904 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56803] 0.01.031.089 I slot print_timing: id  0 | task 0 | prompt eval time =      34.99 ms /    17 tokens (    2.06 ms per token,   485.91 tokens per second)
+[56803] 0.01.031.092 I slot print_timing: id  0 | task 0 |        eval time =      38.18 ms /    11 tokens (    3.82 ms per token,   261.91 tokens per second)
+[56803] 0.01.031.092 I slot print_timing: id  0 | task 0 |       total time =      73.17 ms /    28 tokens
+[56803] 0.01.031.093 I slot print_timing: id  0 | task 0 |    graphs reused =         10
+[56803] 0.01.031.093 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56803] 0.01.031.104 I slot      release: id  0 | task 0 | stop processing: n_tokens = 27, truncated = 0
+0.15.249.424 I srv          join: request for name=omni queued at position 1
+0.15.249.428 I srv          tick: evicting idle LRU name=text for a queued request
+0.15.249.432 I srv  ensure_model: waiting until model name=omni is fully loaded...
+[56799] 0.02.379.735 I srv   operator (): exit command received, exiting...
+[56799] 0.02.379.905 I srv   operator (): operator (): cleaning up before exit...
+0.15.466.364 I srv           run: instance name=text exited with status 0
+0.15.466.370 I srv  ensure_model: slot available, loading queued model name=omni
+0.15.466.464 I srv          load: spawning server instance with name=omni on port 56807
+0.15.466.484 I srv          load: spawning server instance with args:
+0.15.466.485 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.15.466.485 I srv          load:   --host
+0.15.466.485 I srv          load:   127.0.0.1
+0.15.466.486 I srv          load:   --log-colors
+0.15.466.486 I srv          load:   off
+0.15.466.486 I srv          load:   --port
+0.15.466.486 I srv          load:   56807
+0.15.466.486 I srv          load:   --alias
+0.15.466.486 I srv          load:   omni
+0.15.466.486 I srv          load:   --ctx-size
+0.15.466.486 I srv          load:   8192
+0.15.466.487 I srv          load:   --model
+0.15.466.487 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf
+0.15.466.487 I srv          load:   --mmproj
+0.15.466.487 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf
+0.15.466.488 I srv          load:   --n-gpu-layers
+0.15.466.488 I srv          load:   99
+0.15.466.488 I srv          load:   --parallel
+0.15.466.488 I srv          load:   1
+0.15.466.489 I srv          load:   --reasoning
+0.15.466.489 I srv          load:   off
+[56807] 0.00.017.071 I srv  llama_server: initializing ...
+[56807] 0.00.017.084 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56807] 0.00.017.363 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56807] 0.00.034.517 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf'
+[56807] 0.00.768.249 I cmn          init: llama threadpool init, n_threads = 16
+[56807] 0.01.153.121 W init_audio: audio input is in experimental stage and may have reduced quality:
+[56807]     https://github.com/ggml-org/llama.cpp/discussions/13759
+[56807] 0.01.153.171 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf'
+[56807] 0.01.158.418 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56807] 0.01.163.888 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56807] 0.01.163.940 I srv  server_run_i: model loaded
+[56807] 0.01.163.952 I srv  server_on_li: listening on http://127.0.0.1:56807
+[56807] 0.01.164.118 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.16.715.721 I srv  proxy_reques: proxying request to model omni on port 56807
+[56807] 0.01.207.333 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56807] 0.01.207.366 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.16.829.611 I srv          join: request for name=text queued at position 1
+0.16.829.615 I srv          tick: evicting idle LRU name=vl for a queued request
+0.16.829.617 I srv  ensure_model: waiting until model name=text is fully loaded...
+[56807] 0.01.270.520 I slot print_timing: id  0 | task 0 | prompt eval time =      41.53 ms /    17 tokens (    2.44 ms per token,   409.34 tokens per second)
+[56807] 0.01.270.524 I slot print_timing: id  0 | task 0 |        eval time =      21.61 ms /     7 tokens (    3.60 ms per token,   277.66 tokens per second)
+[56807] 0.01.270.525 I slot print_timing: id  0 | task 0 |       total time =      63.14 ms /    24 tokens
+[56807] 0.01.270.525 I slot print_timing: id  0 | task 0 |    graphs reused =          6
+[56807] 0.01.270.526 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56807] 0.01.270.537 I slot      release: id  0 | task 0 | stop processing: n_tokens = 23, truncated = 0
+[56803] 0.02.688.005 I srv   operator (): exit command received, exiting...
+[56803] 0.02.688.153 I srv   operator (): operator (): cleaning up before exit...
+0.17.026.738 I srv           run: instance name=vl exited with status 0
+0.17.026.749 I srv  ensure_model: slot available, loading queued model name=text
+0.17.026.859 I srv          load: spawning server instance with name=text on port 56811
+0.17.026.882 I srv          load: spawning server instance with args:
+0.17.026.883 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.17.026.884 I srv          load:   --host
+0.17.026.884 I srv          load:   127.0.0.1
+0.17.026.884 I srv          load:   --log-colors
+0.17.026.884 I srv          load:   off
+0.17.026.884 I srv          load:   --port
+0.17.026.885 I srv          load:   56811
+0.17.026.885 I srv          load:   --alias
+0.17.026.885 I srv          load:   text
+0.17.026.886 I srv          load:   --ctx-size
+0.17.026.886 I srv          load:   8192
+0.17.026.886 I srv          load:   --model
+0.17.026.886 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.17.026.887 I srv          load:   --n-gpu-layers
+0.17.026.887 I srv          load:   99
+0.17.026.887 I srv          load:   --parallel
+0.17.026.887 I srv          load:   1
+0.17.026.887 I srv          load:   --reasoning
+0.17.026.887 I srv          load:   off
+[56811] 0.00.017.640 I srv  llama_server: initializing ...
+[56811] 0.00.017.653 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56811] 0.00.017.852 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56811] 0.00.033.204 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[56811] 0.00.721.508 I cmn          init: llama threadpool init, n_threads = 16
+[56811] 0.00.763.831 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56811] 0.00.768.355 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56811] 0.00.768.372 I srv  server_run_i: model loaded
+[56811] 0.00.768.375 I srv  server_on_li: listening on http://127.0.0.1:56811
+[56811] 0.00.768.532 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.17.900.967 I srv  proxy_reques: proxying request to model text on port 56811
+[56811] 0.00.832.175 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56811] 0.00.832.269 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56811] 0.00.903.254 I slot print_timing: id  0 | task 0 | prompt eval time =      42.21 ms /    17 tokens (    2.48 ms per token,   402.79 tokens per second)
+[56811] 0.00.903.257 I slot print_timing: id  0 | task 0 |        eval time =      28.74 ms /     8 tokens (    4.11 ms per token,   243.55 tokens per second)
+[56811] 0.00.903.257 I slot print_timing: id  0 | task 0 |       total time =      70.95 ms /    25 tokens
+[56811] 0.00.903.258 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+[56811] 0.00.903.258 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56811] 0.00.903.269 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24, truncated = 0
+0.18.042.328 I srv          join: request for name=vl queued at position 1
+0.18.042.330 I srv          tick: evicting idle LRU name=omni for a queued request
+0.18.042.333 I srv  ensure_model: waiting until model name=vl is fully loaded...
+[56807] 0.02.563.619 I srv   operator (): exit command received, exiting...
+[56807] 0.02.563.816 I srv   operator (): operator (): cleaning up before exit...
+0.18.277.324 I srv           run: instance name=omni exited with status 0
+0.18.277.350 I srv  ensure_model: slot available, loading queued model name=vl
+0.18.277.624 I srv          load: spawning server instance with name=vl on port 56815
+0.18.277.690 I srv          load: spawning server instance with args:
+0.18.277.694 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.18.277.696 I srv          load:   --host
+0.18.277.697 I srv          load:   127.0.0.1
+0.18.277.698 I srv          load:   --log-colors
+0.18.277.699 I srv          load:   off
+0.18.277.699 I srv          load:   --port
+0.18.277.700 I srv          load:   56815
+0.18.277.701 I srv          load:   --alias
+0.18.277.702 I srv          load:   vl
+0.18.277.703 I srv          load:   --ctx-size
+0.18.277.704 I srv          load:   8192
+0.18.277.704 I srv          load:   --model
+0.18.277.705 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf
+0.18.277.706 I srv          load:   --mmproj
+0.18.277.707 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf
+0.18.277.708 I srv          load:   --n-gpu-layers
+0.18.277.708 I srv          load:   99
+0.18.277.710 I srv          load:   --parallel
+0.18.277.711 I srv          load:   1
+0.18.277.711 I srv          load:   --reasoning
+0.18.277.712 I srv          load:   off
+[56815] 0.00.017.689 I srv  llama_server: initializing ...
+[56815] 0.00.017.700 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56815] 0.00.017.911 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56815] 0.00.033.891 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf'
+[56815] 0.00.743.572 I cmn          init: llama threadpool init, n_threads = 16
+[56815] 0.00.908.918 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf'
+[56815] 0.00.921.895 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56815] 0.00.925.974 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56815] 0.00.925.989 I srv  server_run_i: model loaded
+[56815] 0.00.925.993 I srv  server_on_li: listening on http://127.0.0.1:56815
+[56815] 0.00.926.167 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+0.19.276.618 I srv  proxy_reques: proxying request to model vl on port 56815
+[56815] 0.00.956.392 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56815] 0.00.956.432 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56815] 0.01.031.155 I slot print_timing: id  0 | task 0 | prompt eval time =      34.72 ms /    17 tokens (    2.04 ms per token,   489.57 tokens per second)
+[56815] 0.01.031.158 I slot print_timing: id  0 | task 0 |        eval time =      39.98 ms /    11 tokens (    4.00 ms per token,   250.13 tokens per second)
+[56815] 0.01.031.159 I slot print_timing: id  0 | task 0 |       total time =      74.70 ms /    28 tokens
+[56815] 0.01.031.159 I slot print_timing: id  0 | task 0 |    graphs reused =         10
+[56815] 0.01.031.160 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56815] 0.01.031.173 I slot      release: id  0 | task 0 | stop processing: n_tokens = 27, truncated = 0
+0.19.405.776 I srv          join: request for name=omni queued at position 1
+0.19.405.778 I srv          tick: evicting idle LRU name=text for a queued request
+0.19.405.780 I srv  ensure_model: waiting until model name=omni is fully loaded...
+[56811] 0.02.374.956 I srv   operator (): exit command received, exiting...
+[56811] 0.02.375.104 I srv   operator (): operator (): cleaning up before exit...
+0.19.650.875 I srv           run: instance name=text exited with status 0
+0.19.650.881 I srv  ensure_model: slot available, loading queued model name=omni
+0.19.650.969 I srv          load: spawning server instance with name=omni on port 56819
+0.19.650.993 I srv          load: spawning server instance with args:
+0.19.650.993 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.19.650.993 I srv          load:   --host
+0.19.650.994 I srv          load:   127.0.0.1
+0.19.650.994 I srv          load:   --log-colors
+0.19.650.994 I srv          load:   off
+0.19.650.995 I srv          load:   --port
+0.19.650.995 I srv          load:   56819
+0.19.650.995 I srv          load:   --alias
+0.19.650.995 I srv          load:   omni
+0.19.650.995 I srv          load:   --ctx-size
+0.19.650.996 I srv          load:   8192
+0.19.650.996 I srv          load:   --model
+0.19.650.996 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf
+0.19.650.996 I srv          load:   --mmproj
+0.19.650.996 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf
+0.19.650.997 I srv          load:   --n-gpu-layers
+0.19.650.997 I srv          load:   99
+0.19.650.997 I srv          load:   --parallel
+0.19.650.997 I srv          load:   1
+0.19.650.997 I srv          load:   --reasoning
+0.19.650.997 I srv          load:   off
+[56819] 0.00.017.438 I srv  llama_server: initializing ...
+[56819] 0.00.017.451 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56819] 0.00.017.648 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56819] 0.00.034.973 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-Omni-2B-Q4_K_M.gguf'
+[56819] 0.00.763.230 I cmn          init: llama threadpool init, n_threads = 16
+[56819] 0.01.159.073 W init_audio: audio input is in experimental stage and may have reduced quality:
+0.20.908.501 I srv  proxy_reques: proxying request to model omni on port 56819
+[56819]     https://github.com/ggml-org/llama.cpp/discussions/13759
+[56819] 0.01.159.118 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-Omni-2B-Q8_0.gguf'
+[56819] 0.01.164.090 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56819] 0.01.169.749 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56819] 0.01.169.765 I srv  server_run_i: model loaded
+[56819] 0.01.169.768 I srv  server_on_li: listening on http://127.0.0.1:56819
+[56819] 0.01.169.930 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56819] 0.01.198.776 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56819] 0.01.198.814 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[56819] 0.01.254.223 I slot print_timing: id  0 | task 0 | prompt eval time =      33.27 ms /    17 tokens (    1.96 ms per token,   510.89 tokens per second)
+[56819] 0.01.254.227 I slot print_timing: id  0 | task 0 |        eval time =      22.12 ms /     7 tokens (    3.69 ms per token,   271.30 tokens per second)
+[56819] 0.01.254.228 I slot print_timing: id  0 | task 0 |       total time =      55.39 ms /    24 tokens
+[56819] 0.01.254.228 I slot print_timing: id  0 | task 0 |    graphs reused =          6
+[56819] 0.01.254.228 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56819] 0.01.254.239 I slot      release: id  0 | task 0 | stop processing: n_tokens = 23, truncated = 0
+0.21.023.893 I srv          join: request for name=text queued at position 1
+0.21.023.896 I srv          tick: evicting idle LRU name=vl for a queued request
+0.21.023.899 I srv  ensure_model: waiting until model name=text is fully loaded...
+[56815] 0.02.698.005 I srv   operator (): exit command received, exiting...
+[56815] 0.02.698.185 I srv   operator (): operator (): cleaning up before exit...
+0.21.220.975 I srv           run: instance name=vl exited with status 0
+0.21.220.985 I srv  ensure_model: slot available, loading queued model name=text
+0.21.221.074 I srv          load: spawning server instance with name=text on port 56823
+0.21.221.094 I srv          load: spawning server instance with args:
+0.21.221.095 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.21.221.095 I srv          load:   --host
+0.21.221.096 I srv          load:   127.0.0.1
+0.21.221.096 I srv          load:   --log-colors
+0.21.221.096 I srv          load:   off
+0.21.221.096 I srv          load:   --port
+0.21.221.096 I srv          load:   56823
+0.21.221.096 I srv          load:   --alias
+0.21.221.096 I srv          load:   text
+0.21.221.097 I srv          load:   --ctx-size
+0.21.221.097 I srv          load:   8192
+0.21.221.097 I srv          load:   --model
+0.21.221.097 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf
+0.21.221.097 I srv          load:   --n-gpu-layers
+0.21.221.097 I srv          load:   99
+0.21.221.097 I srv          load:   --parallel
+0.21.221.097 I srv          load:   1
+0.21.221.098 I srv          load:   --reasoning
+0.21.221.098 I srv          load:   off
+[56823] 0.00.017.602 I srv  llama_server: initializing ...
+[56823] 0.00.017.615 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56823] 0.00.017.821 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56823] 0.00.033.356 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-1.7B-Q4_K_M.gguf'
+[56823] 0.00.724.765 I cmn          init: llama threadpool init, n_threads = 16
+[56823] 0.00.768.930 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56823] 0.00.773.333 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.22.094.681 I srv  proxy_reques: proxying request to model text on port 56823
+[56823] 0.00.773.349 I srv  server_run_i: model loaded
+[56823] 0.00.773.352 I srv  server_on_li: listening on http://127.0.0.1:56823
+[56823] 0.00.773.508 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56823] 0.00.833.451 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56823] 0.00.833.580 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.22.188.890 I srv          join: request for name=vl queued at position 1
+0.22.188.894 I srv          tick: evicting idle LRU name=omni for a queued request
+0.22.188.896 I srv  ensure_model: waiting until model name=vl is fully loaded...
+[56823] 0.00.897.418 I slot print_timing: id  0 | task 0 | prompt eval time =      35.77 ms /    17 tokens (    2.10 ms per token,   475.26 tokens per second)
+[56823] 0.00.897.421 I slot print_timing: id  0 | task 0 |        eval time =      28.03 ms /     8 tokens (    4.00 ms per token,   249.71 tokens per second)
+[56823] 0.00.897.421 I slot print_timing: id  0 | task 0 |       total time =      63.80 ms /    25 tokens
+[56823] 0.00.897.421 I slot print_timing: id  0 | task 0 |    graphs reused =          7
+[56823] 0.00.897.422 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56823] 0.00.897.432 I slot      release: id  0 | task 0 | stop processing: n_tokens = 24, truncated = 0
+[56819] 0.02.508.560 I srv   operator (): exit command received, exiting...
+[56819] 0.02.508.716 I srv   operator (): operator (): cleaning up before exit...
+0.22.408.596 I srv           run: instance name=omni exited with status 0
+0.22.408.601 I srv  ensure_model: slot available, loading queued model name=vl
+0.22.408.695 I srv          load: spawning server instance with name=vl on port 56826
+0.22.408.718 I srv          load: spawning server instance with args:
+0.22.408.718 I srv          load:   C:\Users\owner\Projects\build-tinnin\bin\llama-server.exe
+0.22.408.719 I srv          load:   --host
+0.22.408.719 I srv          load:   127.0.0.1
+0.22.408.719 I srv          load:   --log-colors
+0.22.408.719 I srv          load:   off
+0.22.408.720 I srv          load:   --port
+0.22.408.720 I srv          load:   56826
+0.22.408.720 I srv          load:   --alias
+0.22.408.720 I srv          load:   vl
+0.22.408.721 I srv          load:   --ctx-size
+0.22.408.721 I srv          load:   8192
+0.22.408.721 I srv          load:   --model
+0.22.408.721 I srv          load:   C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf
+0.22.408.722 I srv          load:   --mmproj
+0.22.408.722 I srv          load:   C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf
+0.22.408.722 I srv          load:   --n-gpu-layers
+0.22.408.722 I srv          load:   99
+0.22.408.722 I srv          load:   --parallel
+0.22.408.723 I srv          load:   1
+0.22.408.723 I srv          load:   --reasoning
+0.22.408.723 I srv          load:   off
+[56826] 0.00.018.052 I srv  llama_server: initializing ...
+[56826] 0.00.018.064 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[56826] 0.00.018.276 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[56826] 0.00.033.978 I srv    load_model: loading model 'C:\Users\owner\Projects\tinnin\models\LFM3-VL-2B-Q4_K_M.gguf'
+[56826] 0.00.742.574 I cmn          init: llama threadpool init, n_threads = 16
+0.23.411.717 I srv  proxy_reques: proxying request to model vl on port 56826
+[56826] 0.00.909.304 I srv    load_model: loaded multimodal model, 'C:\Users\owner\Projects\tinnin\models\mmproj-LFM3-VL-2B-Q8_0.gguf'
+[56826] 0.00.921.782 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+[56826] 0.00.925.947 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[56826] 0.00.925.961 I srv  server_run_i: model loaded
+[56826] 0.00.925.964 I srv  server_on_li: listening on http://127.0.0.1:56826
+[56826] 0.00.926.137 I srv   operator (): child server monitoring thread started, waiting for EOF on stdin...
+[56826] 0.00.961.538 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[56826] 0.00.961.628 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.23.522.303 I srv  proxy_reques: proxying request to model text on port 56823
+[56826] 0.01.038.364 I slot print_timing: id  0 | task 0 | prompt eval time =      37.42 ms /    17 tokens (    2.20 ms per token,   454.27 tokens per second)
+[56826] 0.01.038.367 I slot print_timing: id  0 | task 0 |        eval time =      39.28 ms /    11 tokens (    3.93 ms per token,   254.56 tokens per second)
+[56826] 0.01.038.368 I slot print_timing: id  0 | task 0 |       total time =      76.71 ms /    28 tokens
+[56826] 0.01.038.368 I slot print_timing: id  0 | task 0 |    graphs reused =         10
+[56826] 0.01.038.369 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56826] 0.01.038.379 I slot      release: id  0 | task 0 | stop processing: n_tokens = 27, truncated = 0
+[56823] 0.02.258.059 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.708
+[56823] 0.02.258.197 I slot launch_slot_: id  0 | task 11 | processing task, is_child = 0
+[56823] 0.02.304.743 I slot print_timing: id  0 | task 11 | prompt eval time =      14.48 ms /    16 tokens (    0.91 ms per token,  1104.97 tokens per second)
+[56823] 0.02.304.746 I slot print_timing: id  0 | task 11 |        eval time =      32.04 ms /     8 tokens (    4.58 ms per token,   218.46 tokens per second)
+[56823] 0.02.304.747 I slot print_timing: id  0 | task 11 |       total time =      46.52 ms /    24 tokens
+[56823] 0.02.304.747 I slot print_timing: id  0 | task 11 |    graphs reused =         13
+[56823] 0.02.304.748 I slot print_timing: id  0 | task 11 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56823] 0.02.304.762 I slot      release: id  0 | task 11 | stop processing: n_tokens = 24, truncated = 0
+0.23.601.749 I srv  proxy_reques: proxying request to model vl on port 56826
+[56826] 0.01.150.459 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.630
+[56826] 0.01.150.548 I slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+0.23.695.280 I srv  proxy_reques: proxying request to model text on port 56823
+[56823] 0.02.415.508 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.708
+[56823] 0.02.415.593 I slot launch_slot_: id  0 | task 21 | processing task, is_child = 0
+[56826] 0.01.203.891 I slot print_timing: id  0 | task 14 | prompt eval time =      14.04 ms /    16 tokens (    0.88 ms per token,  1139.93 tokens per second)
+[56826] 0.01.203.894 I slot print_timing: id  0 | task 14 |        eval time =      39.29 ms /    11 tokens (    3.93 ms per token,   254.49 tokens per second)
+[56826] 0.01.203.894 I slot print_timing: id  0 | task 14 |       total time =      53.33 ms /    27 tokens
+[56826] 0.01.203.895 I slot print_timing: id  0 | task 14 |    graphs reused =         19
+[56826] 0.01.203.895 I slot print_timing: id  0 | task 14 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56826] 0.01.203.902 I slot      release: id  0 | task 14 | stop processing: n_tokens = 27, truncated = 0
+0.23.736.881 I srv  proxy_reques: proxying request to model vl on port 56826
+0.23.786.883 I srv  proxy_reques: proxying request to model text on port 56823
+[56823] 0.02.455.438 I slot print_timing: id  0 | task 21 | prompt eval time =      12.64 ms /    16 tokens (    0.79 ms per token,  1266.12 tokens per second)
+[56823] 0.02.455.441 I slot print_timing: id  0 | task 21 |        eval time =      27.20 ms /     8 tokens (    3.89 ms per token,   257.40 tokens per second)
+[56823] 0.02.455.442 I slot print_timing: id  0 | task 21 |       total time =      39.83 ms /    24 tokens
+[56823] 0.02.455.442 I slot print_timing: id  0 | task 21 |    graphs reused =         19
+[56823] 0.02.455.443 I slot print_timing: id  0 | task 21 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56823] 0.02.455.449 I slot      release: id  0 | task 21 | stop processing: n_tokens = 24, truncated = 0
+[56823] 0.02.506.981 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.708
+[56823] 0.02.507.065 I slot launch_slot_: id  0 | task 31 | processing task, is_child = 0
+[56826] 0.01.270.105 I slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 1.000 (> 0.100 thold), f_keep = 0.630
+[56826] 0.01.270.200 I slot launch_slot_: id  0 | task 27 | processing task, is_child = 0
+[56826] 0.01.318.587 I slot print_timing: id  0 | task 27 | prompt eval time =      11.26 ms /    16 tokens (    0.70 ms per token,  1421.21 tokens per second)
+[56826] 0.01.318.590 I slot print_timing: id  0 | task 27 |        eval time =      37.12 ms /    11 tokens (    3.71 ms per token,   269.41 tokens per second)
+[56826] 0.01.318.591 I slot print_timing: id  0 | task 27 |       total time =      48.38 ms /    27 tokens
+[56826] 0.01.318.591 I slot print_timing: id  0 | task 27 |    graphs reused =         28
+[56826] 0.01.318.592 I slot print_timing: id  0 | task 27 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56826] 0.01.318.599 I slot      release: id  0 | task 27 | stop processing: n_tokens = 27, truncated = 0
+0.23.836.408 I srv  proxy_reques: proxying request to model vl on port 56826
+[56823] 0.02.544.894 I slot print_timing: id  0 | task 31 | prompt eval time =      11.11 ms /    16 tokens (    0.69 ms per token,  1440.40 tokens per second)
+[56823] 0.02.544.897 I slot print_timing: id  0 | task 31 |        eval time =      26.71 ms /     8 tokens (    3.82 ms per token,   262.07 tokens per second)
+[56823] 0.02.544.898 I slot print_timing: id  0 | task 31 |       total time =      37.82 ms /    24 tokens
+[56823] 0.02.544.898 I slot print_timing: id  0 | task 31 |    graphs reused =         25
+[56823] 0.02.544.899 I slot print_timing: id  0 | task 31 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[56823] 0.02.544.906 I slot      release: id  0 | task 31 | stop processing: n_tokens = 24, truncated = 0

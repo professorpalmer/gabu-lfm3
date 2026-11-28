@@ -1,0 +1,66 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 3dc14b3..47114ea 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1597,14 +1597,14 @@ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+     it = iter(iterable)
+     for item in it:
+         if pred(item):
+-            yield buf
+-            if keep_separator:
+-                yield [item]
+             if maxsplit == 0:
+-                yield list(it)
+-                return
+-            buf = []
+-            maxsplit -= 1
++                buf.append(item)
++            else:
++                yield buf
++                if keep_separator:
++                    yield [item]
++                buf = []
++                maxsplit -= 1
+         else:
+             buf.append(item)
+     yield buf
+@@ -1813,9 +1813,13 @@ def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+     elif next_multiple:
+ 
+         def slice_generator():
+-            for first in iterator:
+-                yield (first,)
+-                yield islice(iterator_with_repeat, n)
++            while True:
++                batch = list(islice(iterator, n))
++                if not batch:
++                    return
++                if len(batch) < n:
++                    batch.extend(repeat(fillvalue, n - len(batch)))
++                yield batch
+ 
+         # While elements exist produce slices of size n
+         return chain.from_iterable(slice_generator())
+@@ -2540,12 +2544,16 @@ def mark_ends(iterable):
+     300
+     """
+     it = iter(iterable)
+-    for a in it:
+-        first = True
+-        for b in it:
+-            yield first, False, a
+-            a = b
+-        yield first, True, a
++    try:
++        a = next(it)
++    except StopIteration:
++        return
++    first = True
++    for b in it:
++        yield first, False, a
++        a = b
++        first = False
++    yield first, True, a
+ 
+ 
+ def locate(iterable, pred=bool, window_size=None):

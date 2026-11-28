@@ -1,0 +1,38 @@
+From 9dcc7abbcedae1e9c92619e5f0b89aaea5e8ff60 Mon Sep 17 00:00:00 2001
+From: Gabu <gabu@localhost>
+Date: Thu, 29 Oct 2026 10:11:51 -0400
+Subject: [PATCH 3/3] server: a warm-up lease + return at load when the VRAM
+ lease is on (the first lease of a process cost 0.65-0.72 s, later ones 0.16
+ s)
+
+---
+ tools/server/server-context.cpp | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index b9bbc6993..5af825253 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1375,6 +1375,19 @@ private:
+         model_aliases = params_base.model_alias;
+         model_tags    = params_base.model_tags;
+ 
++        // VRAM lease (GGML_CUDA_KV_TIER_LEASE=1): one lease + return now, with the cache empty: the first lease of a
++        // process costs ~0.5 s of one-time driver work on the pinned pages, which then does not land on a request
++        {
++            using lease_fn_t = int64_t (*)(int, size_t *);
++            ggml_backend_reg_t reg = ggml_backend_reg_by_name("CUDA");
++            auto * fn = reg ? (lease_fn_t) ggml_backend_reg_get_proc_address(reg, "ggml_backend_cuda_tier_lease") : nullptr;
++            const int64_t t0 = ggml_time_us();
++            if (fn && fn(1, nullptr) >= 0) {
++                fn(0, nullptr);
++                SRV_INF("kv tier: warm-up lease + return in %.1f ms\n", (ggml_time_us() - t0) / 1000.0);
++            }
++        }
++
+         // propagate new defaults back to caller
+         params = params_base;
+ 
+-- 
+2.55.0.windows.3
+

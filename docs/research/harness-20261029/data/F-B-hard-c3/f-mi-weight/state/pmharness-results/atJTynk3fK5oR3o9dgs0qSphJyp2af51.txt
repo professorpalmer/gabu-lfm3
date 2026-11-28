@@ -1,0 +1,358 @@
+(run_command atJTynk3fK5oR3o9dgs0qSphJyp2af51 completed with exit code 0)
+Trying:
+    seq = ['0', '1', '2']
+Expecting nothing
+ok
+Trying:
+    view = SequenceView(seq)
+Expecting nothing
+ok
+Trying:
+    view
+Expecting:
+    SequenceView(['0', '1', '2'])
+ok
+Trying:
+    seq.append('3')
+Expecting nothing
+ok
+Trying:
+    view
+Expecting:
+    SequenceView(['0', '1', '2', '3'])
+ok
+Trying:
+    view[1]
+Expecting:
+    '1'
+ok
+Trying:
+    view[1:-1]
+Expecting:
+    ['1', '2']
+ok
+Trying:
+    len(view)
+Expecting:
+    4
+ok
+Trying:
+    list(adjacent(lambda x: x == 3, range(6)))
+Expecting:
+    [(False, 0), (False, 1), (True, 2), (True, 3), (True, 4), (False, 5)]
+ok
+Trying:
+    list(adjacent(lambda x: x == 3, range(6), distance=2))
+Expecting:
+    [(False, 0), (True, 1), (True, 2), (True, 3), (True, 4), (True, 5)]
+ok
+Trying:
+    all_unique('ABCB')
+Expecting:
+    False
+ok
+Trying:
+    all_unique('ABCb')
+Expecting:
+    True
+ok
+Trying:
+    all_unique('ABCb', str.lower)
+Expecting:
+    False
+ok
+Trying:
+    obj = (1, 2, 3)
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))
+Expecting:
+    [1, 2, 3]
+ok
+Trying:
+    obj = 1
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))
+Expecting:
+    [1]
+ok
+Trying:
+    obj = None
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(None))
+Expecting:
+    []
+ok
+Trying:
+    obj = 'foo'
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))
+Expecting:
+    ['foo']
+ok
+Trying:
+    obj = {'a': 1}
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj))  # Iterate over the dict's keys
+Expecting:
+    ['a']
+ok
+Trying:
+    list(always_iterable(obj, base_type=dict))  # Treat dicts as a unit
+Expecting:
+    [{'a': 1}]
+ok
+Trying:
+    obj = 'foo'
+Expecting nothing
+ok
+Trying:
+    list(always_iterable(obj, base_type=None))
+Expecting:
+    ['f', 'o', 'o']
+ok
+Trying:
+    print(*always_reversible(x for x in range(3)))
+Expecting:
+    2 1 0
+ok
+Trying:
+    argmax('abcdefghabcd')
+Expecting:
+    7
+ok
+Trying:
+    argmax([0, 1, 2, 3, 3, 2, 1, 0])
+Expecting:
+    3
+ok
+Trying:
+    models =   ['svm', 'random forest', 'knn', 'naïve bayes']
+Expecting nothing
+ok
+Trying:
+    accuracy = [  68,        61,          84,       72      ]
+Expecting nothing
+ok
+Trying:
+    models[argmax(accuracy)]
+Expecting:
+    'knn'
+ok
+Trying:
+    max(accuracy)
+Expecting:
+    84
+ok
+Trying:
+    argmin('efghabcdijkl')
+Expecting:
+    4
+ok
+Trying:
+    argmin([3, 2, 1, 0, 4, 2, 1, 0])
+Expecting:
+    3
+ok
+Trying:
+    def cost(x):
+        "Days for a wound to heal given a subject's age."
+        return x**2 - 20*x + 150
+Expecting nothing
+ok
+Trying:
+    labels =  ['homer', 'marge', 'bart', 'lisa', 'maggie']
+Expecting nothing
+ok
+Trying:
+    ages =    [  35,      30,      10,      9,      1    ]
+Expecting nothing
+ok
+Trying:
+    labels[argmin(ages, key=cost)]
+Expecting:
+    'bart'
+ok
+Trying:
+    min(ages, key=cost)
+Expecting:
+    10
+ok
+Trying:
+    list(batched_by_weight([1, 2, 3, 4, 5], 5, weight=lambda x: x))
+Expecting:
+    [[1, 2], [3], [4], [5]]
+ok
+Trying:
+    list(batched_by_weight([1, 2, 9, 2, 3], 5, weight=lambda x: x))
+Expecting:
+    [[1, 2], [9], [2, 3]]
+ok
+Trying:
+    from itertools import count, islice
+Expecting nothing
+ok
+Trying:
+    list(islice(batched_by_weight(count(1), 1, weight=lambda x: x), 3))
+Expecting:
+    [[1], [2], [3]]
+ok
+Trying:
+    list(batched_by_weight([], 0))
+Expecting:
+    Traceback (most recent call last):
+    ...
+    ValueError: max_weight must be greater than zero
+ok
+Trying:
+    iterable = ['a1', 'b1', 'c1', 'a2', 'b2', 'c2', 'b3']
+Expecting nothing
+ok
+Trying:
+    s = bucket(iterable, key=lambda x: x[0])  # Bucket by 1st character
+Expecting nothing
+ok
+Trying:
+    sorted(list(s))  # Get the keys
+Expecting:
+    ['a', 'b', 'c']
+ok
+Trying:
+    a_iterable = s['a']
+Expecting nothing
+ok
+Trying:
+    next(a_iterable)
+Expecting:
+    'a1'
+ok
+Trying:
+    next(a_iterable)
+Expecting:
+    'a2'
+ok
+Trying:
+    list(s['b'])
+Expecting:
+    ['b1', 'b2', 'b3']
+ok
+Trying:
+    from itertools import count
+Expecting nothing
+ok
+Trying:
+    it = count(1, 2)  # Infinite sequence of odd numbers
+Expecting nothing
+ok
+Trying:
+    key = lambda x: x % 10  # Bucket by last digit
+Expecting nothing
+ok
+Trying:
+    validator = lambda x: x in {
+
+... (output truncated to head+tail of 57,807 chars) ...
+
+n more_itertools.more.distribute
+   7 tests in more_itertools.more.divide
+   2 tests in more_itertools.more.doublestarmap
+   2 tests in more_itertools.more.duplicates_everseen
+   2 tests in more_itertools.more.duplicates_justseen
+   3 tests in more_itertools.more.exactly_n
+   2 tests in more_itertools.more.extract
+   2 tests in more_itertools.more.filter_except
+   2 tests in more_itertools.more.filter_map
+   2 tests in more_itertools.more.first
+   1 tests in more_itertools.more.gray_product
+  11 tests in more_itertools.more.groupby_transform
+   6 tests in more_itertools.more.ichunked
+   4 tests in more_itertools.more.idft
+   2 tests in more_itertools.more.iequals
+   1 tests in more_itertools.more.ilen
+   1 tests in more_itertools.more.interleave
+   8 tests in more_itertools.more.interleave_evenly
+   1 tests in more_itertools.more.interleave_longest
+   1 tests in more_itertools.more.interleave_randomly
+   2 tests in more_itertools.more.intersperse
+   4 tests in more_itertools.more.is_sorted
+   7 tests in more_itertools.more.islice_extended
+   5 tests in more_itertools.more.iter_suppress
+   3 tests in more_itertools.more.iterate
+   3 tests in more_itertools.more.join_mappings
+   2 tests in more_itertools.more.last
+  14 tests in more_itertools.more.locate
+   1 tests in more_itertools.more.longest_common_prefix
+   3 tests in more_itertools.more.lstrip
+  14 tests in more_itertools.more.make_decorator
+   2 tests in more_itertools.more.map_except
+   5 tests in more_itertools.more.map_if
+  19 tests in more_itertools.more.map_reduce
+   5 tests in more_itertools.more.mark_ends
+   4 tests in more_itertools.more.minmax
+   1 tests in more_itertools.more.nth_combination_with_replacement
+   3 tests in more_itertools.more.nth_or_last
+   1 tests in more_itertools.more.nth_permutation
+   3 tests in more_itertools.more.nth_prime
+   2 tests in more_itertools.more.nth_product
+  18 tests in more_itertools.more.numeric_range
+   8 tests in more_itertools.more.one
+   4 tests in more_itertools.more.only
+   9 tests in more_itertools.more.outer_product
+   4 tests in more_itertools.more.padded
+   1 tests in more_itertools.more.partial_product
+   2 tests in more_itertools.more.partitions
+  17 tests in more_itertools.more.peekable
+   9 tests in more_itertools.more.peekable.prepend
+   1 tests in more_itertools.more.permutation_index
+   2 tests in more_itertools.more.product_index
+   1 tests in more_itertools.more.repeat_each
+   2 tests in more_itertools.more.repeat_last
+  13 tests in more_itertools.more.replace
+   7 tests in more_itertools.more.rlocate
+   3 tests in more_itertools.more.rstrip
+   4 tests in more_itertools.more.run_length
+   5 tests in more_itertools.more.sample
+  45 tests in more_itertools.more.seekable
+   7 tests in more_itertools.more.set_partitions
+  16 tests in more_itertools.more.side_effect
+   4 tests in more_itertools.more.sized_iterator
+   2 tests in more_itertools.more.sliced
+  10 tests in more_itertools.more.sort_together
+   3 tests in more_itertools.more.split_after
+   4 tests in more_itertools.more.split_at
+   3 tests in more_itertools.more.split_before
+   4 tests in more_itertools.more.split_into
+   2 tests in more_itertools.more.split_when
+  13 tests in more_itertools.more.spy
+   3 tests in more_itertools.more.stagger
+  11 tests in more_itertools.more.strictly_n
+   3 tests in more_itertools.more.strip
+   3 tests in more_itertools.more.subfactorial
+   2 tests in more_itertools.more.substrings
+   1 tests in more_itertools.more.substrings_indexes
+   1 tests in more_itertools.more.takewhile_inclusive
+   5 tests in more_itertools.more.time_limited
+   5 tests in more_itertools.more.unique_in_window
+   2 tests in more_itertools.more.unique_to_each
+   4 tests in more_itertools.more.unzip
+   4 tests in more_itertools.more.value_chain
+   8 tests in more_itertools.more.windowed
+   3 tests in more_itertools.more.windowed_complete
+   5 tests in more_itertools.more.zip_broadcast
+   2 tests in more_itertools.more.zip_offset
+585 tests in 211 items.
+585 passed and 0 failed.
+Test passed.
+SUMMARY attempted: 585 failed: 0
+ALL DOCTESTS PASSED
+
+[cwd: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\F-B-hard-c3\f-mi-weight\repo]

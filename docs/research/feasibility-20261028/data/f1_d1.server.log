@@ -1,0 +1,15 @@
+0.00.017.973 I srv  llama_server: initializing ...
+0.00.017.985 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.018.212 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.025.563 I srv    load_model: loading model 'C:/Users/owner/Projects/tinnin/models\d1-2B-Q4_K_M.gguf'
+0.00.737.473 I cmn          init: llama threadpool init, n_threads = 16
+0.00.779.688 I srv          init: decision model type: lfm3-d1
+0.00.779.698 W srv    load_model: cap image_max_tokens (original=4096) to 256 (n_ubatch = 512) because the model processes the prompt in one ubatch
+0.00.779.698 W srv    load_model: increase n_ubatch (-ub) to increase vision token budget
+0.00.889.836 I srv    load_model: loaded multimodal model, 'C:/Users/owner/Projects/tinnin/models\mmproj-d1-2B-Q8_0.gguf'
+0.00.889.868 W srv    load_model: speculative decoding not supported by this context
+0.00.889.881 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.00.889.955 I srv    load_model: decision model: prompt cache disabled by default, use `--cache-ram N` to enable it
+0.00.894.051 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.00.894.069 I srv  server_run_i: model loaded
+0.00.894.072 I srv  server_on_li: listening on http://127.0.0.1:8898

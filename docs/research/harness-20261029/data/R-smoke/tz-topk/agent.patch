@@ -1,0 +1,20 @@
+diff --git a/pip_out.txt b/pip_out.txt
+new file mode 100644
+index 0000000..00dd0cd
+--- /dev/null
++++ b/pip_out.txt
+@@ -0,0 +1 @@
++C:\Users\owner\Projects\tinnin\data\mtasks\venv\Scripts\python.exe: No module named pip
+diff --git a/toolz/itertoolz.py b/toolz/itertoolz.py
+index 847c78d..05c36cc 100644
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -984,7 +984,7 @@ def topk(k, seq, key=None):
+     """
+     if key is not None and not callable(key):
+         key = getter(key)
+-    return tuple(heapq.nsmallest(k, seq, key=key))
++    return tuple(heapq.nlargest(k, seq, key=key))
+ 
+ 
+ def peek(seq):

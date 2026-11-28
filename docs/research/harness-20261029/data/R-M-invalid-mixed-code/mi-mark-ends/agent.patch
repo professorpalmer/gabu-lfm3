@@ -1,0 +1,24 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 5d7fc9b..e1df8f7 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2540,12 +2540,16 @@ def mark_ends(iterable):
+     300
+     """
+     it = iter(iterable)
++    try:
++        first = next(it)
++    except StopIteration:
++        return
++    yield True, False, first
+     for a in it:
+-        first = True
+         for b in it:
+-            yield first, False, a
++            yield False, False, a
+             a = b
+-        yield first, True, a
++        yield False, True, a
+ 
+ 
+ def locate(iterable, pred=bool, window_size=None):

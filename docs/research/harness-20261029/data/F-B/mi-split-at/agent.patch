@@ -1,0 +1,33 @@
+diff --git a/_tmp_probe.py b/_tmp_probe.py
+new file mode 100644
+index 0000000..c73e8e3
+--- /dev/null
++++ b/_tmp_probe.py
+@@ -0,0 +1,5 @@
++import more_itertools as mi
++print('module file:', mi.__file__)
++r = list(mi.split_at(range(10), lambda n: n % 3 == 0, maxsplit=2, keep_separator=True))
++print('result:', r)
++print('expected: [[1, 2], [3], [4, 5], [6], [7, 8, 9, 10]]')
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 36c8c59..b06d9e8 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -1600,11 +1600,13 @@ def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+             yield buf
+             if keep_separator:
+                 yield [item]
+-            if maxsplit == 0:
+-                yield list(it)
+-                return
++            if maxsplit == 1:
++                # Last allowed split: everything else is the final chunk.
++                buf = list(it)
++                break
++            if maxsplit > 0:
++                maxsplit -= 1
+             buf = []
+-            maxsplit -= 1
+         else:
+             buf.append(item)
+     yield buf

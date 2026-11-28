@@ -1,0 +1,324 @@
+(run_command z57lFqTCvpVAF7HGdrQUMxb3V6o3ORiN completed with exit code 0)
+more_itertools\more.py:6:from collections import Counter, defaultdict, deque
+more_itertools\more.py:194:    def dl_split(x: float):
+more_itertools\more.py:201:    def dl_mul(x, y):
+more_itertools\more.py:211:    def _fsumprod(p, q):
+more_itertools\more.py:215:def chunked(iterable, n, strict=False):
+more_itertools\more.py:221:    By the default, the last yielded list will have fewer than *n* elements
+more_itertools\more.py:242:        def ret():
+more_itertools\more.py:253:def first(iterable, default=_marker):
+more_itertools\more.py:254:    """Return the first item of *iterable*, or *default* if *iterable* is
+more_itertools\more.py:259:        >>> first([], 'some default')
+more_itertools\more.py:260:        'some default'
+more_itertools\more.py:262:    If *default* is not provided and there are no items in the iterable,
+more_itertools\more.py:267:    ``next(iter(iterable), default)``.
+more_itertools\more.py:272:    if default is _marker:
+more_itertools\more.py:275:            'and no default value was provided.'
+more_itertools\more.py:277:    return default
+more_itertools\more.py:280:def last(iterable, default=_marker):
+more_itertools\more.py:281:    """Return the last item of *iterable*, or *default* if *iterable* is
+more_itertools\more.py:286:        >>> last([], 'some default')
+more_itertools\more.py:287:        'some default'
+more_itertools\more.py:289:    If *default* is not provided and there are no items in the iterable,
+more_itertools\more.py:297:        if default is _marker:
+more_itertools\more.py:300:                'and no default value was provided.'
+more_itertools\more.py:302:        return default
+more_itertools\more.py:305:def nth_or_last(iterable, n, default=_marker):
+more_itertools\more.py:307:    or *default* if *iterable* is empty.
+more_itertools\more.py:313:        >>> nth_or_last([], 0, 'some default')
+more_itertools\more.py:314:        'some default'
+more_itertools\more.py:316:    If *default* is not provided and there are no items in the iterable,
+more_itertools\more.py:319:    return last(islice(iterable, n + 1), default=default)
+more_itertools\more.py:334:    Pass :meth:`peek` a default value to return that instead of raising
+more_itertools\more.py:381:    def __init__(self, iterable):
+more_itertools\more.py:385:    def __iter__(self):
+more_itertools\more.py:388:    def __bool__(self):
+more_itertools\more.py:395:    def peek(self, default=_marker):
+more_itertools\more.py:398:        Return ``default`` if there are no items left. If ``default`` is not
+more_itertools\more.py:406:                if default is _marker:
+more_itertools\more.py:408:                return default
+more_itertools\more.py:411:    def prepend(self, *items):
+more_itertools\more.py:444:    def __next__(self):
+more_itertools\more.py:450:    def _get_slice(self, index):
+more_itertools\more.py:476:    def __getitem__(self, index):
+more_itertools\more.py:489:def consumer(func):
+more_itertools\more.py:495:        ... def tally():
+more_itertools\more.py:513:    def wrapper(*args, **kwargs):
+more_itertools\more.py:521:def ilen(iterable):
+more_itertools\more.py:531:        def ilen(iterable):
+more_itertools\more.py:546:def iterate(func, start):
+more_itertools\more.py:566:def with_iter(context_manager):
+more_itertools\more.py:600:    def __init__(self, iterable, length):
+more_itertools\more.py:604:    def __next__(self):
+more_itertools\more.py:607:    def __iter__(self):
+more_itertools\more.py:610:    def __len__(self):
+more_itertools\more.py:614:def one(iterable, too_short=None, too_long=None):
+more_itertools\more.py:673:def raise_(exception, *args):
+more_itertools\more.py:677:def strictly_n(iterable, n, too_short=None, too_long=None):
+more_itertools\more.py:691:    By default, *too_short* and *too_long* are functions that raise
+more_itertools\more.py:708:        >>> def too_short(item_count):
+more_itertools\more.py:716:        >>> def too_long(item_count):
+more_itertools\more.py:718:        >>> it = strictly_n('abcdef', 4, too_long=too_long)
+more_itertools\more.py:752:def distinct_permutations(iterable, r=None):
+more_itertools\more.py:800:    def _full(A):
+more_itertools\more.py:824:    def _partial(A, r):
+more_itertools\more.py:871:        indices_dict = defaultdict(list)
+more_itertools\more.py:881:        def permuted_items(permuted_indices):
+more_itertools\more.py:905:def derangements(iterable, r=None):
+more_itertools\more.py:968:def intersperse(e, iterable, n=1):
+more_itertools\more.py:994:def unique_to_each(*iterables):
+more_itertools\more.py:1027:def windowed(seq, n, fillvalue=None, step=1):
+more_itertools\more.py:1082:def substrings(iterable):
+more_itertools\more.py:1104:def substrings_indexes(seq, reverse=False):
+more_itertools\more.py:1157:    By default, attempting to select a bucket to which no items belong  will
+more_itertools\more.py:1181:    def __init__(self, iterable, key, validator=None):
+more_itertools\more.py:1184:        self._cache = defaultdict(deque)
+more_itertools\more.py:1190:    def __contains__(self, value):
+more_itertools\more.py:1203:    def _get_values(self, value):
+more_itertools\more.py:1231:    def __iter__(self):
+more_itertools\more.py:1239:    def __getitem__(self, value):
+more_itertools\more.py:1246:def spy(iterable, n=1):
+more_itertools\more.py:1252:    There is one item in the list by default:
+more_itertools\more.py:1254:        >>> iterable = 'abcdefg'
+more_itertools\more.py:1263:        >>> (head,), iterable = spy('abcdefg')
+more_itertools\more.py:1266:        >>> (first, second), iterable = spy('abcdefg', 2)
+more_itertools\more.py:1287:def interleave(*iterables):
+more_itertools\more.py:1301:def interleave_longest(*iterables):
+more_itertools\more.py:1319:def interleave_evenly(iterables, lengths=None):
+more_itertools\more.py:1388:def interleave_randomly(*iterables):
+more_itertools\more.py:1411:def collapse(iterable, base_type=None, levels=None):
+more_itertools\more.py:1471:def side_effect(func, iterable, chunk_size=None, before=None, after=None):
+more_itertools\more.py:1532:def sliced(seq, n, strict=False):
+more_itertools\more.py:1538:    By the default, the last yielded slice will have fewer than *n* elements
+more_itertools\more.py:1558:        def ret():
+more_itertools\more.py:1569:def split_at(iterable, pred, maxsplit=-1, keep_separator=False):
+more_itertools\more.py:1585:    By default, the delimiting items are not included in the output.
+more_itertools\more.py:1613:def split_before(iterable, pred, maxsplit=-1):
+more_itertools\more.py:1650:def split_after(iterable, pred, maxsplit=-1):
+more_itertools\more.py:1690:def split_when(iterable, pred, maxsplit=-1):
+more_itertools\more.py:1737:def split_into(iterable, sizes):
+more_itertools\more.py:1782:def padded(iterable, fillvalue=None, n=None, next_multiple=False):
+more_itertools\more.py:1789:    If *next_multiple* is ``True``, *fillvalue* will be emitted until the
+more_itertools\more.py:1792:        >>> list(padded([1, 2, 3, 4], n=3, next_multiple=True))
+more_itertools\more.py:1795:    If *n* is ``None``, *fillvalue* will be emitted indefinitely.
+more_itertools\more.py:1813:    elif next_multiple:
+more_itertools\more.py:1815:        def slice_generator():
+more_itertools\more.py:1827:def repeat_each(iterable, n=2):
+more_itertools\more.py:1836:def repeat_last(iterable, default=None):
+more_itertools\more.py:1842:    If the iterable is empty, yield *default* forever::
+more_itertools\more.py:1851:    final = default if item is _marker else item
+more_itertools\more.py:1855:def distribute(n, iterable):
+more_itertools\more.py:1892:def stagger(iterable, offsets=(-1, 0, 1), longest=False, fillvalue=None):
+more_itertools\more.py:1902:    By default, the sequence will end when the final element of a tuple is the
+more_itertools\more.py:1909:    By default, ``None`` will be used to replace offsets beyond the end of the
+more_itertools\more.py:1920:def zip_offset(*iterables, offsets, longest=False, fillvalue=None):
+more_itertools\more.py:1924:        >>> list(zip_offset('0123', 'abcdef', offsets=(0, 1)))
+more_itertools\more.py:1930:    By default, the sequence will end when the shortest iterable is exhausted.
+more_itertools\more.py:1934:        >>> list(zip_offset('0123', 'abcdef', offsets=(0, 1), longest=True))
+more_itertools\more.py:1937:    By default, ``None`` will be used to replace offsets beyond the end of the
+more_itertools\more.py:1959:def sort_together(
+more_itertools\more.py:1970:    By default, all iterables are sorted using the ``0``-th iterable::
+more_itertools\more.py:1990:        >>> def area(length, width):
+more_itertools\more.py:2032:def unzip(iterable):
+more_itertools\more.py:2073:def divide(n, iterable):
+more_itertools\more.py:2124:def always_iterable(obj, base_type=(str, bytes)):
+more_itertools\more.py:2143:    By default, binary and text strings are not considered iterable::
+more_itertools\more.py:2177:def adjacent(predicate, iterable, distance=1):
+more_itertools\more.py:2216:def groupby_transform(iterable, keyfunc=None, valuefunc=None, reducefunc=None):
+more_itertools\more.py:2232:    Each optional argument defaults to an identity function if not specified.
+more_itertools\more.py:2241:        >>> values = 'abcdefghi'
+more_itertools\more.py:2270:    With only *stop* specified, *start* defaults to ``0`` and *step*
+more_itertools\more.py:2271:    defaults to ``1``. The output items will match the type of *stop*:
+more_itertools\more.py:2276:    With only *start* and *stop* specified, *step* defaults to ``1``, typed
+more_itertools\more.py:2321:    def __init__(self, *args):
+more_itertools\more.py:2346:    def __bool__(self):
+more_itertools\more.py:2352:    def __contains__(self, elem):
+more_itertools\more.py:2359:    def __eq__(self, other):
+more_itertools\more.py:2384:    def __getitem__(self, key):
+more_itertools\more.py:2400:    def __hash__(self):
+more_itertools\more.py:2411:    def __iter__(self):
+more_itertools\more.py:2418:    def __len__(self):
+more_itertools\more.py:2422:    def _len(self):
+more_itertools\more.py:2447:    def _before_stop(self, i):
+more_itertools\more.py:2451:    def __reduce__(self):
+more_itertools\more.py:2454:    def __repr__(self):
+more_itertools\more.py:2461:    def __reversed__(self):
+more_itertools\more.py:2467:    def count(self, value):
+more_itertools\more.py:2470:    def index(self, value):
+more_itertools\more.py:2482:    def _index_near(self, i, value):
+more_itertools\more.py:2497:    def _get_by_index(self, i):
+more_itertools\more.py:2505:def count_cycle(iterable, n=None):
+more_itertools\more.py:2508:    process repeats indefinitely.
+more_itertools\more.py:2522:def mark_ends(iterable):
+more_itertools\more.py:2551:def locate(iterable, pred=bool, window_size=None):
+more_itertools\more.py:2555:    *pred* defaults to :func:`bool`, which will select truthy items:
+more_itertools\more.py:2604:def longest_common_prefix(iterables):
+more_itertools\more.py:2614:def lstrip(iterable, pred):
+more_itertools\more.py:2632:def rstrip(iterable, pred):
+more_itertools\more.py:2658:def strip(iterable, pred):
+more_itertools\more.py:2679:        >>> iterator = iter('abcdefgh')
+more_itertools\more.py:2701:    def __init__(self, iterable, *args):
+more_itertools\more.py:2708:    def __iter__(self):
+more_itertools\more.py:2711:    def __next__(self):
+more_itertools\more.py:2714:    def __getitem__(self, key):
+more_itertools\more.py:2721:def _islice_helper(it, s):
+more_itertools\more.py:2832:def always_reversible(iterable):
+more_itertools\more.py:2850:def consecutive_groups(iterable, ordering=None):
+more_itertools\more.py:2855:    By default, the ordering function is the identity function. This is
+more_itertools\more.py:2900:def difference(iterable, func=sub, *, initial=None):
+more_itertools\more.py:2901:    """This function is the inverse of :func:`itertools.accumulate`. By default
+more_itertools\more.py:2910:    *func* defaults to :func:`operator.sub`, but other functions can be
+more_itertools\more.py:2972:    def __init__(self, target):
+more_itertools\more.py:2977:    def __getitem__(self, index):
+more_itertools\more.py:2980:    def __len__(self):
+more_itertools\more.py:2983:    def __repr__(self):
+more_itertools\more.py:3042:        >>> it.peek(default='empty')
+more_itertools\more.py:3080:    By default, the cache grows as the source iterable progresses, so beware of
+more_itertools\more.py:3098:    def __init__(self, iterable, maxlen=None):
+more_itertools\more.py:3109:    def __iter__(self):
+more_itertools\more.py:3112:    def __next__(self):
+more_itertools\more.py:3126:    def __bool__(self):
+more_itertools\more.py:3133:    def peek(self, default=_marker):
+more_itertools\more.py:3135:            return self._source.peek(default)
+more_itertools\more.py:3139:            if default is _marker:
+more_itertools\more.py:3141:            return default
+more_itertools\more.py:3147:    def elements(self):
+more_itertools\more.py:3150:    def seek(self, index):
+more_itertools\more.py:3156:    def relative_seek(self, count):
+more_itertools\more.py:3162:    def __getitem__(self, index):
+more_itertools\more.py:3187:    def encode(iterable):
+more_itertools\more.py:3191:    def decode(iterable):
+more_itertools\more.py:3195:def exactly_n(iterable, n, predicate=bool):
+more_itertools\more.py:3226:def circular_shifts(iterable, steps=1):
+more_itertools\more.py:3256:def make_decorator(wrapping_func, result_index=0):
+more_itertools\more.py:3262:    definition. This can augment what the function returns without changing the
+more_itertools\more.py:3270:        ... def iter_range(n):
+more_itertools\more.py:3280:        ... def boolean_test():
+more_itertools\more.py:3292:        ... def str_range(*args):
+more_itertools\more.py:3307:    def decorator(*wrapping_args, **wrapping_kwargs):
+more_itertools\more.py:3308:        def outer_wrapper(f):
+more_itertools\more.py:3309:            def inner_wrapper(*args, **kwargs):
+more_itertools\more.py:3322:def map_reduce(iterable, keyfunc, valuefunc=None, reducefunc=None):
+more_itertools\more.py:3324:    defined by *keyfunc*, transforms them with *valuefunc*, and
+more_itertools\more.py:3327:    *valuefunc* defaults to the identity function if it is unspecified.
+more_itertools\more.py:3368:    The returned object is a :obj:`collections.defaultdict` with the
+more_itertools\more.py:3369:    ``default_factory`` set to ``None``, such that it behaves like a normal
+more_itertools\more.py:3381:    ret = defaultdict(list)
+more_itertools\more.py:3398:    ret.default_factory = None
+more_itertools\more.py:3402:def rlocate(iterable, pred=bool, window_size=None):
+more_itertools\more.py:3406:    *pred* defaults to :func:`bool`, which will select truthy items:
+more_itertools\more.py:3445:def replace(iterable, pred, substitutes, count=None, window_size=1):
+more_itertools\more.py:3513:def partitions(iterable):
+more_itertools\more.py:3533:def set_partitions(iterable, k=None, min_size=None, max_size=None):
+more_itertools\more.py:3587:    def set_partitions_helper(L, k):
+more_itertools\more.py:3621:    >>> def generator():
+more_itertools\more.py:3641:    def __init__(self, limit_seconds, iterable):
+more_itertools\more.py:3649:    def __iter__(self):
+more_itertools\more.py:3652:    def __next__(self):
+more_itertools\more.py:3664:def only(iterable, default=None, too_long=None):
+more_itertools\more.py:3666:    If it has zero items, return *default*.
+more_itertools\more.py:3668:    which is ``ValueError`` by default.
+more_itertools\more.py:3670:    >>> only([], default='missing')
+more_itertools\more.py:3699:    return default
+more_itertools\more.py:3702:def ichunked(iterable, n):
+more_itertools\more.py:3736:def iequals(*iterables):
+more_itertools\more.py:3759:def distinct_combinations(iterable, r):
+more_itertools\more.py:3799:def filter_except(validator, iterable, *exceptions):
+more_itertools\more.py:3823:def map_except(function, iterable, *exceptions):
+more_itertools\more.py:3844:def map_if(iterable, pred, func, func_else=None):
+more_itertools\more.py:3850:    one argument. By default, *func_else* is the identity function.
+more_itertools\more.py:3872:def _sample_unweighted(iterator, k, strict):
+more_itertools\more.py:3892:def _sample_weighted(iterator, k, weights, strict):
+more_itertools\more.py:3931:def _sample_counted(population, k, counts, strict):
+more_itertools\more.py:3935:    def feed(i):
+more_itertools\more.py:3966:def sample(iterable, k, weights=None, *, counts=None, strict=False):
+more_itertools\more.py:4003:    By default, the `Algorithm L <https://w.wiki/ANrM>`__ reservoir sampling
+more_itertools\more.py:4022:          >> sample(set('abcdefghijklmnopqrstuvwxyz'), 10)
+more_itertools\more.py:4049:def is_sorted(iterable, key=None, reverse=False, strict=False):
+more_itertools\more.py:4094:    >>> def func(callback=None):
+more_itertools\more.py:4139:    def __init__(self, func, callback_kwd='callback', wait_seconds=0.1):
+more_itertools\more.py:4151:    def __enter__(self):
+more_itertools\more.py:4154:    def __exit__(self, exc_type, exc_value, traceback):
+more_itertools\more.py:4158:    def __iter__(self):
+more_itertools\more.py:4161:    def __next__(self):
+more_itertools\more.py:4165:    def done(self):
+more_itertools\more.py:4171:    def result(self):
+more_itertools\more.py:4180:    def _reader(self):
+more_itertools\more.py:4183:        def callback(*args, **kwargs):
+more_itertools\more.py:4218:def windowed_complete(iterable, n):
+more_itertools\more.py:4258:def all_unique(iterable, key=None):
+more_itertools\more.py:4293:def nth_product(index, *iterables, repeat=1):
+more_itertools\more.py:4329:def nth_permutation(iterable, r, index):
+more_itertools\more.py:4365:def nth_combination_with_replacement(iterable, r, index):
+more_itertools\more.py:4408:def value_chain(*args):
+more_itertools\more.py:4445:def product_index(element, *iterables, repeat=1):
+more_itertools\more.py:4475:def combination_index(element, iterable):
+more_itertools\more.py:4482:        >>> combination_index('adf', 'abcdefg')
+more_itertools\more.py:4506:    n, _ = last(pool, default=(n, None))
+more_itertools\more.py:4517:def combination_with_replacement_index(element, iterable):
+more_itertools\more.py:4526:        >>> combination_with_replacement_index('adf', 'abcdefg')
+more_itertools\more.py:4560:def permutation_index(element, iterable):
+more_itertools\more.py:4602:    def __init__(self, iterable):
+more_itertools\more.py:4606:    def __iter__(self):
+more_itertools\more.py:4609:    def __next__(self):
+more_itertools\more.py:4616:def chunked_even(iterable, n):
+more_itertools\more.py:4666:def zip_broadcast(*objects, scalar_types=(str, bytes), strict=False):
+more_itertools\more.py:4677:    scalar. It is set to ``(str, bytes)`` by default. Set it to ``None`` to
+more_itertools\more.py:4688:    def get_iterator(obj):
+more_itertools\more.py:4720:def unique_in_window(iterable, n, key=None):
+more_itertools\more.py:4767:def duplicates_everseen(iterable, key=None):
+more_itertools\more.py:4802:def duplicates_justseen(iterable, key=None):
+more_itertools\more.py:4816:def classify_unique(iterable, key=None):
+more_itertools\more.py:4858:def minmax(iterable_or_value, *others, key=None, default=_marker):
+more_itertools\more.py:4874:    If a *default* value is provided, it will be returned if there are no
+more_itertools\more.py:4877:        >>> minmax([], default=(0, 0))
+more_itertools\more.py:4900:        if default is _marker:
+more_itertools\more.py:4903:                'Provide a `default` value to suppress this error.'
+more_itertools\more.py:4905:        return default
+more_itertools\more.py:4943:def constrained_batches(
+more_itertools\more.py:4995:def gray_product(*iterables, repeat=1):
+more_itertools\more.py:5041:def partial_product(*iterables, repeat=1):
+more_itertools\more.py:5071:def takewhile_inclusive(predicate, iterable):
+more_itertools\more.py:5085:def outer_product(func, xs, ys, *args, **kwargs):
+more_itertools\more.py:5119:def iter_suppress(iterable, *exceptions):
+more_itertools\more.py:5125:    >>> def breaks_at_five(x):
+more_itertools\more.py:5142:def filter_map(func, iterable):
+more_itertools\more.py:5156:def powerset_of_sets(iterable, *, baseset=set):
+more_itertools\more.py:5177:def join_mappings(**field_to_map):
+more_itertools\more.py:5186:    ret = defaultdict(dict)
+more_itertools\more.py:5195:def _complex_sumprod(v1, v2):
+more_itertools\more.py:5209:def dft(xarr):
+more_itertools\more.py:5233:def idft(Xarr):
+more_itertools\more.py:5257:def doublestarmap(func, iterable):
+more_itertools\more.py:5275:def _nth_prime_bounds(n):
+more_itertools\more.py:5294:def nth_prime(n, *, approximate=False):
+more_itertools\more.py:5320:def argmin(iterable, *, key=None):
+more_itertools\more.py:5332:        >>> def cost(x):
+more_itertools\more.py:5353:def argmax(iterable, *, key=None):
+more_itertools\more.py:5357:        >>> argmax('abcdefghabcd')
+more_itertools\more.py:5381:def _extract_monotonic(iterator, indices):
+more_itertools\more.py:5398:def _extract_buffered(iterator, index_and_position):
+more_itertools\more.py:5420:def extract(iterable, indices, *, monotonic=False):
+more_itertools\more.py:5425:        >>> data = 'abcdefghijklmnopqrstuvwxyz'
+more_itertools\more.py:5462:    def __init__(self, iterable):
+more_itertools\more.py:5466:    def __iter__(self):
+more_itertools\more.py:5469:    def __next__(self):
+more_itertools\more.py:5473:    def send(self, value, /):
+more_itertools\more.py:5481:    def throw(self, *args):
+more_itertools\more.py:5489:    def close(self):
+more_itertools\more.py:5498:def synchronized(func):
+more_itertools\more.py:5509:    Can also be used as a decorator for generator functions definitions
+more_itertools\more.py:5513:        def enumerate_and_timestamp(iterable):
+more_itertools\more.py:5520:    def inner(*args, **kwargs):
+more_itertools\more.py:5527:def concurrent_tee(iterable, n=2):
+more_itertools\more.py:5553:    def __init__(self, iterable):
+more_itertools\more.py:5563:    def __iter__(self):
+more_itertools\more.py:5566:    def __next__(self):
+more_itertools\more.py:5577:def subfactorial(n):
+more_itertools\more.py:5603:def _full_period_lcg(n):
+more_itertools\more.py:5627:def _random_ordered_indices(n):
+more_itertools\more.py:5638:def random_ordered_range(*args):
+FINDSTR: /C ignored
+FINDSTR: Cannot open more_itertools\misc.py
+
+[cwd: C:\Users\owner\Projects\tinnin\docs\research\harness-20261029\data\F-M-hard-c3\h-mi-red\repo]

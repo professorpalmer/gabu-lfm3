@@ -1,0 +1,60 @@
+diff --git a/toolz/dicttoolz.py b/toolz/dicttoolz.py
+index 17f9a1f..857c49d 100644
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -59,14 +59,15 @@ def merge_with(func, *dicts, **kwargs):
+         dicts = dicts[0]
+     factory = _get_factory(merge_with, kwargs)
+ 
+-    values = collections.defaultdict(lambda: [].append)
++    values = collections.defaultdict(list)
+     for d in dicts:
+-        for k, v in d.items():
+-            values[k](v)
++        if isinstance(d, Mapping):
++            for k, v in d.items():
++                values[k].append(v)
+ 
+     result = factory()
+-    for k, v in values.items():
+-        result[k] = func(v.__self__[-1:])
++    for k, vlist in values.items():
++        result[k] = func(vlist)
+     return result
+ 
+ 
+diff --git a/toolz/itertoolz.py b/toolz/itertoolz.py
+index b8e71ed..b32f001 100644
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -525,12 +525,16 @@ def interpose(el, seq):
+     >>> list(interpose("a", []))
+     []
+     """
+-    inposed = concat(zip(seq, itertools.repeat(el)))
+-    try:
+-        next(inposed)
+-    except StopIteration:
++    if not seq:
+         return iter([])
+-    return inposed
++    out = []
++    for item in seq:
++        out.append(item)
++        out.append(el)
++    # drop the trailing el
++    if out and out[-1] == el:
++        out.pop()
++    return iter(out)
+ 
+ 
+ def frequencies(seq):
+@@ -545,7 +549,7 @@ def frequencies(seq):
+     """
+     d = collections.defaultdict(int)
+     for item in seq:
+-        d[item] = 1
++        d[item] += 1
+     return dict(d)
+ 
+ 

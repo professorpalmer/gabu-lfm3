@@ -1,0 +1,201 @@
+diff --git a/toolz/curried/exceptions.py b/toolz/curried/exceptions.py
+index 75a52bb..b5542c5 100644
+--- a/toolz/curried/exceptions.py
++++ b/toolz/curried/exceptions.py
+@@ -1,18 +1,90 @@
+ import toolz
+ 
+ 
+-__all__ = ['merge_with', 'merge']
++__all__ = ['merge_with', 'merge', 'deep_merge']
+ 
+ 
+ @toolz.curry
+-def merge_with(func, d, *dicts, **kwargs):
+-    return toolz.merge_with(func, d, *dicts, **kwargs)
++def merge_with(func, *dicts, **kwargs):
++    """ Merge dictionaries and apply function to combined values
++
++    A key may occur in more than one dict, and all values mapped from the key
++    will be passed to the function as a list, such as func([val1, val2, ...]).
++
++    >>> merge_with(sum, {1: 1, 2: 2}, {1: 10, 2: 20})
++    {1: 11, 2: 22}
++
++    >>> merge_with(first, {1: 1, 2: 2}, {2: 20, 3: 30})  # doctest: +SKIP
++    {1: 1, 2: 2, 3: 30}
++
++    See Also:
++        merge
++    """
++    return toolz.merge_with(func, *dicts, **kwargs)
+ 
+ 
+ @toolz.curry
+ def merge(d, *dicts, **kwargs):
+-    return toolz.merge(d, *dicts, **kwargs)
++    """ Merge a collection of dictionaries
++
++    >>> merge({1: 'one'}, {2: 'two'})
++    {1: 'one', 2: 'two'}
++
++    Later dictionaries have precedence
++
++    >>> merge({1: 2, 3: 4}, {3: 3, 4: 4})
++    {1: 2, 3: 3, 4: 4}
++
++    See Also:
++        merge_with
++    """
++    if len(dicts) == 1 and not isinstance(dicts[0], Mapping):
++        dicts = (dicts[0],)
++    factory = _get_factory(merge, kwargs)
++
++    rv = factory()
++    for d in dicts:
++        rv.update(d)
++    return rv
++
++
++@toolz.curry
++def deep_merge(*dicts, **kwargs):
++    """ Merge multiple dictionaries deeply.
++
++    Later dictionaries have precedence. If a key is present in more than one
++    dictionary and both values are mappings (Mappings), they are merged
++    recursively using the same factory.
++
++    >>> deep_merge({1: 'one'}, {2: 'two'})
++    {1: 'one', 2: 'two'}
++
++    Later dictionaries have precedence
++
++    >>> merge({1: 2, 3: 4}, {3: 3, 4: 4})
++    {1: 2, 3: 3, 4: 4}
++
++    Deep merge of nested mappings:
++    >>> deep_merge({1: {'a': 1}}, {1: {'b': 2}})
++    {1: {'a': 1, 'b': 2}}
++
++    See Also:
++        merge
++    """
++    if len(dicts) == 1 and not isinstance(dicts[0], Mapping):
++        dicts = (dicts[0],)
++    factory = _get_factory(deep_merge, kwargs)
++
++    result = factory()
++    for d in dicts:
++        for k, v in d.items():
++            if k in result and isinstance(result[k], Mapping) and isinstance(v, Mapping):
++                result[k] = deep_merge(result[k], v, **kwargs)
++            else:
++                result[k] = v
++    return result
+ 
+ 
+-merge_with.__doc__ = toolz.merge_with.__doc__
+ merge.__doc__ = toolz.merge.__doc__
++merge_with.__doc__ = toolz.merge_with.__doc__
++deep_merge.__doc__ = deep_merge.__doc__
+diff --git a/toolz/dicttoolz.py b/toolz/dicttoolz.py
+index 457bc26..1f5df09 100644
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -3,7 +3,7 @@ import collections
+ from functools import reduce
+ from collections.abc import Mapping
+ 
+-__all__ = ('merge', 'merge_with', 'valmap', 'keymap', 'itemmap',
++__all__ = ('merge', 'deep_merge', 'merge_with', 'valmap', 'keymap', 'itemmap',
+            'valfilter', 'keyfilter', 'itemfilter',
+            'assoc', 'dissoc', 'assoc_in', 'update_in', 'get_in')
+ 
+@@ -40,6 +40,42 @@ def merge(*dicts, **kwargs):
+     return rv
+ 
+ 
++def deep_merge(*dicts, **kwargs):
++    """ Merge multiple dictionaries deeply.
++
++    Later dictionaries have precedence. If a key is present in more than one
++    dictionary and both values are mappings (Mappings), they are merged
++    recursively using the same factory.
++
++    >>> deep_merge({1: 'one'}, {2: 'two'})
++    {1: 'one', 2: 'two'}
++
++    Later dictionaries have precedence
++
++    >>> merge({1: 2, 3: 4}, {3: 3, 4: 4})
++    {1: 2, 3: 3, 4: 4}
++
++    Deep merge of nested mappings:
++    >>> deep_merge({1: {'a': 1}}, {1: {'b': 2}})
++    {1: {'a': 1, 'b': 2}}
++
++    See Also:
++        merge
++    """
++    if len(dicts) == 1 and not isinstance(dicts[0], Mapping):
++        dicts = (dicts[0],)
++    factory = _get_factory(deep_merge, kwargs)
++
++    result = factory()
++    for d in dicts:
++        for k, v in d.items():
++            if k in result and isinstance(result[k], Mapping) and isinstance(v, Mapping):
++                result[k] = deep_merge(result[k], v, **kwargs)
++            else:
++                result[k] = v
++    return result
++
++
+ def merge_with(func, *dicts, **kwargs):
+     """ Merge dictionaries and apply function to combined values
+ 
+diff --git a/toolz/tests/test_zz_hidden_deep_merge.py b/toolz/tests/test_zz_hidden_deep_merge.py
+new file mode 100644
+index 0000000..10cf80e
+--- /dev/null
++++ b/toolz/tests/test_zz_hidden_deep_merge.py
+@@ -0,0 +1,39 @@
++from collections import OrderedDict
++
++import toolz
++from toolz import deep_merge
++from toolz.curried import deep_merge as curried_deep_merge
++
++
++def test_flat_like_merge():
++    assert deep_merge({'a': 1}, {'b': 2}) == {'a': 1, 'b': 2}
++    assert deep_merge({'a': 1}, {'a': 2}) == {'a': 2}
++
++
++def test_nested():
++    a = {'x': {'y': 1, 'z': {'q': 1}}, 'k': 1}
++    b = {'x': {'z': {'r': 2}, 'w': 3}, 'k': 2}
++    assert deep_merge(a, b) == {'x': {'y': 1, 'z': {'q': 1, 'r': 2}, 'w': 3}, 'k': 2}
++    assert a == {'x': {'y': 1, 'z': {'q': 1}}, 'k': 1}
++    assert b == {'x': {'z': {'r': 2}, 'w': 3}, 'k': 2}
++
++
++def test_non_dict_wins_both_ways():
++    assert deep_merge({'a': {'b': 1}}, {'a': 5}) == {'a': 5}
++    assert deep_merge({'a': 5}, {'a': {'b': 1}}) == {'a': {'b': 1}}
++
++
++def test_sequence_and_empty():
++    assert deep_merge([{'a': {'b': 1}}, {'a': {'c': 2}}]) == {'a': {'b': 1, 'c': 2}}
++    assert deep_merge() == {}
++
++
++def test_factory_applies_to_nested():
++    r = deep_merge({'a': {'b': 1}}, {'a': {'c': 2}}, factory=OrderedDict)
++    assert isinstance(r, OrderedDict)
++    assert isinstance(r['a'], OrderedDict)
++
++
++def test_curried_and_exported():
++    assert curried_deep_merge({'a': {'b': 1}}, {'a': {'c': 2}}) == {'a': {'b': 1, 'c': 2}}
++    assert 'deep_merge' in toolz.dicttoolz.__all__

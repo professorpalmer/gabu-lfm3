@@ -1,0 +1,93 @@
+{
+  "note": "Seeded-bug repo tasks for the real Marionette loop. Each 'old' must occur once in 'file'. The issue text is what the user types; it names the symptom, never the file or line.",
+  "tasks": [
+    {
+      "id": "mi-windowed",
+      "lib": "more-itertools",
+      "file": "more_itertools/more.py",
+      "old": "    for _ in islice(filler, step - 1, None, step):",
+      "new": "    for _ in islice(filler, step, None, step):",
+      "issue": "In this repo (more-itertools), `windowed` gives wrong windows when step > 1. `list(windowed(range(7), 3, step=2))` should be [(0, 1, 2), (2, 3, 4), (4, 5, 6)] but it is not. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "mi-split-at",
+      "lib": "more-itertools",
+      "file": "more_itertools/more.py",
+      "old": "            if maxsplit == 1:\n                yield list(it)\n                return\n            buf = []\n            maxsplit -= 1\n        else:\n            buf.append(item)\n    yield buf\n\n\ndef split_before(",
+      "new": "            if maxsplit == 0:\n                yield list(it)\n                return\n            buf = []\n            maxsplit -= 1\n        else:\n            buf.append(item)\n    yield buf\n\n\ndef split_before(",
+      "issue": "In this repo (more-itertools), `split_at` ignores `maxsplit`. `list(split_at('a,b,c,d', lambda c: c == ',', maxsplit=1))` should give [['a'], ['b', ',', 'c', ',', 'd']] but it splits more than once. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "mi-padded",
+      "lib": "more-itertools",
+      "file": "more_itertools/more.py",
+      "old": "                yield islice(iterator_with_repeat, n - 1)",
+      "new": "                yield islice(iterator_with_repeat, n)",
+      "issue": "In this repo (more-itertools), `padded(..., next_multiple=True)` pads to the wrong length. `list(padded([1, 2, 3, 4, 5], '*', 3, next_multiple=True))` should be [1, 2, 3, 4, 5, '*'] (a multiple of 3). Find the bug in the library source and fix it."
+    },
+    {
+      "id": "mi-distribute",
+      "lib": "more-itertools",
+      "file": "more_itertools/more.py",
+      "old": "    return [islice(it, index, None, n) for index, it in enumerate(children)]",
+      "new": "    return [islice(it, index, None, n + 1) for index, it in enumerate(children)]",
+      "issue": "In this repo (more-itertools), `distribute` loses and mixes items. `[list(c) for c in distribute(3, [1, 2, 3, 4, 5, 6, 7])]` should be [[1, 4, 7], [2, 5], [3, 6]]. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "mi-mark-ends",
+      "lib": "more-itertools",
+      "file": "more_itertools/more.py",
+      "old": "            yield first, False, a\n            a = b\n            first = False\n",
+      "new": "            yield first, False, a\n            a = b\n",
+      "issue": "In this repo (more-itertools), `mark_ends` marks every item as the first one. `list(mark_ends('ABC'))` should be [(True, False, 'A'), (False, False, 'B'), (False, True, 'C')]. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "tz-interpose",
+      "lib": "toolz",
+      "file": "toolz/itertoolz.py",
+      "old": "    inposed = concat(zip(itertools.repeat(el), seq))",
+      "new": "    inposed = concat(zip(seq, itertools.repeat(el)))",
+      "issue": "In this repo (toolz), `interpose` puts the separator in the wrong places. `list(interpose('a', [1, 2, 3]))` should be [1, 'a', 2, 'a', 3]. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "tz-topk",
+      "lib": "toolz",
+      "file": "toolz/itertoolz.py",
+      "old": "    return tuple(heapq.nlargest(k, seq, key=key))",
+      "new": "    return tuple(heapq.nsmallest(k, seq, key=key))",
+      "issue": "In this repo (toolz), `topk(2, [1, 100, 10, 1000])` should return (1000, 100) but returns something else. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "tz-frequencies",
+      "lib": "toolz",
+      "file": "toolz/itertoolz.py",
+      "old": "        d[item] += 1\n    return dict(d)",
+      "new": "        d[item] = 1\n    return dict(d)",
+      "issue": "In this repo (toolz), `frequencies(['cat', 'cat', 'ox'])` should be {'cat': 2, 'ox': 1} but every count comes back as 1. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "tl-offset",
+      "lib": "tomli",
+      "file": "src/tomli/_re.py",
+      "old": "            hours=sign * int(hour_str),",
+      "new": "            hours=int(hour_str),",
+      "issue": "In this repo (tomli), negative UTC offsets parse as positive: `tomli.loads('t = 1979-05-27T00:32:00-07:00')['t'].utcoffset()` should be -7 hours. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "tl-micros",
+      "lib": "tomli",
+      "file": "src/tomli/_re.py",
+      "old": "    micros = int(micros_str.ljust(6, \"0\")) if micros_str else 0\n    if offset_sign_str:",
+      "new": "    micros = int(micros_str.rjust(6, \"0\")) if micros_str else 0\n    if offset_sign_str:",
+      "issue": "In this repo (tomli), fractional seconds in offset date-times are wrong: `tomli.loads('t = 1979-05-27T00:32:00.5Z')['t'].microsecond` should be 500000. Local times are fine. Find the bug in the library source and fix it."
+    },
+    {
+      "id": "tl-hex",
+      "lib": "tomli",
+      "file": "src/tomli/_re.py",
+      "old": "    return int(match.group(), 0)",
+      "new": "    return int(match.group(), 10)",
+      "issue": "In this repo (tomli), hex, octal and binary integers fail: `tomli.loads('a = 0xDEADBEEF')` raises instead of giving 3735928559. Find the bug in the library source and fix it."
+    }
+  ]
+}
